@@ -11,6 +11,16 @@ Finalized handoff versions are 1.0, dated 26 November 2026.
 
 The backend integration handoff accompanies the frontend handoff. It covers the PR #29 mock service, the first #19 review, and the checks for #11, #12, #20 and #22. [Markdown](WattWise_Backend_Integration_Handoff_Miray_v1.0.md) · [Word](WattWise_Backend_Integration_Handoff_Miray_v1.0.docx)
 
+## Coordination supplements, 1 December 2026
+
+The original v1.0 handbook files remain unchanged. These separate supplements carry the approved next increment and should be read alongside them:
+
+- [Shared account/settings decisions](../backend/account-settings-decisions-v1.md): approved rules and joint acceptance checkpoint.
+- [Backend supplement for Umut v1.1](WattWise_Backend_Supplement_Umut_v1.1.md): implement #16 and coordinate with #21.
+- [Frontend supplement for Miray v1.1](WattWise_Frontend_Supplement_Miray_v1.1.md): continue #20/#22, then connect #21 as #16 becomes available.
+
+Use the existing shared API contract and decision log. #30 remains open for ingestion/simulation decisions. The supplements document work and approval boundaries; they do not assert feature completion.
+
 ## Start here
 
 Read the assigned GitHub issue and your handoff, then inspect the current repository and the counterpart's integration requirements. The Markdown copies preserve the Word documents' body text and tables. Version 1.0 is the published baseline in both formats. Record subsequent approved revisions with matching version updates in both formats.

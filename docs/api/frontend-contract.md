@@ -4,6 +4,8 @@
 
 **Status:** Ahmed approved the dashboard direction and core design. Exact shared fields and proposed production behaviour remain open for review with Ahmed and Miray.
 
+**Account/settings update, 1 December 2026:** Ahmed confirmed the #16 Priority 1 recommendations. Apply the [shared decision record](../backend/account-settings-decisions-v1.md) and the approved Priority 1 section of the [decision log](../backend/decision-log.md). This approval does not mean the production routes are implemented. Ingestion and simulation details remain open under #30.
+
 **Tasks:** #11 and #12 review updates, #30 implementation decisions for #16–18.
 
 **Source handoffs:** [Backend v1.0](../handoffs/WattWise_Backend_Handoff_Umut_v1.0.md), [Frontend v1.0](../handoffs/WattWise_Frontend_Handoff_Miray_v1.0.md).
@@ -301,6 +303,6 @@ Apply settings after a confirmed save. A proposed production dashboard includes 
 
 ## 9. Review and unresolved choices
 
-Ahmed's next confirmation is the #16 session/security configuration, proposed settings fields and revision behaviour, and fictional tariff profile. The #17 ingest limits, reset evidence and coverage rules and the #18 replay settings follow. Later tariff, forecast, bill, insight and assistant questions have owners and checkpoints in the [decision log](../backend/decision-log.md).
+Ahmed confirmed the #16 session/security configuration, optional settings and revision behaviour, and fictional tariff profile on 1 December 2026. The shared account/settings decision record provides the approval evidence. The #17 ingest limits, reset evidence and coverage rules and the #18 replay settings follow. Later tariff, forecast, bill, insight and assistant questions have owners and checkpoints in the [decision log](../backend/decision-log.md).
 
 Miray's interface review covers exact fields and labels, switching both mock selections without a stale response replacing the current selection, the empty/disconnected/error scenarios, incomplete setup and save conflict/pending states. Contract acceptance and frontend scenario-switching verification are pending. [#11 review](https://github.com/AhmedISatti03/WattWise/issues/11#issuecomment-7231387740) · [#12 review](https://github.com/AhmedISatti03/WattWise/issues/12#issuecomment-7231523153)
