@@ -1,0 +1,31 @@
+{
+  "name": "Sample home",
+  "timezone": "Europe/Istanbul",
+  "billingCycle": null,
+  "budget": null,
+  "tariff": null,
+  "householdId": "sample-household",
+  "revision": 1,
+  "createdAt": "2026-10-18T00:00:00+03:00",
+  "updatedAt": "2026-10-18T00:00:00+03:00",
+  "setupCompleteness": {
+    "status": "incomplete",
+    "missingFields": [
+      {
+        "field": "billingCycle",
+        "code": "billing_cycle_missing",
+        "message": "Set the billing cycle for cycle-dependent results."
+      },
+      {
+        "field": "budget",
+        "code": "budget_missing",
+        "message": "Set a cycle budget for comparisons."
+      },
+      {
+        "field": "tariff",
+        "code": "tariff_missing",
+        "message": "Set an energy tariff for monetary results."
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "sample": true,
+  "sampleLabel": "Fictional session transport example, not a live account or real token",
+  "issuedAt": "2026-12-01T09:00:00Z",
+  "requestOrigin": "https://wattwise.example",
+  "responseBodyFile": "session-response.json",
+  "headers": {
+    "Cache-Control": "no-store",
+    "Set-Cookie": "wattwise_session=fictional-opaque-token-do-not-use; Path=/api/v1; Max-Age=86400; HttpOnly; SameSite=Lax; Secure"
+  },
+  "mutationHeaders": {
+    "Origin": "https://wattwise.example",
+    "X-CSRF-Token": "fictional-synchronizer-token-do-not-use"
+  },
+  "logoutSetCookie": "wattwise_session=; Path=/api/v1; Max-Age=0; HttpOnly; SameSite=Lax; Secure",
+  "expectedUnauthenticatedStatus": 401,
+  "expectedInvalidCsrfStatus": 403,
+  "notes": [
+    "No Domain attribute: cookie is host-only.",
+    "Token hashing, Argon2id, revocation/expiry, origin enforcement and throttling require #16 implementation and real request/database tests.",
+    "HTTP loopback requires explicit development configuration; this HTTPS sample must retain Secure."
+  ]
+}

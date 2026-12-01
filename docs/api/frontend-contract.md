@@ -1,8 +1,8 @@
 # WattWise frontend–backend contract proposal
 
-**Version:** `0.1-draft` · **Updated:** 28 November 2026
+**Version:** `0.1-draft` · **Updated:** 1 December 2026 (schema/example conformance)
 
-**Status:** Ahmed approved the dashboard direction and core design. Exact shared fields and proposed production behaviour remain open for review with Ahmed and Miray.
+**Status:** Ahmed confirmed the scoped account/settings and ingestion/simulation behavior in the linked decision records. This transport edition has schema/example conformance checks; production implementation, Miray's human interface review and later-feature choices remain separate. The `0.1-draft` wire version and synthetic fixture metadata are retained for compatibility; they do not revoke those scoped approvals or imply blanket approval of every future API.
 
 **Account/settings update, 1 December 2026:** Ahmed confirmed the #16 Priority 1 recommendations. Apply the [shared decision record](../backend/account-settings-decisions-v1.md) and the approved Priority 1 section of the [decision log](../backend/decision-log.md). This approval does not mean the production routes are implemented. The reviewed #17/#18 behaviour is now confirmed in the [ingestion/simulation record](../backend/ingestion-simulation-decisions-v1.md); schema/example conformance and Miray's interface review remain under #30.
 
@@ -16,9 +16,9 @@ The [design review](https://github.com/AhmedISatti03/WattWise/blob/6b3cae4/docs/
 
 ## 1. Existing material and compatibility
 
-Inspected `main` at `261fcb430297c3aa44ecb15e9ddc9db10a61f247`, frontend foundation at `c569e6b3b3d6649eef7cc7c1b7064a804f2eec76`, and consumption-dashboard at `2bc57fab0460c6a6cac46064838b61f7da5b706f`.
+Original proposal inspected `main` at `261fcb430297c3aa44ecb15e9ddc9db10a61f247`, frontend foundation at `c569e6b3b3d6649eef7cc7c1b7064a804f2eec76`, and consumption-dashboard at `2bc57fab0460c6a6cac46064838b61f7da5b706f`. This conformance pass uses merged `dev` at `e5c1154fbb30ee85aa7ecddc81a378c7717b457a`.
 
-Miray's `dashboardApi.ts` exports `getDashboard(scenario)` and returns four local JSON fixtures. Preserve its useful keys: `meta`, `billingCycle`, `currentPower`, `todayEnergy`, `contributions`, `devices`, and per-value `value`, `unit`, `classification`, `unavailableReason`. The foundation currently reads `sample.ts` directly; adopting a shared request module is Miray's #20 work. Do not claim the existing pages call this backend.
+Miray's earlier `dashboardApi.ts` exports `getDashboard(scenario)` and returns four local JSON fixtures. The merged #31 work now supplies `frontend/src/data/api.ts` with `getOverview`/`getDevices`, explicit fixture/API mode and the same response keys: `meta`, `billingCycle`, `currentPower`, `todayEnergy`, `contributions`, `devices`, and per-value `value`, `unit`, `classification`, `unavailableReason`. Main feature screens still require migration from the foundation's `sample.ts` under #20/#22/#23. Exercising the shared adapter does not establish that every screen is integrated or that Miray has performed her review.
 
 Agreed compatibility direction:
 
@@ -34,11 +34,11 @@ Agreed compatibility direction:
 
 Use opaque string identifiers (`userId`, `householdId`, `deviceId`, `collectorId`, `billId`). Real records use generated IDs, not names or IP addresses. The sample names in these documents are fixtures, not production IDs.
 
-Approved direction uses an opaque server-side session, an HttpOnly `SameSite=Lax` cookie and CSRF protection for browser mutations. The [#16 decision recommendations](../backend/decision-log.md) specify the proposed expiry, cookie configuration, CSRF, password and recovery rules for Ahmed to confirm.
+Approved account behavior uses a hashed opaque server-side token, fixed 24-hour expiry without sliding renewal, and the host-only `wattwise_session` cookie at `/api/v1` with HttpOnly, `SameSite=Lax` and 24-hour Max-Age. Secure is required on HTTPS; HTTP requires explicit loopback-development configuration. Login and restoration return identity, expiry and the per-session CSRF token; absent/expired/revoked sessions return 401 and session responses use `Cache-Control: no-store`. Logout revokes the token and clears the matching cookie without deleting household records. Check Origin on browser mutations including registration/sign-in, and `X-CSRF-Token` on authenticated mutations. Use Argon2id, accept 15–128 Unicode characters including spaces without trimming/composition rules, generic credential errors and documented sign-in throttling. Recovery is deferred. These rules were confirmed in the [shared account/settings record](../backend/account-settings-decisions-v1.md); implementation and human acceptance remain separate.
 
 Collector requests instead use a revocable `Authorization: Bearer <collector-token>` credential bound to registered devices and one household. No model-provider key or collector secret is sent to the browser. Every household/device query and mutation checks server-side ownership. A requested household ID alone grants nothing. Return 404 for another account's object to avoid disclosing its existence. Missing/expired session returns 401.
 
-For the proposed browser integration, configure an exact trusted frontend origin and send `credentials: "include"`. Use the same hostname on both ends in HTTP loopback development, for example `localhost` on ports 5173 and 8100. Other origins require coordinated CORS and cookie configuration.
+For approved authenticated browser integration, configure exact trusted frontend origins with credentialed CORS and send `credentials: "include"`. Use the same hostname on both ends in HTTP loopback development, for example `localhost` on ports 5173 and 8100. Other origins require coordinated CORS and cookie configuration. The existing public mock remains credential-free; it is not an authentication example.
 
 ### Time, source and values
 
@@ -47,7 +47,7 @@ For the proposed browser integration, configure an exact trusted frontend origin
 - `meta.asOf` is the reading/calculation snapshot clock. `generatedAt` is response generation time; it is not proof that every measurement is fresh. Fixture timestamps are deliberately fixed. At HTTP delivery, `meta.requestId` is replaced with the actual request correlation UUID and matches the `X-Request-ID` header; the example request IDs are illustrative only.
 - A simulator must use one documented scenario clock for generation, aggregation and freshness; do not compare an October synthetic reading to the actual November wall clock and call it offline.
 - `sourceType` is `synthetic`, `physical_device`, or `historical_bill`; preserve provenance per measurement/evidence when a response draws from multiple sources. `sample: true` and `sampleLabel` are mandatory for every synthetic example.
-- Power is W, active energy is kWh and currency is TRY. Use precise decimal arithmetic for money and rates. Settings propose decimal strings. Dashboard monetary fixtures use JSON numbers for compatibility while production encoding and rounding remain open.
+- Power is W, active energy is kWh and currency is TRY. Use precise decimal arithmetic for money and rates. Settings use the approved decimal strings: budget two fractional digits, rate six. Dashboard monetary fixtures retain JSON numbers for compatibility; later calculation encoding and rounding remain at their own checkpoint.
 - `value: null` means unavailable, with a non-null stable reason and human explanation. `0` is valid known zero, never an absent-data substitute. `[]` is a successful empty list, not an HTTP error. Pending calculations have a separate status, not an invented numeric estimate.
 - `coverage.status` is `complete`, `partial`, `none`, or `uncertain`; `gaps` identifies known missing intervals. A partial current day can have complete coverage of the elapsed portion. Completeness does not imply a complete calendar day.
 - Communication gaps and genuinely missing energy are separate. Supported cumulative-counter deltas may establish interval energy without establishing an hourly profile. Never invent chart detail through a gap.
@@ -130,7 +130,7 @@ Settings mutations resolve ownership from the session. Confirmed reading paginat
 }
 ```
 
-Incomplete setup is approved. Proposed field rules for #16:
+Incomplete setup is approved. Confirmed field rules for #16:
 
 | Field | Save and validation rules |
 |---|---|
@@ -141,6 +141,10 @@ Incomplete setup is approved. Proposed field rules for #16:
 | `tariff` | Optional. The minimum profile is a labelled fictional flat TRY energy-only rate, a nonnegative decimal string with six fractional digits. Effective periods are ordered and half-open. The profile excludes other invoice charges. Real supplier and supported invoice components are tracked separately. |
 
 A successful create returns 201 with `householdId`, saved settings, `revision: 1`, `createdAt`, `updatedAt` and `setupCompleteness`. Omitted optional fields are returned as `null`. A PATCH includes the revision last read. Omission retains a field and explicit `null` clears an optional group. Validate a supplied group as a whole. Save the entire change atomically with the revision check, return the updated settings and revision on success, and use 409 `settings_revision_conflict` if another save won. The UI refreshes confirmed values and preserves the original draft for correction or resubmission. A rejected save leaves persisted settings unchanged.
+
+The [account/settings JSON Schema](account-settings.schema.json) defines `HouseholdCreate`, `HouseholdPatch` and `HouseholdResponse`. Versioned [complete create](examples/v0.1/settings/household-create-complete.json), [partial create](examples/v0.1/settings/household-create-partial.json), [clear PATCH](examples/v0.1/settings/household-patch-clear.json), [complete response](examples/v0.1/settings/household-response-complete.json) and [partial response](examples/v0.1/settings/household-response-partial.json) demonstrate the approved transport. These are explicitly synthetic transport examples, not saved household records. The existing `incomplete-setup.json` is a dashboard response after clearing settings, not a Household model. Application validation additionally checks actual IANA timezone validity, ordered local-midnight boundaries and correct offsets, ownership, CSRF, atomic revision comparison and dependent-result revisions; JSON Schema alone cannot establish those behaviors.
+
+That schema also provides named `AccountRegistration`, `SignInRequest`, `AccountRegistrationResponse` and `SessionResponse` definitions. [Registration](examples/v0.1/settings/account-register.json), [registration result](examples/v0.1/settings/account-register-response.json), [sign-in](examples/v0.1/settings/session-sign-in.json), [restoration/login response](examples/v0.1/settings/session-response.json) and [HTTP cookie/CSRF context](examples/v0.1/settings/session-http-example.json) are fictional examples. Registration validates 15–128 Unicode characters without trimming/composition rules; sign-in preserves the submitted string and uses generic credential errors. Body schemas cannot establish opaque-token hashing, Argon2id, session revocation/expiry, origin/CSRF enforcement, logout cache clearing or throttling. Those require #16/#21 implementation and request/database/browser acceptance tests, not JSON-only evidence.
 
 For example, `PATCH /households/sample-household` with `{"revision":2,"tariff":null,"budget":null}` keeps the existing profile and cycle, then returns revision 3 with these fields:
 

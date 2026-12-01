@@ -123,3 +123,7 @@ No generated `dist/` or `node_modules/` directory should be committed. The lockf
 - Validate supplier fields after #3 and responsive/accessibility behavior as real screens replace placeholders.
 
 Task #9 does not complete task #5's full screen functionality or task #4's real-device integration.
+
+## Running mock API checks (1 December 2026)
+
+The shared adapter merged in PR #31 can be checked against the running backend through the development-only `/dev/mock-api-check` route. See [the setup and browser-test instructions](tests/mock-api/README.md) and [the verification record](../docs/backend/verification-2026-12-01.md). This uses the shared adapter directly; the original dashboard's Preview state selector above remains a local UI demonstration. Miray's main-screen migration and personal review remain separate.
