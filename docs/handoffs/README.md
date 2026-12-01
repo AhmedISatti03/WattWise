@@ -19,7 +19,7 @@ The original v1.0 handbook files remain unchanged. These separate supplements ca
 - [Backend supplement for Umut v1.1](WattWise_Backend_Supplement_Umut_v1.1.md): implement #16 and coordinate with #21.
 - [Frontend supplement for Miray v1.1](WattWise_Frontend_Supplement_Miray_v1.1.md): continue #20/#22, then connect #21 as #16 becomes available.
 
-Use the existing shared API contract and decision log. #30 remains open for ingestion/simulation decisions. The supplements document work and approval boundaries; they do not assert feature completion.
+Use the existing shared API contract and decision log. The [confirmed ingestion/simulation record](../backend/ingestion-simulation-decisions-v1.md) now supplements these handoffs for #17/#18. #30 remains open for schema/example conformance, relevant interface review and completion evidence. The supplements document work and approval boundaries; they do not assert feature completion.
 
 ## Start here
 

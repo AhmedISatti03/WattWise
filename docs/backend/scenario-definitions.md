@@ -1,8 +1,8 @@
 # Synthetic household scenarios
 
-**Status:** #30 proposals for #17–18 implementation review · **Date:** 28 November 2026
+**Status:** #17/#18 behaviour confirmed 1 December 2026; implementation and verification pending. Later-feature scenarios retain their own approval checkpoints. · **Original date:** 28 November 2026
 
-Ahmed approved using persisted synthetic readings and a consistent simulation clock. The workflows below propose how to exercise those decisions through the real ingestion interface. The mock API serves fixed response examples for frontend development. [Decision log](decision-log.md)
+Ahmed approved using persisted synthetic readings and a consistent simulation clock. The reviewed #17/#18 workflows below exercise those decisions through the real ingestion interface. See the [consolidated approval record](ingestion-simulation-decisions-v1.md); approval does not assert scenario execution or approve every later-feature scenario. The mock API serves fixed response examples for frontend development. [Decision log](decision-log.md)
 
 ## Shared reproducible design
 
@@ -13,8 +13,10 @@ Ahmed approved using persisted synthetic readings and a consistent simulation cl
 - Persist run ID, seed, scenario version, start, cutoff and progress. Construct stable event IDs from the run ID, source device identity and logical step. Replay the same run with identical events; resume a stopped run at the stored progress. An isolated run with the same seed/range reproduces values and times under new event IDs.
 - Use the proposed commands `generate`, `import`, `stream`, `stop`, `replay` and `reset-demo` once the tooling exists. Imports and live/replayed readings use registered simulated collector credentials and `POST /api/v1/collector/readings/batch`. Submit historical observations in order, with the registered run clock at the history cutoff for an import. Live/replayed observations advance the same run clock used by freshness and aggregation. Wait for ingest acknowledgement, retry the original event IDs after transient failures and surface terminal event outcomes.
 - Use 1× wall-time progression for live stream and replay by default. Offer an initial 10× replay option, advancing the scenario clock by ten simulated seconds per elapsed real second. Distinguish that clock from first server receipt time. Paused runs hold at the last scenario instant; completed runs hold at the declared cutoff after expected outcomes have been acknowledged. Return the run state (`running`, `paused` or `completed`) alongside its snapshot and show terminal unexpected failure as a run error.
-- Propose device stale at 30 or more simulated seconds since its last successful observation and collector unreachable at 180 or more simulated seconds since its last successful contact. Both thresholds remain provisional. Keep request failures independent of both signals. Completed and paused runs show their status with freshness evaluated against their held snapshot.
+- Use synthetic-demo device stale at 30 or more simulated seconds since its last successful observation and collector unreachable at 180 or more simulated seconds since its last successful contact. Both thresholds are confirmed for the synthetic demo; physical-device cadence remains separate. Historical receipt does not make devices live. Keep request failures independent of both signals. Completed and paused runs show their status with freshness evaluated against their held snapshot.
 - Require the owner to name and confirm the isolated run when resetting. Stop or fence the run first so queued events cannot repopulate it, delete its synthetic records and derived outputs, and create a new run identity for a fresh run. Refuse resets for unowned runs or physical datasets.
+
+Calculations must select a consistent run; never sum independent demonstration runs. Existing seed/range defaults and command names are implementation choices, not additional product approvals.
 
 ## Expected outcomes before execution
 
