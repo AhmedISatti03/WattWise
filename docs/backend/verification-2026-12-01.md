@@ -1,6 +1,6 @@
 # Backend/frontend conformance check — 1 December 2026
 
-Verification record for [#12](https://github.com/AhmedISatti03/WattWise/issues/12) and [#30](https://github.com/AhmedISatti03/WattWise/issues/30), based on `dev` at `e5c1154fbb30ee85aa7ecddc81a378c7717b457a`. The checks below were performed locally; publication is for review and does not complete the pending human checks. No issue comment, board movement or merge was made. [Copyable comments](manual-comments-2026-12-01.md) are provided for Umut to post manually.
+Verification record for [#12](https://github.com/AhmedISatti03/WattWise/issues/12) and [#30](https://github.com/AhmedISatti03/WattWise/issues/30), based on `dev` at `e5c1154fbb30ee85aa7ecddc81a378c7717b457a`. The checks below were performed locally; publication is for review and does not complete the pending human checks. No issue comment, board movement or merge was made.
 
 ## Sources and approval boundary
 
