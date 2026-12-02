@@ -1,0 +1,75 @@
+{
+  "sample": true,
+  "sampleLabel": "Fictional WattWise ingestion scenario",
+  "request": {
+    "schema_version": 1,
+    "events": [
+      {
+        "event_id": "48262d61-2b10-4b67-9a24-030581467008",
+        "collector_id": "sample-ingestion-collector",
+        "device_id": "sample-ingestion-monitor",
+        "measurement_scope": "household",
+        "source_kind": "simulated",
+        "sample_run_id": "seed-42-ingestion",
+        "device_measured_at": null,
+        "collected_at": "2026-10-28T14:00:00Z",
+        "timestamp_basis": "collector_observation",
+        "power_w": null,
+        "energy_import_total_kwh": 1.0,
+        "counter_epoch": 1,
+        "quality_flags": [
+          "partial_measurement"
+        ],
+        "reset_evidence": null
+      },
+      {
+        "event_id": "48262d61-2b10-4b67-9a24-030581467009",
+        "collector_id": "sample-ingestion-collector",
+        "device_id": "sample-ingestion-monitor",
+        "measurement_scope": "household",
+        "source_kind": "simulated",
+        "sample_run_id": "seed-42-ingestion",
+        "device_measured_at": null,
+        "collected_at": "2026-10-28T14:01:00Z",
+        "timestamp_basis": "collector_observation",
+        "power_w": 500,
+        "energy_import_total_kwh": null,
+        "counter_epoch": 1,
+        "quality_flags": [
+          "partial_measurement"
+        ],
+        "reset_evidence": null
+      }
+    ]
+  },
+  "expectedHttpStatus": 200,
+  "response": {
+    "meta": {
+      "contractVersion": "0.1-draft",
+      "requestId": "eb17203f-b546-4c99-a23e-c2d17c5a5f07"
+    },
+    "results": [
+      {
+        "eventIndex": 0,
+        "eventId": "48262d61-2b10-4b67-9a24-030581467008",
+        "status": "accepted",
+        "code": null,
+        "message": null,
+        "receivedAt": "2026-11-28T09:06:00Z"
+      },
+      {
+        "eventIndex": 1,
+        "eventId": "48262d61-2b10-4b67-9a24-030581467009",
+        "status": "accepted",
+        "code": null,
+        "message": null,
+        "receivedAt": "2026-11-28T09:06:00Z"
+      }
+    ]
+  },
+  "expectedEffects": [
+    "Both single-measurement observations commit with partial_measurement flags.",
+    "Energy-only epoch-1 counters 0.5 at 13:00Z and 1.0 at 14:00Z establish a 0.5 kWh delta.",
+    "The power-only 14:01Z event can support current power but cannot establish additional interval energy."
+  ]
+}

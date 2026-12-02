@@ -1,0 +1,7 @@
+{
+  "user": {
+    "userId": "sample-user",
+    "email": "sample@example.invalid"
+  },
+  "householdId": null
+}

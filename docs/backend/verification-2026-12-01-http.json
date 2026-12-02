@@ -1,0 +1,92 @@
+[
+  {
+    "scenario": "normal",
+    "overview": [
+      {
+        "period": "week",
+        "status": 200,
+        "requestId": "63ac83cb-6c8e-4dcc-a0a7-10dd5a9d1a6e",
+        "selectedEnergyKwh": 70
+      },
+      {
+        "period": "day",
+        "status": 200,
+        "requestId": "a0cb8a63-e114-4f91-8b69-13f60aeedccd",
+        "selectedEnergyKwh": 12
+      }
+    ],
+    "devicesStatus": 200
+  },
+  {
+    "scenario": "empty",
+    "overview": [
+      {
+        "period": "week",
+        "status": 200,
+        "requestId": "0ad1841c-ffdb-4f09-bf45-738212533529",
+        "selectedEnergyKwh": null
+      },
+      {
+        "period": "day",
+        "status": 200,
+        "requestId": "0c2c6480-3501-4323-bc70-6ed74330558e",
+        "selectedEnergyKwh": null
+      }
+    ],
+    "devicesStatus": 200
+  },
+  {
+    "scenario": "partial-data",
+    "overview": [
+      {
+        "period": "week",
+        "status": 200,
+        "requestId": "14791585-e998-4d1d-8f71-01d197aaa947",
+        "selectedEnergyKwh": 70
+      },
+      {
+        "period": "day",
+        "status": 200,
+        "requestId": "8062a8f3-a27e-4cfa-9331-57334daee25e",
+        "selectedEnergyKwh": 12
+      }
+    ],
+    "devicesStatus": 200
+  },
+  {
+    "scenario": "device-disconnected",
+    "overview": [
+      {
+        "period": "week",
+        "status": 200,
+        "requestId": "f61c2537-12e4-4b96-808e-9f92be26abc5",
+        "selectedEnergyKwh": 70
+      },
+      {
+        "period": "day",
+        "status": 200,
+        "requestId": "b1c48c20-3971-41fe-8781-69ed7a9225ba",
+        "selectedEnergyKwh": 12
+      }
+    ],
+    "devicesStatus": 200
+  },
+  {
+    "scenario": "error",
+    "overview": [
+      {
+        "period": "week",
+        "status": 503,
+        "requestId": "b11d9bd6-95bb-4a44-8388-2811747e27b2",
+        "selectedEnergyKwh": null
+      },
+      {
+        "period": "day",
+        "status": 503,
+        "requestId": "19cfe36c-266a-471c-a51c-b0952fffc964",
+        "selectedEnergyKwh": null
+      }
+    ],
+    "devicesStatus": 503
+  }
+]

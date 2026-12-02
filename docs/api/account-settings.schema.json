@@ -1,0 +1,485 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WattWise confirmed account/session/household settings transport fields",
+  "description": "Validate the named $defs for create, revision-safe patch and household response. Application validation additionally checks valid IANA zones, local-midnight/offset consistency, ordered periods, ownership, atomic revision comparison and dependent-result revision. It does not implement account endpoints. AccountRegistration, SignInRequest, AccountRegistrationResponse and SessionResponse are named schemas; validate against the applicable $defs. Cookie/header/security/storage invariants are not JSON body fields and are covered by the approved prose and example context.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/HouseholdCreate"
+    },
+    {
+      "$ref": "#/$defs/HouseholdPatch"
+    },
+    {
+      "$ref": "#/$defs/HouseholdResponse"
+    }
+  ],
+  "$defs": {
+    "BillingCycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "endExclusive": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "start",
+        "endExclusive"
+      ]
+    },
+    "Budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{2}$",
+          "not": {
+            "pattern": "^0+\\.00$"
+          }
+        },
+        "unit": {
+          "const": "TRY"
+        },
+        "chargeBasis": {
+          "const": "energy_only"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "chargeBasis"
+      ]
+    },
+    "Tariff": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "fictional_flat_energy"
+        },
+        "currency": {
+          "const": "TRY"
+        },
+        "ratePerKwh": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{6}$"
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "effectiveUntilExclusive": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "const": "synthetic"
+        },
+        "includedComponents": {
+          "const": [
+            "energy"
+          ]
+        },
+        "excludedComponents": {
+          "const": [
+            "other_invoice_charges"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "currency",
+        "ratePerKwh",
+        "effectiveFrom",
+        "effectiveUntilExclusive",
+        "source",
+        "includedComponents",
+        "excludedComponents"
+      ]
+    },
+    "MissingField": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "billingCycle",
+            "budget",
+            "tariff"
+          ]
+        },
+        "code": {
+          "enum": [
+            "billing_cycle_missing",
+            "budget_missing",
+            "tariff_missing"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "field",
+        "code",
+        "message"
+      ]
+    },
+    "SetupCompleteness": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "incomplete"
+          ]
+        },
+        "missingFields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MissingField"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "missingFields"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "complete"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "missingFields": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "missingFields": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "HouseholdCreate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "billingCycle": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/BillingCycle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Budget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tariff": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Tariff"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "timezone"
+      ]
+    },
+    "HouseholdPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "billingCycle": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/BillingCycle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Budget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tariff": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Tariff"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "revision"
+      ]
+    },
+    "HouseholdResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "billingCycle": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/BillingCycle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Budget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tariff": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Tariff"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "householdId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "setupCompleteness": {
+          "$ref": "#/$defs/SetupCompleteness"
+        }
+      },
+      "required": [
+        "name",
+        "timezone",
+        "billingCycle",
+        "budget",
+        "tariff",
+        "householdId",
+        "revision",
+        "createdAt",
+        "updatedAt",
+        "setupCompleteness"
+      ]
+    },
+    "AccountRegistration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 128,
+          "description": "Unicode characters including spaces; never trim or impose composition rules."
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ]
+    },
+    "SignInRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "password": {
+          "type": "string",
+          "description": "Preserve the submitted password exactly. Invalid credentials receive the approved generic error; policy validation belongs to account creation."
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ]
+    },
+    "AccountRegistrationResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "user": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "userId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            }
+          },
+          "required": [
+            "userId",
+            "email"
+          ]
+        },
+        "householdId": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "user",
+        "householdId"
+      ]
+    },
+    "SessionResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "user": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "userId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            }
+          },
+          "required": [
+            "userId",
+            "email"
+          ]
+        },
+        "householdId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "csrfToken": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "user",
+        "householdId",
+        "expiresAt",
+        "csrfToken"
+      ]
+    }
+  }
+}

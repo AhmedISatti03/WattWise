@@ -1,0 +1,35 @@
+{
+  "name": "Sample home",
+  "timezone": "Europe/Istanbul",
+  "billingCycle": {
+    "start": "2026-10-18T00:00:00+03:00",
+    "endExclusive": "2026-11-17T00:00:00+03:00"
+  },
+  "budget": {
+    "value": "800.00",
+    "unit": "TRY",
+    "chargeBasis": "energy_only"
+  },
+  "tariff": {
+    "kind": "fictional_flat_energy",
+    "currency": "TRY",
+    "ratePerKwh": "3.000000",
+    "effectiveFrom": "2026-10-18T00:00:00+03:00",
+    "effectiveUntilExclusive": null,
+    "source": "synthetic",
+    "includedComponents": [
+      "energy"
+    ],
+    "excludedComponents": [
+      "other_invoice_charges"
+    ]
+  },
+  "householdId": "sample-household",
+  "revision": 1,
+  "createdAt": "2026-10-18T00:00:00+03:00",
+  "updatedAt": "2026-10-18T00:00:00+03:00",
+  "setupCompleteness": {
+    "status": "complete",
+    "missingFields": []
+  }
+}

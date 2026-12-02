@@ -42,7 +42,8 @@
         },
         "generatedAt": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "contractVersion": {
           "const": "0.1-draft"
@@ -59,7 +60,8 @@
         },
         "asOf": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "requestId": {
           "type": "string"
@@ -86,11 +88,13 @@
       "properties": {
         "start": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "endExclusive": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
         }
       },
       "additionalProperties": true
@@ -121,38 +125,79 @@
     },
     "OptionalPeriod": {
       "oneOf": [
-        { "$ref": "#/$defs/Period" },
-        { "type": "null" }
+        {
+          "$ref": "#/$defs/Period"
+        },
+        {
+          "type": "null"
+        }
       ]
     },
     "SetupCompleteness": {
       "type": "object",
-      "required": ["status", "missingFields"],
+      "required": [
+        "status",
+        "missingFields"
+      ],
       "properties": {
         "status": {
-          "enum": ["complete", "incomplete"]
+          "enum": [
+            "complete",
+            "incomplete"
+          ]
         },
         "missingFields": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["field", "code", "message"],
+            "required": [
+              "field",
+              "code",
+              "message"
+            ],
             "properties": {
-              "field": { "enum": ["billingCycle", "tariff", "budget"] },
-              "code": { "enum": ["billing_cycle_missing", "tariff_missing", "budget_missing"] },
-              "message": { "type": "string", "minLength": 1 }
+              "field": {
+                "enum": [
+                  "billingCycle",
+                  "tariff",
+                  "budget"
+                ]
+              },
+              "code": {
+                "enum": [
+                  "billing_cycle_missing",
+                  "tariff_missing",
+                  "budget_missing"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              }
             }
           }
         }
       },
       "if": {
-        "properties": { "status": { "const": "complete" } }
+        "properties": {
+          "status": {
+            "const": "complete"
+          }
+        }
       },
       "then": {
-        "properties": { "missingFields": { "maxItems": 0 } }
+        "properties": {
+          "missingFields": {
+            "maxItems": 0
+          }
+        }
       },
       "else": {
-        "properties": { "missingFields": { "minItems": 1 } }
+        "properties": {
+          "missingFields": {
+            "minItems": 1
+          }
+        }
       }
     },
     "Metric": {
@@ -256,7 +301,10 @@
           "type": "boolean"
         },
         "energyUnavailableReason": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "methodId": {
           "type": "string"
@@ -265,12 +313,16 @@
           "type": "string"
         },
         "calculatedAt": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "date-time"
         },
         "asOf": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
         },
         "period": {
           "$ref": "#/$defs/OptionalPeriod"
@@ -334,18 +386,30 @@
       "allOf": [
         {
           "if": {
-            "properties": { "energyEligible": { "const": true } }
+            "properties": {
+              "energyEligible": {
+                "const": true
+              }
+            }
           },
           "then": {
             "properties": {
-              "projectedEnergyKwh": { "type": "number" },
-              "energyUnavailableReason": { "type": "null" }
+              "projectedEnergyKwh": {
+                "type": "number"
+              },
+              "energyUnavailableReason": {
+                "type": "null"
+              }
             }
           },
           "else": {
             "properties": {
-              "projectedEnergyKwh": { "type": "null" },
-              "energyUnavailableReason": { "type": "string" }
+              "projectedEnergyKwh": {
+                "type": "null"
+              },
+              "energyUnavailableReason": {
+                "type": "string"
+              }
             }
           }
         },
@@ -413,8 +477,14 @@
       "properties": {
         "meta": {
           "allOf": [
-            { "$ref": "#/$defs/Meta" },
-            { "required": ["settingsRevision"] }
+            {
+              "$ref": "#/$defs/Meta"
+            },
+            {
+              "required": [
+                "settingsRevision"
+              ]
+            }
           ]
         },
         "billingCycle": {
@@ -755,11 +825,13 @@
                 "properties": {
                   "start": {
                     "type": "string",
-                    "format": "date-time"
+                    "format": "date-time",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
                   },
                   "endExclusive": {
                     "type": "string",
-                    "format": "date-time"
+                    "format": "date-time",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
                   },
                   "value": {
                     "type": [
@@ -782,11 +854,17 @@
         },
         "cost": {
           "allOf": [
-            { "$ref": "#/$defs/Metric" },
             {
-              "required": ["period"],
+              "$ref": "#/$defs/Metric"
+            },
+            {
+              "required": [
+                "period"
+              ],
               "properties": {
-                "period": { "$ref": "#/$defs/OptionalPeriod" }
+                "period": {
+                  "$ref": "#/$defs/OptionalPeriod"
+                }
               }
             }
           ]
@@ -825,10 +903,16 @@
               "$ref": "#/$defs/OptionalPeriod"
             },
             "unavailableReason": {
-              "type": ["string", "null"]
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "explanation": {
-              "type": ["string", "null"]
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           "additionalProperties": true
