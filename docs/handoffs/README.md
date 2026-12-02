@@ -19,7 +19,9 @@ The original v1.0 handbook files remain unchanged. These separate supplements ca
 - [Backend supplement for Umut v1.1](WattWise_Backend_Supplement_Umut_v1.1.md): implement #16 and coordinate with #21.
 - [Frontend supplement for Miray v1.1](WattWise_Frontend_Supplement_Miray_v1.1.md): continue #20/#22, then connect #21 as #16 becomes available.
 
-Use the existing shared API contract and decision log. The [confirmed ingestion/simulation record](../backend/ingestion-simulation-decisions-v1.md) now supplements these handoffs for #17/#18. #30 remains open for schema/example conformance, relevant interface review and completion evidence. The supplements document work and approval boundaries; they do not assert feature completion.
+Use the [shared API contract](../api/frontend-contract.md) and [decision log](../backend/decision-log.md). The [confirmed ingestion and simulation decisions](../backend/ingestion-simulation-decisions-v1.md) supersede the pending-review wording in Umut’s v1.1 supplement for #17 and #18. [Issue #30](https://github.com/AhmedISatti03/WattWise/issues/30) is closed, and [PR #32](https://github.com/AhmedISatti03/WattWise/pull/32) merged the schema and example checks into `dev`. See the [verification report](../backend/verification-2026-12-01.md) for the results.
+
+Umut’s implementation sequence is [#16](https://github.com/AhmedISatti03/WattWise/issues/16) for accounts, settings and household ownership, then [#17](https://github.com/AhmedISatti03/WattWise/issues/17) for authorized device registration and ingestion, then [#18](https://github.com/AhmedISatti03/WattWise/issues/18) for replay through the ingestion API.
 
 ## Start here
 
