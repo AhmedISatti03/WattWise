@@ -1,0 +1,152 @@
+{
+  "request": {
+    "name": "get_consumption_trend",
+    "arguments": {
+      "period": {
+        "start": "2026-11-16T00:00:00+03:00",
+        "endExclusive": "2026-11-19T23:59:00+03:00"
+      },
+      "resolution": "day"
+    }
+  },
+  "response": {
+    "name": "get_consumption_trend",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-contract-run",
+      "settingsRevision": 1,
+      "dataRevision": "fixture-r1"
+    },
+    "data": {
+      "status": "available",
+      "deviceId": null,
+      "period": {
+        "start": "2026-11-16T00:00:00+03:00",
+        "endExclusive": "2026-11-19T23:59:00+03:00"
+      },
+      "resolution": "day",
+      "total": {
+        "id": "household-week",
+        "value": 84,
+        "unit": "kWh",
+        "classification": "recorded",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "buckets": [
+        {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-17T00:00:00+03:00",
+          "partialBucket": false,
+          "energy": {
+            "id": "day-16",
+            "value": 18,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-17T00:00:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          }
+        },
+        {
+          "start": "2026-11-17T00:00:00+03:00",
+          "endExclusive": "2026-11-18T00:00:00+03:00",
+          "partialBucket": false,
+          "energy": {
+            "id": "day-17",
+            "value": 20,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-17T00:00:00+03:00",
+              "endExclusive": "2026-11-18T00:00:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          }
+        },
+        {
+          "start": "2026-11-18T00:00:00+03:00",
+          "endExclusive": "2026-11-19T00:00:00+03:00",
+          "partialBucket": false,
+          "energy": {
+            "id": "day-18",
+            "value": 22,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-18T00:00:00+03:00",
+              "endExclusive": "2026-11-19T00:00:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          }
+        },
+        {
+          "start": "2026-11-19T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00",
+          "partialBucket": true,
+          "energy": {
+            "id": "day-19",
+            "value": 24,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-19T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          }
+        }
+      ],
+      "highIntervalIds": [
+        "day-19"
+      ],
+      "limitations": [
+        "Highest recorded bucket covers an elapsed Thursday; not evidence of a causal appliance fault."
+      ]
+    }
+  }
+}

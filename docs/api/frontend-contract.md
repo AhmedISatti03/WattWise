@@ -272,6 +272,8 @@ Already-incurred cost beyond target takes precedence over forecast overspend. A 
 
 ### Assistant support and ownership boundary
 
+The local [assistant function/chat proposal](assistant-contract.md), [schema](assistant-contract.schema.json) and [backend availability review](../backend/assistant-data-availability.md) expand this section for #25/#35. They retain the existing dashboard transport and distinguish proposed interfaces from implemented services and team acceptance.
+
 Propose read-only server functions: `get_household_summary(period)`, `get_consumption_trend(period,resolution,device_id?)`, `get_device_status()`, `get_billing_context(cycle)`, `get_forecast(cycle)`, `get_insight_evidence(insight_id)`. Function execution binds the authenticated household independently of model-supplied arguments. The model cannot select an arbitrary owner, execute raw SQL, call unauthenticated endpoints or perform appliance actions.
 
 Proposed non-streaming chat response: `{messageId,conversationId:null|string,status:"answered"|"insufficient_data",answerText,references:[{kind,id,period,sourceType,asOf}],limitations:[]}`. Service/provider failure uses the common 503 envelope, while other dashboard functions stay available. `clientMessageId` deduplicates submit retries within an authorized account. Conversation persistence, message limits and streaming require agreement. Ahmed selects model/provider and owns prompts, orchestration and evaluation (#24–#28); no credentials, fabricated answers or model calls are included in this scaffold.

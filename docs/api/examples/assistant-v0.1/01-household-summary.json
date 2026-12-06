@@ -1,0 +1,347 @@
+{
+  "request": {
+    "name": "get_household_summary",
+    "arguments": {
+      "period": {
+        "start": "2026-11-16T00:00:00+03:00",
+        "endExclusive": "2026-11-19T23:59:00+03:00"
+      },
+      "comparisonPeriod": {
+        "start": "2026-11-09T00:00:00+03:00",
+        "endExclusive": "2026-11-12T23:59:00+03:00"
+      },
+      "deviceIds": [
+        "washing-machine",
+        "refrigerator"
+      ]
+    }
+  },
+  "response": {
+    "name": "get_household_summary",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-contract-run",
+      "settingsRevision": 1,
+      "dataRevision": "fixture-r1"
+    },
+    "data": {
+      "status": "available",
+      "household": {
+        "id": "household-week",
+        "value": 84,
+        "unit": "kWh",
+        "classification": "recorded",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "appliances": [
+        {
+          "deviceId": "washing-machine",
+          "name": "Washing machine",
+          "energy": {
+            "id": "washing-machine-week",
+            "value": 18,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "share": {
+            "id": "washing-machine-share",
+            "value": 21.428571428571427,
+            "unit": "percent",
+            "classification": "derived",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "rank": 1
+        },
+        {
+          "deviceId": "refrigerator",
+          "name": "Refrigerator",
+          "energy": {
+            "id": "refrigerator-week",
+            "value": 14,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "share": {
+            "id": "refrigerator-share",
+            "value": 16.666666666666664,
+            "unit": "percent",
+            "classification": "derived",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "rank": 2
+        },
+        {
+          "deviceId": "television",
+          "name": "Television",
+          "energy": {
+            "id": "television-week",
+            "value": 8,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "share": {
+            "id": "television-share",
+            "value": 9.523809523809524,
+            "unit": "percent",
+            "classification": "derived",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "rank": 3
+        },
+        {
+          "deviceId": "computer",
+          "name": "Computer",
+          "energy": {
+            "id": "computer-week",
+            "value": 6,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "share": {
+            "id": "computer-share",
+            "value": 7.142857142857142,
+            "unit": "percent",
+            "classification": "derived",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "rank": 4
+        }
+      ],
+      "other": {
+        "id": "other-week",
+        "value": 38,
+        "unit": "kWh",
+        "classification": "derived",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "selection": {
+        "deviceIds": [
+          "washing-machine",
+          "refrigerator"
+        ],
+        "energy": {
+          "id": "pair-week",
+          "value": 32,
+          "unit": "kWh",
+          "classification": "derived",
+          "period": {
+            "start": "2026-11-16T00:00:00+03:00",
+            "endExclusive": "2026-11-19T23:59:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        },
+        "share": {
+          "id": "pair-share",
+          "value": 38.095238095238095,
+          "unit": "percent",
+          "classification": "derived",
+          "period": {
+            "start": "2026-11-16T00:00:00+03:00",
+            "endExclusive": "2026-11-19T23:59:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        }
+      },
+      "comparison": {
+        "current": {
+          "id": "household-week",
+          "value": 84,
+          "unit": "kWh",
+          "classification": "recorded",
+          "period": {
+            "start": "2026-11-16T00:00:00+03:00",
+            "endExclusive": "2026-11-19T23:59:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        },
+        "previous": {
+          "id": "household-prior",
+          "value": 70,
+          "unit": "kWh",
+          "classification": "recorded",
+          "period": {
+            "start": "2026-11-09T00:00:00+03:00",
+            "endExclusive": "2026-11-12T23:59:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        },
+        "absoluteChange": {
+          "id": "week-delta",
+          "value": 14,
+          "unit": "kWh",
+          "classification": "derived",
+          "period": {
+            "start": "2026-11-16T00:00:00+03:00",
+            "endExclusive": "2026-11-19T23:59:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        },
+        "percentChange": {
+          "id": "week-change",
+          "value": 20,
+          "unit": "percent",
+          "classification": "derived",
+          "period": {
+            "start": "2026-11-16T00:00:00+03:00",
+            "endExclusive": "2026-11-19T23:59:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        },
+        "comparable": true
+      },
+      "limitations": [
+        "Four monitored appliances are an evaluation fixture; physical MVP remains 2–3.",
+        "Coverage is complete only through the elapsed cutoff, not a completed Thursday."
+      ]
+    }
+  }
+}

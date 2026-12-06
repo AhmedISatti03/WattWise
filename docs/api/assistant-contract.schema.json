@@ -1,0 +1,2045 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WattWise assistant function and chat contract proposal",
+  "description": "Unapproved assistant transport proposal; no running authenticated services. Validate the applicable named $defs. Semantic and authorization rules are in assistant-contract.md.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/FunctionCall"
+    },
+    {
+      "$ref": "#/$defs/FunctionResult"
+    },
+    {
+      "$ref": "#/$defs/ChatRequest"
+    },
+    {
+      "$ref": "#/$defs/ChatResponse"
+    },
+    {
+      "$ref": "#/$defs/ErrorResponse"
+    }
+  ],
+  "$defs": {
+    "Period": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "endExclusive": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "start",
+        "endExclusive"
+      ]
+    },
+    "Coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "none",
+            "uncertain"
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Period"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "gaps"
+      ]
+    },
+    "Meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contractVersion": {
+          "const": "assistant-0.1-proposal"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asOf": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clockMode": {
+          "enum": [
+            "simulation",
+            "wall_clock"
+          ]
+        },
+        "sourceType": {
+          "enum": [
+            "synthetic",
+            "physical_device",
+            "historical_bill"
+          ]
+        },
+        "sample": {
+          "type": "boolean"
+        },
+        "sampleLabel": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fixtureId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sampleRunId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settingsRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dataRevision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "contractVersion",
+        "requestId",
+        "asOf",
+        "generatedAt",
+        "timezone",
+        "clockMode",
+        "sourceType",
+        "sample",
+        "sampleLabel",
+        "fixtureId",
+        "sampleRunId",
+        "settingsRevision",
+        "dataRevision"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sourceType": {
+                "const": "synthetic"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sample": {
+                "const": true
+              },
+              "sampleLabel": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sampleRunId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clockMode": {
+                "const": "simulation"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "sample": {
+                "const": false
+              },
+              "sampleLabel": {
+                "type": "null"
+              },
+              "fixtureId": {
+                "type": "null"
+              },
+              "sampleRunId": {
+                "type": "null"
+              },
+              "clockMode": {
+                "const": "wall_clock"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "kWh",
+            "W",
+            "TRY",
+            "percent"
+          ]
+        },
+        "classification": {
+          "enum": [
+            "recorded",
+            "derived",
+            "estimated",
+            "forecast"
+          ]
+        },
+        "period": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Period"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asOf": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "unavailableReason": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "explanation": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "value",
+        "unit",
+        "classification",
+        "period",
+        "asOf",
+        "coverage",
+        "unavailableReason",
+        "explanation"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unavailableReason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "explanation": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "unavailableReason": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Unavailable": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "unavailable"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "explanation"
+      ]
+    },
+    "DeviceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "Appliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "energy": {
+          "$ref": "#/$defs/Metric"
+        },
+        "share": {
+          "$ref": "#/$defs/Metric"
+        },
+        "rank": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "deviceId",
+        "name",
+        "energy",
+        "share",
+        "rank"
+      ]
+    },
+    "Comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "$ref": "#/$defs/Metric"
+        },
+        "previous": {
+          "$ref": "#/$defs/Metric"
+        },
+        "absoluteChange": {
+          "$ref": "#/$defs/Metric"
+        },
+        "percentChange": {
+          "$ref": "#/$defs/Metric"
+        },
+        "comparable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "current",
+        "previous",
+        "absoluteChange",
+        "percentChange",
+        "comparable"
+      ]
+    },
+    "Device": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "household",
+            "appliance"
+          ]
+        },
+        "status": {
+          "enum": [
+            "reporting",
+            "stale",
+            "disconnected",
+            "unknown"
+          ]
+        },
+        "observedAt": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receivedAt": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "deviceId",
+        "name",
+        "scope",
+        "status",
+        "observedAt",
+        "receivedAt",
+        "reason"
+      ]
+    },
+    "Reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "metric",
+            "forecast",
+            "insight",
+            "device",
+            "tariff",
+            "budget"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "oneOf": [
+            {
+              "enum": [
+                "kWh",
+                "W",
+                "TRY",
+                "percent"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "period": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Period"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asOf": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "calculatedAt": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceType": {
+          "enum": [
+            "synthetic",
+            "physical_device",
+            "historical_bill"
+          ]
+        },
+        "sampleRunId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settingsRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "coverage": {
+          "$ref": "#/$defs/Coverage"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "classification": {
+          "enum": [
+            "recorded",
+            "derived",
+            "estimated",
+            "forecast"
+          ]
+        },
+        "dataRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unavailableReason": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "explanation": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observedAt": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receivedAt": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "isStale": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "value",
+        "unit",
+        "period",
+        "asOf",
+        "calculatedAt",
+        "sourceType",
+        "sampleRunId",
+        "settingsRevision",
+        "coverage",
+        "limitations",
+        "classification",
+        "dataRevision",
+        "unavailableReason",
+        "explanation",
+        "observedAt",
+        "receivedAt",
+        "isStale"
+      ]
+    },
+    "Insight": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "insightId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic": {
+          "enum": [
+            "appliance_usage",
+            "budget",
+            "tariff",
+            "consumption_change"
+          ]
+        },
+        "period": {
+          "$ref": "#/$defs/Period"
+        },
+        "observation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Metric"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reference"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "ruleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ruleVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "isStale": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "resolved",
+            "unavailable"
+          ]
+        }
+      },
+      "required": [
+        "insightId",
+        "topic",
+        "period",
+        "observation",
+        "action",
+        "impact",
+        "references",
+        "limitations",
+        "ruleId",
+        "ruleVersion",
+        "generatedAt",
+        "isStale",
+        "status"
+      ]
+    },
+    "FunctionCall": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_household_summary"
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "period": {
+                  "$ref": "#/$defs/Period"
+                },
+                "comparisonPeriod": {
+                  "$ref": "#/$defs/Period"
+                },
+                "deviceIds": {
+                  "$ref": "#/$defs/DeviceIds"
+                }
+              },
+              "required": [
+                "period"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_consumption_trend"
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "period": {
+                  "$ref": "#/$defs/Period"
+                },
+                "resolution": {
+                  "enum": [
+                    "hour",
+                    "day"
+                  ]
+                },
+                "deviceId": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "period",
+                "resolution"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_device_status"
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {},
+              "required": []
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_billing_context"
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "period": {
+                  "$ref": "#/$defs/Period"
+                },
+                "deviceIds": {
+                  "$ref": "#/$defs/DeviceIds"
+                }
+              },
+              "required": [
+                "period"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_forecast"
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "target": {
+                  "enum": [
+                    "billing_cycle",
+                    "next_day"
+                  ]
+                },
+                "period": {
+                  "$ref": "#/$defs/Period"
+                },
+                "forecastId": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "target",
+                "period"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_insight_evidence"
+            },
+            "arguments": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "insightId": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "insightId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "topic": {
+                      "enum": [
+                        "appliance_usage",
+                        "budget",
+                        "tariff",
+                        "consumption_change"
+                      ]
+                    },
+                    "period": {
+                      "$ref": "#/$defs/Period"
+                    }
+                  },
+                  "required": [
+                    "topic",
+                    "period"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "FunctionResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_household_summary"
+            },
+            "meta": {
+              "$ref": "#/$defs/Meta"
+            },
+            "data": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "available",
+                        "partial"
+                      ]
+                    },
+                    "household": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "appliances": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/Appliance"
+                      }
+                    },
+                    "other": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "selection": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "deviceIds": {
+                              "$ref": "#/$defs/DeviceIds"
+                            },
+                            "energy": {
+                              "$ref": "#/$defs/Metric"
+                            },
+                            "share": {
+                              "$ref": "#/$defs/Metric"
+                            }
+                          },
+                          "required": [
+                            "deviceIds",
+                            "energy",
+                            "share"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "comparison": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/$defs/Comparison"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "household",
+                    "appliances",
+                    "other",
+                    "selection",
+                    "comparison",
+                    "limitations"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Unavailable"
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "meta",
+            "data"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_consumption_trend"
+            },
+            "meta": {
+              "$ref": "#/$defs/Meta"
+            },
+            "data": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "available",
+                        "partial"
+                      ]
+                    },
+                    "deviceId": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "period": {
+                      "$ref": "#/$defs/Period"
+                    },
+                    "resolution": {
+                      "enum": [
+                        "hour",
+                        "day"
+                      ]
+                    },
+                    "total": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "buckets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "start": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+                          },
+                          "endExclusive": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+                          },
+                          "partialBucket": {
+                            "type": "boolean"
+                          },
+                          "energy": {
+                            "$ref": "#/$defs/Metric"
+                          }
+                        },
+                        "required": [
+                          "start",
+                          "endExclusive",
+                          "partialBucket",
+                          "energy"
+                        ]
+                      }
+                    },
+                    "highIntervalIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "deviceId",
+                    "period",
+                    "resolution",
+                    "total",
+                    "buckets",
+                    "highIntervalIds",
+                    "limitations"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Unavailable"
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "meta",
+            "data"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_device_status"
+            },
+            "meta": {
+              "$ref": "#/$defs/Meta"
+            },
+            "data": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "available",
+                        "partial"
+                      ]
+                    },
+                    "currentPower": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "observedAt": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "receivedAt": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "devices": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/Device"
+                      }
+                    },
+                    "collector": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "collectorId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "status": {
+                          "enum": [
+                            "reporting",
+                            "unreachable",
+                            "unknown"
+                          ]
+                        },
+                        "lastContactAt": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "reason": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "collectorId",
+                        "status",
+                        "lastContactAt",
+                        "reason"
+                      ]
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "currentPower",
+                    "observedAt",
+                    "receivedAt",
+                    "devices",
+                    "collector",
+                    "limitations"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Unavailable"
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "meta",
+            "data"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_billing_context"
+            },
+            "meta": {
+              "$ref": "#/$defs/Meta"
+            },
+            "data": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "available",
+                        "partial"
+                      ]
+                    },
+                    "period": {
+                      "$ref": "#/$defs/Period"
+                    },
+                    "selectedCost": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "appliances": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "deviceId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "cost": {
+                            "$ref": "#/$defs/Metric"
+                          }
+                        },
+                        "required": [
+                          "deviceId",
+                          "cost"
+                        ]
+                      }
+                    },
+                    "selectionCost": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/$defs/Metric"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "tariffSegments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "tariffId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "period": {
+                            "$ref": "#/$defs/Period"
+                          },
+                          "ratePerKwh": {
+                            "type": "string",
+                            "pattern": "^[0-9]+\\.[0-9]{6}$"
+                          },
+                          "currency": {
+                            "const": "TRY"
+                          },
+                          "source": {
+                            "const": "synthetic"
+                          },
+                          "kind": {
+                            "const": "fictional_flat_energy"
+                          }
+                        },
+                        "required": [
+                          "tariffId",
+                          "period",
+                          "ratePerKwh",
+                          "currency",
+                          "source",
+                          "kind"
+                        ]
+                      }
+                    },
+                    "chargeBasis": {
+                      "const": "energy_only"
+                    },
+                    "excludedComponents": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "billingCycle": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/$defs/Period"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "cycleCostToDate": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "budget": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "remainingBudget": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "budgetUtilization": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "forecastBudget": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "forecastId": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "calculatedAt": {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+                            },
+                            "projectedCost": {
+                              "$ref": "#/$defs/Metric"
+                            },
+                            "excess": {
+                              "$ref": "#/$defs/Metric"
+                            },
+                            "excessPercent": {
+                              "$ref": "#/$defs/Metric"
+                            },
+                            "conditionalReduction": {
+                              "$ref": "#/$defs/Metric"
+                            }
+                          },
+                          "required": [
+                            "forecastId",
+                            "calculatedAt",
+                            "projectedCost",
+                            "excess",
+                            "excessPercent",
+                            "conditionalReduction"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "period",
+                    "selectedCost",
+                    "appliances",
+                    "selectionCost",
+                    "tariffSegments",
+                    "chargeBasis",
+                    "excludedComponents",
+                    "billingCycle",
+                    "cycleCostToDate",
+                    "budget",
+                    "remainingBudget",
+                    "budgetUtilization",
+                    "forecastBudget",
+                    "limitations"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Unavailable"
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "meta",
+            "data"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_forecast"
+            },
+            "meta": {
+              "$ref": "#/$defs/Meta"
+            },
+            "data": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "available",
+                        "partial"
+                      ]
+                    },
+                    "forecastId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "enum": [
+                        "billing_cycle",
+                        "next_day"
+                      ]
+                    },
+                    "period": {
+                      "$ref": "#/$defs/Period"
+                    },
+                    "calculatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+                    },
+                    "methodId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "methodVersion": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "eligible": {
+                      "type": "boolean"
+                    },
+                    "energyEligible": {
+                      "type": "boolean"
+                    },
+                    "isStale": {
+                      "type": "boolean"
+                    },
+                    "maturity": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "observedEnergy": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "remainingEnergy": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "totalEnergy": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "cost": {
+                      "$ref": "#/$defs/Metric"
+                    },
+                    "assumptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "forecastId",
+                    "target",
+                    "period",
+                    "calculatedAt",
+                    "methodId",
+                    "methodVersion",
+                    "eligible",
+                    "energyEligible",
+                    "isStale",
+                    "maturity",
+                    "observedEnergy",
+                    "remainingEnergy",
+                    "totalEnergy",
+                    "cost",
+                    "assumptions",
+                    "limitations"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Unavailable"
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "meta",
+            "data"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "const": "get_insight_evidence"
+            },
+            "meta": {
+              "$ref": "#/$defs/Meta"
+            },
+            "data": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "available",
+                        "partial"
+                      ]
+                    },
+                    "selector": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "insightId": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "insightId"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "topic": {
+                              "enum": [
+                                "appliance_usage",
+                                "budget",
+                                "tariff",
+                                "consumption_change"
+                              ]
+                            },
+                            "period": {
+                              "$ref": "#/$defs/Period"
+                            }
+                          },
+                          "required": [
+                            "topic",
+                            "period"
+                          ]
+                        }
+                      ]
+                    },
+                    "insights": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/Insight"
+                      }
+                    },
+                    "limitations": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "selector",
+                    "insights",
+                    "limitations"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Unavailable"
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "meta",
+            "data"
+          ]
+        }
+      ]
+    },
+    "ChatRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "clientMessageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "conversationId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "\\S"
+        },
+        "locale": {
+          "enum": [
+            "en",
+            "tr"
+          ]
+        }
+      },
+      "required": [
+        "clientMessageId",
+        "conversationId",
+        "message",
+        "locale"
+      ]
+    },
+    "ChatResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clientMessageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "conversationId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "enum": [
+            "en",
+            "tr"
+          ]
+        },
+        "status": {
+          "enum": [
+            "answered",
+            "partial",
+            "insufficient_data",
+            "clarification_required",
+            "unsupported"
+          ]
+        },
+        "answerKind": {
+          "enum": [
+            "household_evidence",
+            "general_advice",
+            "clarification",
+            "unsupported"
+          ]
+        },
+        "answerText": {
+          "type": "string",
+          "minLength": 1
+        },
+        "meta": {
+          "$ref": "#/$defs/Meta"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reference"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "clarification": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "question",
+                "options"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "clientMessageId",
+        "conversationId",
+        "locale",
+        "status",
+        "answerKind",
+        "answerText",
+        "meta",
+        "references",
+        "limitations",
+        "clarification"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "clarification_required"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "answerKind": {
+                "const": "clarification"
+              },
+              "clarification": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "question",
+                  "options"
+                ]
+              },
+              "references": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "clarification": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "contractVersion": {
+              "const": "assistant-0.1-proposal"
+            },
+            "requestId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "contractVersion",
+            "requestId"
+          ]
+        },
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retryable": {
+              "type": "boolean"
+            },
+            "retryAfterSeconds": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fieldErrors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "path",
+                  "code",
+                  "message"
+                ]
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "retryable",
+            "retryAfterSeconds",
+            "fieldErrors"
+          ]
+        }
+      },
+      "required": [
+        "meta",
+        "error"
+      ]
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "request": {
+    "name": "get_device_status",
+    "arguments": {}
+  },
+  "response": {
+    "name": "get_device_status",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-contract-run",
+      "settingsRevision": 1,
+      "dataRevision": "fixture-r1"
+    },
+    "data": {
+      "status": "partial",
+      "currentPower": {
+        "id": "current-power",
+        "value": null,
+        "unit": "W",
+        "classification": "recorded",
+        "period": null,
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "none",
+          "gaps": []
+        },
+        "unavailableReason": "not_in_reference_fixture",
+        "explanation": "Unavailable in this synthetic example."
+      },
+      "observedAt": null,
+      "receivedAt": null,
+      "devices": [
+        {
+          "deviceId": "washing-machine",
+          "name": "Washing machine",
+          "scope": "appliance",
+          "status": "unknown",
+          "observedAt": null,
+          "receivedAt": null,
+          "reason": "not_in_reference_fixture"
+        },
+        {
+          "deviceId": "refrigerator",
+          "name": "Refrigerator",
+          "scope": "appliance",
+          "status": "unknown",
+          "observedAt": null,
+          "receivedAt": null,
+          "reason": "not_in_reference_fixture"
+        },
+        {
+          "deviceId": "television",
+          "name": "Television",
+          "scope": "appliance",
+          "status": "unknown",
+          "observedAt": null,
+          "receivedAt": null,
+          "reason": "not_in_reference_fixture"
+        },
+        {
+          "deviceId": "computer",
+          "name": "Computer",
+          "scope": "appliance",
+          "status": "unknown",
+          "observedAt": null,
+          "receivedAt": null,
+          "reason": "not_in_reference_fixture"
+        },
+        {
+          "deviceId": "household-monitor",
+          "name": "Household monitor",
+          "scope": "household",
+          "status": "unknown",
+          "observedAt": null,
+          "receivedAt": null,
+          "reason": "not_in_reference_fixture"
+        }
+      ],
+      "collector": {
+        "collectorId": "fixture-collector",
+        "status": "unknown",
+        "lastContactAt": null,
+        "reason": "not_in_reference_fixture"
+      },
+      "limitations": [
+        "The approved capability fixture provides consumption totals, not live power, contact or freshness evidence."
+      ]
+    }
+  }
+}

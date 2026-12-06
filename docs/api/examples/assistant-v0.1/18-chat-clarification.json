@@ -1,0 +1,40 @@
+{
+  "request": {
+    "clientMessageId": "b8d92465-bbd7-4f03-9fac-8e420b5e7601",
+    "conversationId": null,
+    "message": "How much did it use?",
+    "locale": "en"
+  },
+  "response": {
+    "messageId": "fixture-message",
+    "clientMessageId": "b8d92465-bbd7-4f03-9fac-8e420b5e7601",
+    "conversationId": "fixture-conversation",
+    "locale": "en",
+    "status": "clarification_required",
+    "answerKind": "clarification",
+    "answerText": "Which monitored appliance and period do you mean?",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-contract-run",
+      "settingsRevision": 1,
+      "dataRevision": "fixture-r1"
+    },
+    "references": [],
+    "limitations": [
+      "Synthetic data; no implemented chat, authorization or provider execution is demonstrated."
+    ],
+    "clarification": {
+      "question": "Which monitored appliance and period do you mean?",
+      "options": []
+    }
+  }
+}
