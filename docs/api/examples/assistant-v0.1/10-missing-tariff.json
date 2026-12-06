@@ -1,0 +1,237 @@
+{
+  "request": {
+    "name": "get_billing_context",
+    "arguments": {
+      "period": {
+        "start": "2026-11-16T00:00:00+03:00",
+        "endExclusive": "2026-11-19T23:59:00+03:00"
+      },
+      "deviceIds": [
+        "washing-machine",
+        "refrigerator"
+      ]
+    }
+  },
+  "response": {
+    "name": "get_billing_context",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation; independent 10-missing-tariff variant",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-10-missing-tariff",
+      "settingsRevision": 1,
+      "dataRevision": "variant-10"
+    },
+    "data": {
+      "status": "partial",
+      "period": {
+        "start": "2026-11-16T00:00:00+03:00",
+        "endExclusive": "2026-11-19T23:59:00+03:00"
+      },
+      "selectedCost": {
+        "id": "week-cost",
+        "value": null,
+        "unit": "TRY",
+        "classification": "estimated",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": "tariff_missing",
+        "explanation": "Configure the effective tariff before calculating monetary results."
+      },
+      "appliances": [
+        {
+          "deviceId": "washing-machine",
+          "cost": {
+            "id": "washing-machine-cost",
+            "value": null,
+            "unit": "TRY",
+            "classification": "estimated",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": "tariff_missing",
+            "explanation": "Effective tariff unavailable."
+          }
+        },
+        {
+          "deviceId": "refrigerator",
+          "cost": {
+            "id": "refrigerator-cost",
+            "value": null,
+            "unit": "TRY",
+            "classification": "estimated",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": "tariff_missing",
+            "explanation": "Effective tariff unavailable."
+          }
+        },
+        {
+          "deviceId": "television",
+          "cost": {
+            "id": "television-cost",
+            "value": null,
+            "unit": "TRY",
+            "classification": "estimated",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": "tariff_missing",
+            "explanation": "Effective tariff unavailable."
+          }
+        },
+        {
+          "deviceId": "computer",
+          "cost": {
+            "id": "computer-cost",
+            "value": null,
+            "unit": "TRY",
+            "classification": "estimated",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": "tariff_missing",
+            "explanation": "Effective tariff unavailable."
+          }
+        }
+      ],
+      "selectionCost": {
+        "id": "pair-cost",
+        "value": null,
+        "unit": "TRY",
+        "classification": "estimated",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": "tariff_missing",
+        "explanation": "Configure the effective tariff before calculating monetary results."
+      },
+      "tariffSegments": [],
+      "chargeBasis": "energy_only",
+      "excludedComponents": [
+        "other_invoice_charges"
+      ],
+      "billingCycle": {
+        "start": "2026-11-01T00:00:00+03:00",
+        "endExclusive": "2026-12-01T00:00:00+03:00"
+      },
+      "cycleCostToDate": {
+        "id": "mtd-cost",
+        "value": null,
+        "unit": "TRY",
+        "classification": "estimated",
+        "period": {
+          "start": "2026-11-01T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": "tariff_missing",
+        "explanation": "Configure the effective tariff before calculating monetary results."
+      },
+      "budget": {
+        "id": "cycle-budget",
+        "value": 1200,
+        "unit": "TRY",
+        "classification": "recorded",
+        "period": {
+          "start": "2026-11-01T00:00:00+03:00",
+          "endExclusive": "2026-12-01T00:00:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "remainingBudget": {
+        "id": "remaining-budget",
+        "value": null,
+        "unit": "TRY",
+        "classification": "derived",
+        "period": {
+          "start": "2026-11-01T00:00:00+03:00",
+          "endExclusive": "2026-12-01T00:00:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": "tariff_missing",
+        "explanation": "Configure the effective tariff before calculating monetary results."
+      },
+      "budgetUtilization": {
+        "id": "budget-used",
+        "value": null,
+        "unit": "percent",
+        "classification": "derived",
+        "period": {
+          "start": "2026-11-01T00:00:00+03:00",
+          "endExclusive": "2026-12-01T00:00:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": "tariff_missing",
+        "explanation": "Cost cannot be compared to budget without the tariff."
+      },
+      "forecastBudget": null,
+      "limitations": [
+        "Independent missing-tariff variant. Saved budget remains available; consumption is queried independently."
+      ]
+    }
+  }
+}

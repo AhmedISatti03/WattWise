@@ -1,0 +1,146 @@
+{
+  "request": {
+    "clientMessageId": "b8d92465-bbd7-4f03-9fac-8e420b5e7601",
+    "conversationId": null,
+    "message": "Am I using more electricity than last week?",
+    "locale": "en"
+  },
+  "response": {
+    "messageId": "fixture-message",
+    "clientMessageId": "b8d92465-bbd7-4f03-9fac-8e420b5e7601",
+    "conversationId": "fixture-conversation",
+    "locale": "en",
+    "status": "answered",
+    "answerKind": "household_evidence",
+    "answerText": "For equivalent elapsed periods, recorded household energy is 84 kWh versus 70 kWh: a 20% increase. This is synthetic data through 19 November at 23:59 Europe/Istanbul.",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-contract-run",
+      "settingsRevision": 1,
+      "dataRevision": "fixture-r1"
+    },
+    "references": [
+      {
+        "classification": "recorded",
+        "dataRevision": "fixture-r1",
+        "unavailableReason": null,
+        "explanation": null,
+        "observedAt": null,
+        "receivedAt": null,
+        "isStale": null,
+        "kind": "metric",
+        "id": "household-week",
+        "value": 84,
+        "unit": "kWh",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "calculatedAt": null,
+        "sourceType": "synthetic",
+        "sampleRunId": "ww-syn-001-contract-run",
+        "settingsRevision": 1,
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "limitations": []
+      },
+      {
+        "classification": "recorded",
+        "dataRevision": "fixture-r1",
+        "unavailableReason": null,
+        "explanation": null,
+        "observedAt": null,
+        "receivedAt": null,
+        "isStale": null,
+        "kind": "metric",
+        "id": "household-prior",
+        "value": 70,
+        "unit": "kWh",
+        "period": {
+          "start": "2026-11-09T00:00:00+03:00",
+          "endExclusive": "2026-11-12T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "calculatedAt": null,
+        "sourceType": "synthetic",
+        "sampleRunId": "ww-syn-001-contract-run",
+        "settingsRevision": 1,
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "limitations": []
+      },
+      {
+        "classification": "derived",
+        "dataRevision": "fixture-r1",
+        "unavailableReason": null,
+        "explanation": null,
+        "observedAt": null,
+        "receivedAt": null,
+        "isStale": null,
+        "kind": "metric",
+        "id": "week-delta",
+        "value": 14,
+        "unit": "kWh",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "calculatedAt": null,
+        "sourceType": "synthetic",
+        "sampleRunId": "ww-syn-001-contract-run",
+        "settingsRevision": 1,
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "limitations": []
+      },
+      {
+        "classification": "derived",
+        "dataRevision": "fixture-r1",
+        "unavailableReason": null,
+        "explanation": null,
+        "observedAt": null,
+        "receivedAt": null,
+        "isStale": null,
+        "kind": "metric",
+        "id": "week-change",
+        "value": 20,
+        "unit": "percent",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "calculatedAt": null,
+        "sourceType": "synthetic",
+        "sampleRunId": "ww-syn-001-contract-run",
+        "settingsRevision": 1,
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "limitations": []
+      }
+    ],
+    "limitations": [
+      "Synthetic data; no implemented chat, authorization or provider execution is demonstrated."
+    ],
+    "clarification": null
+  }
+}

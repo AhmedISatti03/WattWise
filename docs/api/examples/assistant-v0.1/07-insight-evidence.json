@@ -1,0 +1,94 @@
+{
+  "request": {
+    "name": "get_insight_evidence",
+    "arguments": {
+      "topic": "appliance_usage",
+      "period": {
+        "start": "2026-11-16T00:00:00+03:00",
+        "endExclusive": "2026-11-19T23:59:00+03:00"
+      }
+    }
+  },
+  "response": {
+    "name": "get_insight_evidence",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-contract-run",
+      "settingsRevision": 1,
+      "dataRevision": "fixture-r1"
+    },
+    "data": {
+      "status": "available",
+      "selector": {
+        "topic": "appliance_usage",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        }
+      },
+      "insights": [
+        {
+          "ruleId": "fixture-monitored-ranking",
+          "ruleVersion": "1",
+          "generatedAt": "2026-11-19T23:59:00+03:00",
+          "isStale": false,
+          "status": "active",
+          "insightId": "fixture-washing-machine-focus",
+          "topic": "appliance_usage",
+          "period": {
+            "start": "2026-11-16T00:00:00+03:00",
+            "endExclusive": "2026-11-19T23:59:00+03:00"
+          },
+          "observation": "Washing machine has the highest recorded energy among the four monitored appliances: 18 kWh.",
+          "action": "Consider full loads and an appropriate efficient cycle; this is general guidance attached to a recorded ranking.",
+          "impact": null,
+          "references": [
+            {
+              "classification": "recorded",
+              "dataRevision": "fixture-r1",
+              "unavailableReason": null,
+              "explanation": null,
+              "observedAt": null,
+              "receivedAt": null,
+              "isStale": null,
+              "kind": "metric",
+              "id": "washing-machine-week",
+              "value": 18,
+              "unit": "kWh",
+              "period": {
+                "start": "2026-11-16T00:00:00+03:00",
+                "endExclusive": "2026-11-19T23:59:00+03:00"
+              },
+              "asOf": "2026-11-19T23:59:00+03:00",
+              "calculatedAt": null,
+              "sourceType": "synthetic",
+              "sampleRunId": "ww-syn-001-contract-run",
+              "settingsRevision": 1,
+              "coverage": {
+                "status": "complete",
+                "gaps": []
+              },
+              "limitations": []
+            }
+          ],
+          "limitations": [
+            "Ranking does not diagnose a fault or identify unmonitored devices.",
+            "No quantified saving is supported."
+          ]
+        }
+      ],
+      "limitations": [
+        "Topic/period lookup is a proposed interface, not an implemented service."
+      ]
+    }
+  }
+}
