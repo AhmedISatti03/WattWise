@@ -1,0 +1,37 @@
+{
+  "request": {
+    "clientMessageId": "b8d92465-bbd7-4f03-9fac-8e420b5e7601",
+    "conversationId": null,
+    "message": "How much will I use tomorrow?",
+    "locale": "en"
+  },
+  "response": {
+    "messageId": "fixture-message",
+    "clientMessageId": "b8d92465-bbd7-4f03-9fac-8e420b5e7601",
+    "conversationId": "fixture-conversation",
+    "locale": "en",
+    "status": "insufficient_data",
+    "answerKind": "household_evidence",
+    "answerText": "A next-day forecast is not available from the backend. I cannot turn the cycle forecast into a prediction for tomorrow.",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation; independent 11-next-day-unavailable variant",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-11-next-day-unavailable",
+      "settingsRevision": 1,
+      "dataRevision": "variant-11"
+    },
+    "references": [],
+    "limitations": [
+      "Synthetic data; no implemented chat, authorization or provider execution is demonstrated."
+    ],
+    "clarification": null
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "contractVersion": "assistant-0.1-proposal",
+    "requestId": "fixture-error-request"
+  },
+  "error": {
+    "code": "service_unavailable",
+    "message": "Assistant is temporarily unavailable.",
+    "retryable": true,
+    "retryAfterSeconds": 5,
+    "fieldErrors": []
+  }
+}

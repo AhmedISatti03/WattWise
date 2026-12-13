@@ -1,0 +1,321 @@
+{
+  "request": {
+    "name": "get_billing_context",
+    "arguments": {
+      "period": {
+        "start": "2026-11-16T00:00:00+03:00",
+        "endExclusive": "2026-11-19T23:59:00+03:00"
+      },
+      "deviceIds": [
+        "washing-machine",
+        "refrigerator"
+      ]
+    }
+  },
+  "response": {
+    "name": "get_billing_context",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-contract-run",
+      "settingsRevision": 1,
+      "dataRevision": "fixture-r1"
+    },
+    "data": {
+      "status": "available",
+      "period": {
+        "start": "2026-11-16T00:00:00+03:00",
+        "endExclusive": "2026-11-19T23:59:00+03:00"
+      },
+      "selectedCost": {
+        "id": "week-cost",
+        "value": 252,
+        "unit": "TRY",
+        "classification": "estimated",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "appliances": [
+        {
+          "deviceId": "washing-machine",
+          "cost": {
+            "id": "washing-machine-cost",
+            "value": 54,
+            "unit": "TRY",
+            "classification": "estimated",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          }
+        },
+        {
+          "deviceId": "refrigerator",
+          "cost": {
+            "id": "refrigerator-cost",
+            "value": 42,
+            "unit": "TRY",
+            "classification": "estimated",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          }
+        },
+        {
+          "deviceId": "television",
+          "cost": {
+            "id": "television-cost",
+            "value": 24,
+            "unit": "TRY",
+            "classification": "estimated",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          }
+        },
+        {
+          "deviceId": "computer",
+          "cost": {
+            "id": "computer-cost",
+            "value": 18,
+            "unit": "TRY",
+            "classification": "estimated",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          }
+        }
+      ],
+      "selectionCost": {
+        "id": "pair-cost",
+        "value": 96,
+        "unit": "TRY",
+        "classification": "estimated",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "tariffSegments": [
+        {
+          "tariffId": "fictional-flat-tariff-r1",
+          "period": {
+            "start": "2026-11-01T00:00:00+03:00",
+            "endExclusive": "2026-12-01T00:00:00+03:00"
+          },
+          "ratePerKwh": "3.000000",
+          "currency": "TRY",
+          "source": "synthetic",
+          "kind": "fictional_flat_energy"
+        }
+      ],
+      "chargeBasis": "energy_only",
+      "excludedComponents": [
+        "other_invoice_charges"
+      ],
+      "billingCycle": {
+        "start": "2026-11-01T00:00:00+03:00",
+        "endExclusive": "2026-12-01T00:00:00+03:00"
+      },
+      "cycleCostToDate": {
+        "id": "mtd-cost",
+        "value": 780,
+        "unit": "TRY",
+        "classification": "estimated",
+        "period": {
+          "start": "2026-11-01T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "budget": {
+        "id": "cycle-budget",
+        "value": 1200,
+        "unit": "TRY",
+        "classification": "recorded",
+        "period": {
+          "start": "2026-11-01T00:00:00+03:00",
+          "endExclusive": "2026-12-01T00:00:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "remainingBudget": {
+        "id": "remaining-budget",
+        "value": 420,
+        "unit": "TRY",
+        "classification": "derived",
+        "period": {
+          "start": "2026-11-01T00:00:00+03:00",
+          "endExclusive": "2026-12-01T00:00:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "budgetUtilization": {
+        "id": "budget-used",
+        "value": 65,
+        "unit": "percent",
+        "classification": "derived",
+        "period": {
+          "start": "2026-11-01T00:00:00+03:00",
+          "endExclusive": "2026-12-01T00:00:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "forecastBudget": {
+        "forecastId": "fixture-cycle-forecast",
+        "calculatedAt": "2026-11-19T23:59:00+03:00",
+        "projectedCost": {
+          "id": "forecast-cost",
+          "value": 1350,
+          "unit": "TRY",
+          "classification": "forecast",
+          "period": {
+            "start": "2026-11-01T00:00:00+03:00",
+            "endExclusive": "2026-12-01T00:00:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        },
+        "excess": {
+          "id": "forecast-excess",
+          "value": 150,
+          "unit": "TRY",
+          "classification": "derived",
+          "period": {
+            "start": "2026-11-01T00:00:00+03:00",
+            "endExclusive": "2026-12-01T00:00:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        },
+        "excessPercent": {
+          "id": "forecast-excess-percent",
+          "value": 12.5,
+          "unit": "percent",
+          "classification": "derived",
+          "period": {
+            "start": "2026-11-01T00:00:00+03:00",
+            "endExclusive": "2026-12-01T00:00:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        },
+        "conditionalReduction": {
+          "id": "conditional-reduction",
+          "value": 50,
+          "unit": "kWh",
+          "classification": "derived",
+          "period": {
+            "start": "2026-11-01T00:00:00+03:00",
+            "endExclusive": "2026-12-01T00:00:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        }
+      },
+      "limitations": [
+        "November calendar-month billing cycle is an explicit proposed fixture replay assumption.",
+        "Forecast is stipulated; conditional 50 kWh reduction assumes the same flat energy rate and does not guarantee savings."
+      ]
+    }
+  }
+}

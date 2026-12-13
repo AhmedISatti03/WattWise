@@ -1,0 +1,35 @@
+{
+  "request": {
+    "name": "get_forecast",
+    "arguments": {
+      "target": "next_day",
+      "period": {
+        "start": "2026-11-20T00:00:00+03:00",
+        "endExclusive": "2026-11-21T00:00:00+03:00"
+      }
+    }
+  },
+  "response": {
+    "name": "get_forecast",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation; independent 11-next-day-unavailable variant",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-11-next-day-unavailable",
+      "settingsRevision": 1,
+      "dataRevision": "variant-11"
+    },
+    "data": {
+      "status": "unavailable",
+      "reason": "next_day_forecast_not_implemented",
+      "explanation": "Requested evidence is unavailable; no numeric result is fabricated."
+    }
+  }
+}

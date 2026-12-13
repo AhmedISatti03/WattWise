@@ -1,0 +1,72 @@
+{
+  "request": {
+    "name": "get_household_summary",
+    "arguments": {
+      "period": {
+        "start": "2026-11-01T00:00:00+03:00",
+        "endExclusive": "2026-11-19T23:59:00+03:00"
+      }
+    }
+  },
+  "response": {
+    "name": "get_household_summary",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-contract-run",
+      "settingsRevision": 1,
+      "dataRevision": "fixture-r1"
+    },
+    "data": {
+      "status": "partial",
+      "household": {
+        "id": "26-month-to-date.json",
+        "value": 260,
+        "unit": "kWh",
+        "classification": "recorded",
+        "period": {
+          "start": "2026-11-01T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "appliances": [],
+      "other": {
+        "id": "other-unavailable",
+        "value": null,
+        "unit": "kWh",
+        "classification": "recorded",
+        "period": {
+          "start": "2026-11-01T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": "not_in_reference_fixture",
+        "explanation": "Unavailable in this synthetic example."
+      },
+      "selection": null,
+      "comparison": null,
+      "limitations": [
+        "Reference supplies only this household total; no appliance allocation for this interval is invented."
+      ]
+    }
+  }
+}

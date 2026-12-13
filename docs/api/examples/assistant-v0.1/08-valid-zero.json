@@ -1,0 +1,303 @@
+{
+  "request": {
+    "name": "get_household_summary",
+    "arguments": {
+      "period": {
+        "start": "2026-11-16T00:00:00+03:00",
+        "endExclusive": "2026-11-19T23:59:00+03:00"
+      },
+      "comparisonPeriod": {
+        "start": "2026-11-09T00:00:00+03:00",
+        "endExclusive": "2026-11-12T23:59:00+03:00"
+      }
+    }
+  },
+  "response": {
+    "name": "get_household_summary",
+    "meta": {
+      "contractVersion": "assistant-0.1-proposal",
+      "requestId": "fixture-request",
+      "asOf": "2026-11-19T23:59:00+03:00",
+      "generatedAt": "2026-11-19T23:59:00+03:00",
+      "timezone": "Europe/Istanbul",
+      "clockMode": "simulation",
+      "sourceType": "synthetic",
+      "sample": true,
+      "sampleLabel": "Synthetic WW-SYN-001 contract example — not real measurements or simulator validation; independent 08-valid-zero variant",
+      "fixtureId": "WW-SYN-001",
+      "sampleRunId": "ww-syn-001-08-valid-zero",
+      "settingsRevision": 1,
+      "dataRevision": "variant-08"
+    },
+    "data": {
+      "status": "available",
+      "household": {
+        "id": "household-zero",
+        "value": 0,
+        "unit": "kWh",
+        "classification": "recorded",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "appliances": [
+        {
+          "deviceId": "washing-machine",
+          "name": "Washing machine",
+          "energy": {
+            "id": "washing-machine-zero",
+            "value": 0,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "share": {
+            "id": "washing-machine-share",
+            "value": null,
+            "unit": "percent",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": "zero_denominator",
+            "explanation": "Unavailable in this synthetic example."
+          },
+          "rank": null
+        },
+        {
+          "deviceId": "refrigerator",
+          "name": "Refrigerator",
+          "energy": {
+            "id": "refrigerator-zero",
+            "value": 0,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "share": {
+            "id": "refrigerator-share",
+            "value": null,
+            "unit": "percent",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": "zero_denominator",
+            "explanation": "Unavailable in this synthetic example."
+          },
+          "rank": null
+        },
+        {
+          "deviceId": "television",
+          "name": "Television",
+          "energy": {
+            "id": "television-zero",
+            "value": 0,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "share": {
+            "id": "television-share",
+            "value": null,
+            "unit": "percent",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": "zero_denominator",
+            "explanation": "Unavailable in this synthetic example."
+          },
+          "rank": null
+        },
+        {
+          "deviceId": "computer",
+          "name": "Computer",
+          "energy": {
+            "id": "computer-zero",
+            "value": 0,
+            "unit": "kWh",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "share": {
+            "id": "computer-share",
+            "value": null,
+            "unit": "percent",
+            "classification": "recorded",
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": "zero_denominator",
+            "explanation": "Unavailable in this synthetic example."
+          },
+          "rank": null
+        }
+      ],
+      "other": {
+        "id": "other-zero",
+        "value": 0,
+        "unit": "kWh",
+        "classification": "derived",
+        "period": {
+          "start": "2026-11-16T00:00:00+03:00",
+          "endExclusive": "2026-11-19T23:59:00+03:00"
+        },
+        "asOf": "2026-11-19T23:59:00+03:00",
+        "coverage": {
+          "status": "complete",
+          "gaps": []
+        },
+        "unavailableReason": null,
+        "explanation": null
+      },
+      "selection": null,
+      "comparison": {
+        "current": {
+          "id": "current-zero",
+          "value": 0,
+          "unit": "kWh",
+          "classification": "recorded",
+          "period": {
+            "start": "2026-11-16T00:00:00+03:00",
+            "endExclusive": "2026-11-19T23:59:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        },
+        "previous": {
+          "id": "previous-zero",
+          "value": 0,
+          "unit": "kWh",
+          "classification": "recorded",
+          "period": {
+            "start": "2026-11-09T00:00:00+03:00",
+            "endExclusive": "2026-11-12T23:59:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        },
+        "absoluteChange": {
+          "id": "zero-delta",
+          "value": 0,
+          "unit": "kWh",
+          "classification": "derived",
+          "period": {
+            "start": "2026-11-16T00:00:00+03:00",
+            "endExclusive": "2026-11-19T23:59:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": null,
+          "explanation": null
+        },
+        "percentChange": {
+          "id": "zero-change",
+          "value": null,
+          "unit": "percent",
+          "classification": "recorded",
+          "period": {
+            "start": "2026-11-16T00:00:00+03:00",
+            "endExclusive": "2026-11-19T23:59:00+03:00"
+          },
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "coverage": {
+            "status": "complete",
+            "gaps": []
+          },
+          "unavailableReason": "zero_baseline",
+          "explanation": "Unavailable in this synthetic example."
+        },
+        "comparable": true
+      },
+      "limitations": [
+        "Independent edge-case variant, not the WW-SYN-001 normal readings. Valid zero energy remains zero; undefined percentages remain null."
+      ]
+    }
+  }
+}
