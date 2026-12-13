@@ -24,3 +24,12 @@ export const sample = {
 };
 export const money = (value: number) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'TRY', currencyDisplay: 'narrowSymbol' }).format(value);
 export const energy = (value: number) => `${value.toFixed(2)} kWh`;
+
+// The Consumption placeholder still uses the old sample week until its own migration.
+export const sampleBuckets = sample.weekly.map((d, i) => ({
+  start: `2026-10-${21 + i}T00:00:00+03:00`,
+  endExclusive: `2026-10-${22 + i}T00:00:00+03:00`,
+  value: d.kwh,
+  partialBucket: false,
+  coverage: { status: 'complete' as const, gaps: [] },
+}));

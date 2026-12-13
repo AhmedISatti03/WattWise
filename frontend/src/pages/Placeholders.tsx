@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, FileText, Monitor, Plug, Settings2 } from 'lucide-react';
 import { Button, EmptyState, Field, Panel, Placeholder } from '../components/ui';
 import { Trend } from '../components/LazyTrend';
-import { energy, sample } from '../data/sample';
+import { energy, sample, sampleBuckets } from '../data/sample';
 
 export function Bills() {
   return <><Placeholder>Bill upload, extraction and confirmation will be implemented after the supplier fields are agreed.</Placeholder><Panel title="Your electricity bills" subtitle="Confirmed historical records will appear here" aside={<Link className="button secondary" to="/bills/new">Add bill <ArrowRight size={16} /></Link>}><EmptyState title="No bills added"><p>This foundation does not upload or store files.</p><Link className="text-link" to="/bills/new">Preview bill entry <ArrowRight size={16} /></Link></EmptyState></Panel></>;
@@ -20,7 +20,7 @@ export function Devices() {
 }
 function Device({ name, stale = false }: { name: string; stale?: boolean }) { return <div className="device-row"><Plug size={22} /><div><strong>{name}</strong><p className="small muted">Last sample measurement {stale ? '14:20' : '14:30'}</p></div><span className={`pill ${stale ? 'warm' : ''}`}>{stale ? 'Sample · stale' : 'Sample · reporting'}</span></div>; }
 export function Consumption() {
-  return <><Placeholder>Chart and values use fixed sample fixtures; period and appliance filters will be added with the data contract.</Placeholder><Panel title="Household consumption" subtitle="21–27 October 2026 · Europe/Istanbul · seven complete sample days"><Trend /></Panel><Panel title="Appliance contributions" subtitle="27 October · household total 12.00 kWh"><div className="contribution-list">{sample.contributions.map(c => <div className="contribution-row" key={c.name}><span className="legend-dot" style={{ background: c.color }} /><span>{c.name}<small>{c.scope}</small></span><strong>{energy(c.kwh)}</strong></div>)}</div><p className="footnote">12 − 4 − 1 − 2 = 5 kWh calculated other consumption. Never add these contributions to the household total again.</p></Panel></>;
+  return <><Placeholder>Chart and values use fixed sample fixtures; period and appliance filters will be added with the data contract.</Placeholder><Panel title="Household consumption" subtitle="21–27 October 2026 · Europe/Istanbul · seven complete sample days"><Trend buckets={sampleBuckets} /></Panel><Panel title="Appliance contributions" subtitle="27 October · household total 12.00 kWh"><div className="contribution-list">{sample.contributions.map(c => <div className="contribution-row" key={c.name}><span className="legend-dot" style={{ background: c.color }} /><span>{c.name}<small>{c.scope}</small></span><strong>{energy(c.kwh)}</strong></div>)}</div><p className="footnote">12 − 4 − 1 − 2 = 5 kWh calculated other consumption. Never add these contributions to the household total again.</p></Panel></>;
 }
 export function Settings({ setup = false }: { setup?: boolean }) {
   const [name, setName] = useState('My home'); const [budget, setBudget] = useState('800.00');
