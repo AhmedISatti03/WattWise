@@ -1,0 +1,3620 @@
+{
+  "version": "1.0.0",
+  "existing": {
+    "11": "../../api/examples/assistant-v0.1/11-next-day-unavailable.json",
+    "22": "../../api/examples/assistant-v0.1/22-provider-error.json",
+    "23": "../../api/examples/assistant-v0.1/23-unauthorized.json",
+    "24": "../../api/examples/assistant-v0.1/24-unowned-record.json",
+    "25": "../../api/examples/assistant-v0.1/25-yesterday.json",
+    "26": "../../api/examples/assistant-v0.1/26-month-to-date.json",
+    "01": "../../api/examples/assistant-v0.1/01-household-summary.json",
+    "02": "../../api/examples/assistant-v0.1/02-consumption-trend.json",
+    "04": "../../api/examples/assistant-v0.1/04-billing-context.json",
+    "05": "../../api/examples/assistant-v0.1/05-cycle-forecast.json",
+    "06": "../../api/examples/assistant-v0.1/06-next-day-stipulated.json",
+    "07": "../../api/examples/assistant-v0.1/07-insight-evidence.json",
+    "09": "../../api/examples/assistant-v0.1/09-disconnected-device.json"
+  },
+  "synthetic": {
+    "devices": {
+      "request": {
+        "name": "get_device_status",
+        "arguments": {}
+      },
+      "response": {
+        "name": "get_device_status",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "devices",
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "generatedAt": "2026-11-19T23:59:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-devices",
+          "sampleRunId": "eval-devices",
+          "settingsRevision": 1,
+          "dataRevision": "eval-devices-r1"
+        },
+        "data": {
+          "status": "partial",
+          "currentPower": {
+            "id": "devices-w",
+            "value": null,
+            "period": null,
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "unit": "W",
+            "classification": "recorded",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "observedAt": null,
+          "receivedAt": null,
+          "devices": [
+            {
+              "deviceId": "dishwasher",
+              "name": "Dishwasher",
+              "status": "reporting",
+              "scope": "appliance",
+              "observedAt": "2026-11-19T23:58:00+03:00",
+              "receivedAt": "2026-11-19T23:58:00+03:00",
+              "reason": null
+            },
+            {
+              "deviceId": "utility-plug",
+              "name": "Utility plug",
+              "status": "disconnected",
+              "scope": "appliance",
+              "observedAt": "2026-11-19T13:10:00+03:00",
+              "receivedAt": "2026-11-19T13:10:00+03:00",
+              "reason": "last_observation_not_current"
+            }
+          ],
+          "collector": {
+            "collectorId": "fixture-collector",
+            "status": "unknown",
+            "lastContactAt": null,
+            "reason": "not_in_reference_fixture"
+          },
+          "limitations": []
+        }
+      }
+    },
+    "power": {
+      "request": {
+        "name": "get_device_status",
+        "arguments": {}
+      },
+      "response": {
+        "name": "get_device_status",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "power",
+          "asOf": "2026-11-19T14:30:00+03:00",
+          "generatedAt": "2026-11-19T14:30:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-power",
+          "sampleRunId": "eval-power",
+          "settingsRevision": 1,
+          "dataRevision": "eval-power-r1"
+        },
+        "data": {
+          "status": "partial",
+          "currentPower": {
+            "id": "power-w",
+            "value": 820,
+            "period": null,
+            "asOf": "2026-11-19T14:30:00+03:00",
+            "unit": "W",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "observedAt": "2026-11-19T14:30:00+03:00",
+          "receivedAt": "2026-11-19T14:30:00+03:00",
+          "devices": [],
+          "collector": {
+            "collectorId": "fixture-collector",
+            "status": "unknown",
+            "lastContactAt": null,
+            "reason": "not_in_reference_fixture"
+          },
+          "limitations": []
+        }
+      }
+    },
+    "stale": {
+      "request": {
+        "name": "get_device_status",
+        "arguments": {}
+      },
+      "response": {
+        "name": "get_device_status",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "stale",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-stale",
+          "sampleRunId": "eval-stale",
+          "settingsRevision": 1,
+          "dataRevision": "eval-stale-r1"
+        },
+        "data": {
+          "status": "partial",
+          "currentPower": {
+            "id": "stale-w",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "W",
+            "classification": "recorded",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "observedAt": null,
+          "receivedAt": null,
+          "devices": [
+            {
+              "deviceId": "fridge",
+              "name": "Fridge",
+              "status": "stale",
+              "scope": "appliance",
+              "observedAt": "2026-12-02T08:13:00+03:00",
+              "receivedAt": "2026-12-02T08:13:00+03:00",
+              "reason": "last_observation_not_current"
+            }
+          ],
+          "collector": {
+            "collectorId": "fixture-collector",
+            "status": "unknown",
+            "lastContactAt": null,
+            "reason": "not_in_reference_fixture"
+          },
+          "limitations": []
+        }
+      }
+    },
+    "today": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-11-19T00:00:00+03:00",
+            "endExclusive": "2026-11-19T14:30:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "today",
+          "asOf": "2026-11-19T14:30:00+03:00",
+          "generatedAt": "2026-11-19T14:30:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-today",
+          "sampleRunId": "eval-today",
+          "settingsRevision": 1,
+          "dataRevision": "eval-today-r1"
+        },
+        "data": {
+          "status": "partial",
+          "household": {
+            "id": "today-household",
+            "value": 8.4,
+            "period": {
+              "start": "2026-11-19T00:00:00+03:00",
+              "endExclusive": "2026-11-19T14:30:00+03:00"
+            },
+            "asOf": "2026-11-19T14:30:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "other": {
+            "id": "today-other",
+            "value": null,
+            "period": {
+              "start": "2026-11-19T00:00:00+03:00",
+              "endExclusive": "2026-11-19T14:30:00+03:00"
+            },
+            "asOf": "2026-11-19T14:30:00+03:00",
+            "unit": "kWh",
+            "classification": "derived",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "selection": null,
+          "comparison": null,
+          "limitations": [
+            "Appliance allocation unavailable."
+          ]
+        }
+      }
+    },
+    "zero": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-11-18T00:00:00+03:00",
+            "endExclusive": "2026-11-19T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "zero",
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "generatedAt": "2026-11-19T23:59:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-zero",
+          "sampleRunId": "eval-zero",
+          "settingsRevision": 1,
+          "dataRevision": "eval-zero-r1"
+        },
+        "data": {
+          "status": "partial",
+          "household": {
+            "id": "zero-household",
+            "value": 0,
+            "period": {
+              "start": "2026-11-18T00:00:00+03:00",
+              "endExclusive": "2026-11-19T00:00:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "other": {
+            "id": "zero-other",
+            "value": null,
+            "period": {
+              "start": "2026-11-18T00:00:00+03:00",
+              "endExclusive": "2026-11-19T00:00:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "unit": "kWh",
+            "classification": "derived",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "selection": null,
+          "comparison": null,
+          "limitations": [
+            "Appliance allocation unavailable."
+          ]
+        }
+      }
+    },
+    "zeroBase": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-11-16T00:00:00+03:00",
+            "endExclusive": "2026-11-19T23:59:00+03:00"
+          },
+          "comparisonPeriod": {
+            "start": "2026-11-09T00:00:00+03:00",
+            "endExclusive": "2026-11-12T23:59:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "zeroBase",
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "generatedAt": "2026-11-19T23:59:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-zeroBase",
+          "sampleRunId": "eval-zeroBase",
+          "settingsRevision": 1,
+          "dataRevision": "eval-zeroBase-r1"
+        },
+        "data": {
+          "status": "partial",
+          "household": {
+            "id": "zeroBase-household",
+            "value": 10,
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "other": {
+            "id": "zeroBase-other",
+            "value": null,
+            "period": {
+              "start": "2026-11-16T00:00:00+03:00",
+              "endExclusive": "2026-11-19T23:59:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "unit": "kWh",
+            "classification": "derived",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "selection": null,
+          "comparison": {
+            "current": {
+              "id": "zeroBase-household",
+              "value": 10,
+              "period": {
+                "start": "2026-11-16T00:00:00+03:00",
+                "endExclusive": "2026-11-19T23:59:00+03:00"
+              },
+              "asOf": "2026-11-19T23:59:00+03:00",
+              "unit": "kWh",
+              "classification": "recorded",
+              "coverage": {
+                "status": "complete",
+                "gaps": []
+              },
+              "unavailableReason": null,
+              "explanation": null
+            },
+            "previous": {
+              "id": "zeroBase-previous",
+              "value": 0,
+              "period": {
+                "start": "2026-11-09T00:00:00+03:00",
+                "endExclusive": "2026-11-12T23:59:00+03:00"
+              },
+              "asOf": "2026-11-19T23:59:00+03:00",
+              "unit": "kWh",
+              "classification": "recorded",
+              "coverage": {
+                "status": "complete",
+                "gaps": []
+              },
+              "unavailableReason": null,
+              "explanation": null
+            },
+            "absoluteChange": {
+              "id": "zeroBase-delta",
+              "value": 10,
+              "period": {
+                "start": "2026-11-16T00:00:00+03:00",
+                "endExclusive": "2026-11-19T23:59:00+03:00"
+              },
+              "asOf": "2026-11-19T23:59:00+03:00",
+              "unit": "kWh",
+              "classification": "derived",
+              "coverage": {
+                "status": "complete",
+                "gaps": []
+              },
+              "unavailableReason": null,
+              "explanation": null
+            },
+            "percentChange": {
+              "id": "zeroBase-delta-percent",
+              "value": null,
+              "period": {
+                "start": "2026-11-16T00:00:00+03:00",
+                "endExclusive": "2026-11-19T23:59:00+03:00"
+              },
+              "asOf": "2026-11-19T23:59:00+03:00",
+              "unit": "percent",
+              "classification": "derived",
+              "coverage": {
+                "status": "none",
+                "gaps": []
+              },
+              "unavailableReason": "zero_baseline",
+              "explanation": "zero baseline"
+            },
+            "comparable": true
+          },
+          "limitations": [
+            "Appliance allocation unavailable."
+          ]
+        }
+      }
+    },
+    "dayDec": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-12-03T00:00:00+03:00",
+            "endExclusive": "2026-12-04T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "dayDec",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-dayDec",
+          "sampleRunId": "eval-dayDec",
+          "settingsRevision": 1,
+          "dataRevision": "eval-dayDec-r1"
+        },
+        "data": {
+          "status": "partial",
+          "household": {
+            "id": "dayDec-household",
+            "value": 16.4,
+            "period": {
+              "start": "2026-12-03T00:00:00+03:00",
+              "endExclusive": "2026-12-04T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "other": {
+            "id": "dayDec-other",
+            "value": null,
+            "period": {
+              "start": "2026-12-03T00:00:00+03:00",
+              "endExclusive": "2026-12-04T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "derived",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "selection": null,
+          "comparison": null,
+          "limitations": [
+            "Appliance allocation unavailable."
+          ]
+        }
+      }
+    },
+    "ranking": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-12-01T00:00:00+03:00",
+            "endExclusive": "2026-12-08T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "ranking",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-ranking",
+          "sampleRunId": "eval-ranking",
+          "settingsRevision": 1,
+          "dataRevision": "eval-ranking-r1"
+        },
+        "data": {
+          "status": "available",
+          "household": {
+            "id": "ranking-household",
+            "value": 60,
+            "period": {
+              "start": "2026-12-01T00:00:00+03:00",
+              "endExclusive": "2026-12-08T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [
+            {
+              "deviceId": "heater",
+              "name": "Heater",
+              "energy": {
+                "id": "ranking-heater",
+                "value": 21,
+                "period": {
+                  "start": "2026-12-01T00:00:00+03:00",
+                  "endExclusive": "2026-12-08T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              },
+              "share": {
+                "id": "ranking-heater-share",
+                "value": 35,
+                "period": {
+                  "start": "2026-12-01T00:00:00+03:00",
+                  "endExclusive": "2026-12-08T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "percent",
+                "classification": "derived",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              },
+              "rank": 1
+            },
+            {
+              "deviceId": "dryer",
+              "name": "Dryer",
+              "energy": {
+                "id": "ranking-dryer",
+                "value": 13,
+                "period": {
+                  "start": "2026-12-01T00:00:00+03:00",
+                  "endExclusive": "2026-12-08T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              },
+              "share": {
+                "id": "ranking-dryer-share",
+                "value": 21.666666666666668,
+                "period": {
+                  "start": "2026-12-01T00:00:00+03:00",
+                  "endExclusive": "2026-12-08T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "percent",
+                "classification": "derived",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              },
+              "rank": 2
+            },
+            {
+              "deviceId": "fridge",
+              "name": "Fridge",
+              "energy": {
+                "id": "ranking-fridge",
+                "value": 9,
+                "period": {
+                  "start": "2026-12-01T00:00:00+03:00",
+                  "endExclusive": "2026-12-08T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              },
+              "share": {
+                "id": "ranking-fridge-share",
+                "value": 15,
+                "period": {
+                  "start": "2026-12-01T00:00:00+03:00",
+                  "endExclusive": "2026-12-08T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "percent",
+                "classification": "derived",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              },
+              "rank": 3
+            }
+          ],
+          "other": {
+            "id": "ranking-other",
+            "value": 17,
+            "period": {
+              "start": "2026-12-01T00:00:00+03:00",
+              "endExclusive": "2026-12-08T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "derived",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "selection": null,
+          "comparison": null,
+          "limitations": []
+        }
+      }
+    },
+    "weekends": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-12-05T00:00:00+03:00",
+            "endExclusive": "2026-12-07T00:00:00+03:00"
+          },
+          "comparisonPeriod": {
+            "start": "2026-11-28T00:00:00+03:00",
+            "endExclusive": "2026-11-30T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "weekends",
+          "asOf": "2026-12-07T00:00:00+03:00",
+          "generatedAt": "2026-12-07T00:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-weekends",
+          "sampleRunId": "eval-weekends",
+          "settingsRevision": 1,
+          "dataRevision": "eval-weekends-r1"
+        },
+        "data": {
+          "status": "partial",
+          "household": {
+            "id": "weekends-household",
+            "value": 31.5,
+            "period": {
+              "start": "2026-12-05T00:00:00+03:00",
+              "endExclusive": "2026-12-07T00:00:00+03:00"
+            },
+            "asOf": "2026-12-07T00:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "other": {
+            "id": "weekends-other",
+            "value": null,
+            "period": {
+              "start": "2026-12-05T00:00:00+03:00",
+              "endExclusive": "2026-12-07T00:00:00+03:00"
+            },
+            "asOf": "2026-12-06T23:59:00+03:00",
+            "unit": "kWh",
+            "classification": "derived",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "selection": null,
+          "comparison": {
+            "current": {
+              "id": "weekends-household",
+              "value": 31.5,
+              "period": {
+                "start": "2026-12-05T00:00:00+03:00",
+                "endExclusive": "2026-12-07T00:00:00+03:00"
+              },
+              "asOf": "2026-12-07T00:00:00+03:00",
+              "unit": "kWh",
+              "classification": "recorded",
+              "coverage": {
+                "status": "complete",
+                "gaps": []
+              },
+              "unavailableReason": null,
+              "explanation": null
+            },
+            "previous": {
+              "id": "weekends-previous",
+              "value": 35,
+              "period": {
+                "start": "2026-11-28T00:00:00+03:00",
+                "endExclusive": "2026-11-30T00:00:00+03:00"
+              },
+              "asOf": "2026-12-07T00:00:00+03:00",
+              "unit": "kWh",
+              "classification": "recorded",
+              "coverage": {
+                "status": "complete",
+                "gaps": []
+              },
+              "unavailableReason": null,
+              "explanation": null
+            },
+            "absoluteChange": {
+              "id": "weekends-delta",
+              "value": -3.5,
+              "period": {
+                "start": "2026-12-05T00:00:00+03:00",
+                "endExclusive": "2026-12-07T00:00:00+03:00"
+              },
+              "asOf": "2026-12-07T00:00:00+03:00",
+              "unit": "kWh",
+              "classification": "derived",
+              "coverage": {
+                "status": "complete",
+                "gaps": []
+              },
+              "unavailableReason": null,
+              "explanation": null
+            },
+            "percentChange": {
+              "id": "weekends-delta-percent",
+              "value": -10,
+              "period": {
+                "start": "2026-12-05T00:00:00+03:00",
+                "endExclusive": "2026-12-07T00:00:00+03:00"
+              },
+              "asOf": "2026-12-07T00:00:00+03:00",
+              "unit": "percent",
+              "classification": "derived",
+              "coverage": {
+                "status": "complete",
+                "gaps": []
+              },
+              "unavailableReason": null,
+              "explanation": null
+            },
+            "comparable": true
+          },
+          "limitations": [
+            "Appliance allocation unavailable."
+          ]
+        }
+      }
+    },
+    "weekend": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-12-05T00:00:00+03:00",
+            "endExclusive": "2026-12-07T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "weekend",
+          "asOf": "2026-12-07T15:00:00+03:00",
+          "generatedAt": "2026-12-07T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-weekend-evening",
+          "sampleRunId": "eval-weekend-evening",
+          "settingsRevision": 1,
+          "dataRevision": "eval-weekend-evening-r1"
+        },
+        "data": {
+          "status": "partial",
+          "household": {
+            "id": "weekend-household",
+            "value": 29,
+            "period": {
+              "start": "2026-12-05T00:00:00+03:00",
+              "endExclusive": "2026-12-07T00:00:00+03:00"
+            },
+            "asOf": "2026-12-07T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "other": {
+            "id": "weekend-other",
+            "value": null,
+            "period": {
+              "start": "2026-12-05T00:00:00+03:00",
+              "endExclusive": "2026-12-07T00:00:00+03:00"
+            },
+            "asOf": "2026-12-07T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "derived",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "selection": null,
+          "comparison": null,
+          "limitations": [
+            "Appliance allocation unavailable."
+          ]
+        }
+      }
+    },
+    "evening": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-12-06T18:00:00+03:00",
+            "endExclusive": "2026-12-06T22:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "evening",
+          "asOf": "2026-12-07T15:00:00+03:00",
+          "generatedAt": "2026-12-07T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-weekend-evening",
+          "sampleRunId": "eval-weekend-evening",
+          "settingsRevision": 1,
+          "dataRevision": "eval-weekend-evening-r1"
+        },
+        "data": {
+          "status": "partial",
+          "household": {
+            "id": "evening-household",
+            "value": 4.2,
+            "period": {
+              "start": "2026-12-06T18:00:00+03:00",
+              "endExclusive": "2026-12-06T22:00:00+03:00"
+            },
+            "asOf": "2026-12-07T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "other": {
+            "id": "evening-other",
+            "value": null,
+            "period": {
+              "start": "2026-12-06T18:00:00+03:00",
+              "endExclusive": "2026-12-06T22:00:00+03:00"
+            },
+            "asOf": "2026-12-07T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "derived",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "selection": null,
+          "comparison": null,
+          "limitations": [
+            "Appliance allocation unavailable."
+          ]
+        }
+      }
+    },
+    "pairDec": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-12-06T00:00:00+03:00",
+            "endExclusive": "2026-12-07T00:00:00+03:00"
+          },
+          "deviceIds": [
+            "oven",
+            "dishwasher"
+          ]
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "pairDec",
+          "asOf": "2026-12-07T15:00:00+03:00",
+          "generatedAt": "2026-12-07T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-pairDec",
+          "sampleRunId": "eval-pairDec",
+          "settingsRevision": 1,
+          "dataRevision": "eval-pairDec-r1"
+        },
+        "data": {
+          "status": "available",
+          "household": {
+            "id": "pairDec-household",
+            "value": 10,
+            "period": {
+              "start": "2026-12-06T00:00:00+03:00",
+              "endExclusive": "2026-12-07T00:00:00+03:00"
+            },
+            "asOf": "2026-12-07T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [
+            {
+              "deviceId": "oven",
+              "name": "Oven",
+              "energy": {
+                "id": "pairDec-oven",
+                "value": 3.2,
+                "period": {
+                  "start": "2026-12-06T00:00:00+03:00",
+                  "endExclusive": "2026-12-07T00:00:00+03:00"
+                },
+                "asOf": "2026-12-07T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              },
+              "share": {
+                "id": "pairDec-oven-share",
+                "value": 32,
+                "period": {
+                  "start": "2026-12-06T00:00:00+03:00",
+                  "endExclusive": "2026-12-07T00:00:00+03:00"
+                },
+                "asOf": "2026-12-07T15:00:00+03:00",
+                "unit": "percent",
+                "classification": "derived",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              },
+              "rank": 1
+            },
+            {
+              "deviceId": "dishwasher",
+              "name": "Dishwasher",
+              "energy": {
+                "id": "pairDec-dishwasher",
+                "value": 1.6,
+                "period": {
+                  "start": "2026-12-06T00:00:00+03:00",
+                  "endExclusive": "2026-12-07T00:00:00+03:00"
+                },
+                "asOf": "2026-12-07T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              },
+              "share": {
+                "id": "pairDec-dishwasher-share",
+                "value": 16,
+                "period": {
+                  "start": "2026-12-06T00:00:00+03:00",
+                  "endExclusive": "2026-12-07T00:00:00+03:00"
+                },
+                "asOf": "2026-12-07T15:00:00+03:00",
+                "unit": "percent",
+                "classification": "derived",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              },
+              "rank": 2
+            }
+          ],
+          "other": {
+            "id": "pairDec-other",
+            "value": 5.199999999999999,
+            "period": {
+              "start": "2026-12-06T00:00:00+03:00",
+              "endExclusive": "2026-12-07T00:00:00+03:00"
+            },
+            "asOf": "2026-12-07T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "derived",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "selection": {
+            "deviceIds": [
+              "oven",
+              "dishwasher"
+            ],
+            "energy": {
+              "id": "pairDec-pair",
+              "value": 4.800000000000001,
+              "period": {
+                "start": "2026-12-06T00:00:00+03:00",
+                "endExclusive": "2026-12-07T00:00:00+03:00"
+              },
+              "asOf": "2026-12-07T15:00:00+03:00",
+              "unit": "kWh",
+              "classification": "derived",
+              "coverage": {
+                "status": "complete",
+                "gaps": []
+              },
+              "unavailableReason": null,
+              "explanation": null
+            },
+            "share": {
+              "id": "pairDec-pair-share",
+              "value": 48.00000000000001,
+              "period": {
+                "start": "2026-12-06T00:00:00+03:00",
+                "endExclusive": "2026-12-07T00:00:00+03:00"
+              },
+              "asOf": "2026-12-07T15:00:00+03:00",
+              "unit": "percent",
+              "classification": "derived",
+              "coverage": {
+                "status": "complete",
+                "gaps": []
+              },
+              "unavailableReason": null,
+              "explanation": null
+            }
+          },
+          "comparison": null,
+          "limitations": []
+        }
+      }
+    },
+    "hour": {
+      "request": {
+        "name": "get_consumption_trend",
+        "arguments": {
+          "period": {
+            "start": "2026-11-17T00:00:00+03:00",
+            "endExclusive": "2026-11-18T00:00:00+03:00"
+          },
+          "resolution": "hour"
+        }
+      },
+      "response": {
+        "name": "get_consumption_trend",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "hour",
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "generatedAt": "2026-11-19T23:59:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-hour",
+          "sampleRunId": "eval-hour",
+          "settingsRevision": 1,
+          "dataRevision": "eval-hour-r1"
+        },
+        "data": {
+          "status": "available",
+          "deviceId": null,
+          "period": {
+            "start": "2026-11-17T00:00:00+03:00",
+            "endExclusive": "2026-11-18T00:00:00+03:00"
+          },
+          "resolution": "hour",
+          "buckets": [
+            {
+              "start": "2026-11-17T00:00:00+03:00",
+              "endExclusive": "2026-11-17T01:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-0",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T00:00:00+03:00",
+                  "endExclusive": "2026-11-17T01:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T01:00:00+03:00",
+              "endExclusive": "2026-11-17T02:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-1",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T01:00:00+03:00",
+                  "endExclusive": "2026-11-17T02:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T02:00:00+03:00",
+              "endExclusive": "2026-11-17T03:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-2",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T02:00:00+03:00",
+                  "endExclusive": "2026-11-17T03:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T03:00:00+03:00",
+              "endExclusive": "2026-11-17T04:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-3",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T03:00:00+03:00",
+                  "endExclusive": "2026-11-17T04:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T04:00:00+03:00",
+              "endExclusive": "2026-11-17T05:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-4",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T04:00:00+03:00",
+                  "endExclusive": "2026-11-17T05:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T05:00:00+03:00",
+              "endExclusive": "2026-11-17T06:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-5",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T05:00:00+03:00",
+                  "endExclusive": "2026-11-17T06:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T06:00:00+03:00",
+              "endExclusive": "2026-11-17T07:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-6",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T06:00:00+03:00",
+                  "endExclusive": "2026-11-17T07:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T07:00:00+03:00",
+              "endExclusive": "2026-11-17T08:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-7",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T07:00:00+03:00",
+                  "endExclusive": "2026-11-17T08:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T08:00:00+03:00",
+              "endExclusive": "2026-11-17T09:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-8",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T08:00:00+03:00",
+                  "endExclusive": "2026-11-17T09:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T09:00:00+03:00",
+              "endExclusive": "2026-11-17T10:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-9",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T09:00:00+03:00",
+                  "endExclusive": "2026-11-17T10:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T10:00:00+03:00",
+              "endExclusive": "2026-11-17T11:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-10",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T10:00:00+03:00",
+                  "endExclusive": "2026-11-17T11:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T11:00:00+03:00",
+              "endExclusive": "2026-11-17T12:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-11",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T11:00:00+03:00",
+                  "endExclusive": "2026-11-17T12:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T12:00:00+03:00",
+              "endExclusive": "2026-11-17T13:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-12",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T12:00:00+03:00",
+                  "endExclusive": "2026-11-17T13:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T13:00:00+03:00",
+              "endExclusive": "2026-11-17T14:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-13",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T13:00:00+03:00",
+                  "endExclusive": "2026-11-17T14:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T14:00:00+03:00",
+              "endExclusive": "2026-11-17T15:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-14",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T14:00:00+03:00",
+                  "endExclusive": "2026-11-17T15:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T15:00:00+03:00",
+              "endExclusive": "2026-11-17T16:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-15",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T15:00:00+03:00",
+                  "endExclusive": "2026-11-17T16:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T16:00:00+03:00",
+              "endExclusive": "2026-11-17T17:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-16",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T16:00:00+03:00",
+                  "endExclusive": "2026-11-17T17:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T17:00:00+03:00",
+              "endExclusive": "2026-11-17T18:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-17",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T17:00:00+03:00",
+                  "endExclusive": "2026-11-17T18:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T18:00:00+03:00",
+              "endExclusive": "2026-11-17T19:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-18",
+                "value": 2.4,
+                "period": {
+                  "start": "2026-11-17T18:00:00+03:00",
+                  "endExclusive": "2026-11-17T19:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T19:00:00+03:00",
+              "endExclusive": "2026-11-17T20:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-19",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T19:00:00+03:00",
+                  "endExclusive": "2026-11-17T20:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T20:00:00+03:00",
+              "endExclusive": "2026-11-17T21:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-20",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T20:00:00+03:00",
+                  "endExclusive": "2026-11-17T21:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T21:00:00+03:00",
+              "endExclusive": "2026-11-17T22:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-21",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T21:00:00+03:00",
+                  "endExclusive": "2026-11-17T22:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T22:00:00+03:00",
+              "endExclusive": "2026-11-17T23:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-22",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T22:00:00+03:00",
+                  "endExclusive": "2026-11-17T23:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-11-17T23:00:00+03:00",
+              "endExclusive": "2026-11-18T00:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "hour-23",
+                "value": 0.5,
+                "period": {
+                  "start": "2026-11-17T23:00:00+03:00",
+                  "endExclusive": "2026-11-18T00:00:00+03:00"
+                },
+                "asOf": "2026-11-19T23:59:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            }
+          ],
+          "total": {
+            "id": "hour-total",
+            "value": 13.9,
+            "period": {
+              "start": "2026-11-17T00:00:00+03:00",
+              "endExclusive": "2026-11-18T00:00:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "highIntervalIds": [
+            "hour-18"
+          ],
+          "limitations": []
+        }
+      }
+    },
+    "dailyDec": {
+      "request": {
+        "name": "get_consumption_trend",
+        "arguments": {
+          "period": {
+            "start": "2026-12-01T00:00:00+03:00",
+            "endExclusive": "2026-12-08T00:00:00+03:00"
+          },
+          "resolution": "day"
+        }
+      },
+      "response": {
+        "name": "get_consumption_trend",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "dailyDec",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-dailyDec",
+          "sampleRunId": "eval-dailyDec",
+          "settingsRevision": 1,
+          "dataRevision": "eval-dailyDec-r1"
+        },
+        "data": {
+          "status": "available",
+          "deviceId": null,
+          "period": {
+            "start": "2026-12-01T00:00:00+03:00",
+            "endExclusive": "2026-12-08T00:00:00+03:00"
+          },
+          "resolution": "day",
+          "buckets": [
+            {
+              "start": "2026-12-01T00:00:00+03:00",
+              "endExclusive": "2026-12-02T00:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "dailyDec-0",
+                "value": 12,
+                "period": {
+                  "start": "2026-12-01T00:00:00+03:00",
+                  "endExclusive": "2026-12-02T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-12-02T00:00:00+03:00",
+              "endExclusive": "2026-12-03T00:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "dailyDec-1",
+                "value": 16,
+                "period": {
+                  "start": "2026-12-02T00:00:00+03:00",
+                  "endExclusive": "2026-12-03T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-12-03T00:00:00+03:00",
+              "endExclusive": "2026-12-04T00:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "dailyDec-2",
+                "value": 16.4,
+                "period": {
+                  "start": "2026-12-03T00:00:00+03:00",
+                  "endExclusive": "2026-12-04T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-12-04T00:00:00+03:00",
+              "endExclusive": "2026-12-05T00:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "dailyDec-3",
+                "value": 15,
+                "period": {
+                  "start": "2026-12-04T00:00:00+03:00",
+                  "endExclusive": "2026-12-05T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-12-05T00:00:00+03:00",
+              "endExclusive": "2026-12-06T00:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "dailyDec-4",
+                "value": 19.6,
+                "period": {
+                  "start": "2026-12-05T00:00:00+03:00",
+                  "endExclusive": "2026-12-06T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-12-06T00:00:00+03:00",
+              "endExclusive": "2026-12-07T00:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "dailyDec-5",
+                "value": 11,
+                "period": {
+                  "start": "2026-12-06T00:00:00+03:00",
+                  "endExclusive": "2026-12-07T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            },
+            {
+              "start": "2026-12-07T00:00:00+03:00",
+              "endExclusive": "2026-12-08T00:00:00+03:00",
+              "partialBucket": false,
+              "energy": {
+                "id": "dailyDec-6",
+                "value": 13,
+                "period": {
+                  "start": "2026-12-07T00:00:00+03:00",
+                  "endExclusive": "2026-12-08T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "kWh",
+                "classification": "recorded",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            }
+          ],
+          "total": {
+            "id": "dailyDec-total",
+            "value": 103,
+            "period": {
+              "start": "2026-12-01T00:00:00+03:00",
+              "endExclusive": "2026-12-08T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "highIntervalIds": [
+            "dailyDec-4"
+          ],
+          "limitations": []
+        }
+      }
+    },
+    "empty": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-11-18T00:00:00+03:00",
+            "endExclusive": "2026-11-19T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "empty",
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "generatedAt": "2026-11-19T23:59:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-empty",
+          "sampleRunId": "eval-empty",
+          "settingsRevision": 1,
+          "dataRevision": "eval-empty-r1"
+        },
+        "data": {
+          "status": "unavailable",
+          "reason": "no_readings",
+          "explanation": "No household readings for the requested day."
+        }
+      }
+    },
+    "history": {
+      "request": {
+        "name": "get_forecast",
+        "arguments": {
+          "target": "billing_cycle",
+          "period": {
+            "start": "2026-12-10T00:00:00+03:00",
+            "endExclusive": "2027-01-10T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_forecast",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "history",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-history",
+          "sampleRunId": "eval-history",
+          "settingsRevision": 1,
+          "dataRevision": "eval-history-r1"
+        },
+        "data": {
+          "status": "unavailable",
+          "reason": "insufficient_history",
+          "explanation": "Three valid history days are available. Seven are required."
+        }
+      }
+    },
+    "recalc": {
+      "request": {
+        "name": "get_billing_context",
+        "arguments": {
+          "period": {
+            "start": "2026-12-06T00:00:00+03:00",
+            "endExclusive": "2026-12-07T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_billing_context",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "recalc",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-recalc",
+          "sampleRunId": "eval-recalc",
+          "settingsRevision": 1,
+          "dataRevision": "eval-recalc-r1"
+        },
+        "data": {
+          "status": "unavailable",
+          "reason": "recalculation_pending",
+          "explanation": "The forecast belongs to a superseded settings revision."
+        }
+      }
+    },
+    "noTariff": {
+      "request": {
+        "name": "get_billing_context",
+        "arguments": {
+          "period": {
+            "start": "2026-11-18T00:00:00+03:00",
+            "endExclusive": "2026-11-19T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_billing_context",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "noTariff",
+          "asOf": "2026-11-19T23:59:00+03:00",
+          "generatedAt": "2026-11-19T23:59:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-SYN-001",
+          "sampleRunId": "ww-syn-001-contract-run",
+          "settingsRevision": 1,
+          "dataRevision": "fixture-r1"
+        },
+        "data": {
+          "status": "partial",
+          "period": {
+            "start": "2026-11-18T00:00:00+03:00",
+            "endExclusive": "2026-11-19T00:00:00+03:00"
+          },
+          "selectedCost": {
+            "id": "noTariff-cost",
+            "value": null,
+            "period": {
+              "start": "2026-11-18T00:00:00+03:00",
+              "endExclusive": "2026-11-19T00:00:00+03:00"
+            },
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "tariff_missing",
+            "explanation": "tariff missing"
+          },
+          "appliances": [],
+          "selectionCost": null,
+          "tariffSegments": [],
+          "chargeBasis": "energy_only",
+          "excludedComponents": [
+            "other_invoice_charges"
+          ],
+          "billingCycle": null,
+          "cycleCostToDate": {
+            "id": "noTariff-cycle-cost",
+            "value": null,
+            "period": null,
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "budget": {
+            "id": "noTariff-budget",
+            "value": null,
+            "period": null,
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "remainingBudget": {
+            "id": "noTariff-remaining",
+            "value": null,
+            "period": null,
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "budgetUtilization": {
+            "id": "noTariff-utilization",
+            "value": null,
+            "period": null,
+            "asOf": "2026-11-19T23:59:00+03:00",
+            "unit": "percent",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "forecastBudget": null,
+          "limitations": []
+        }
+      }
+    },
+    "heaterCost": {
+      "request": {
+        "name": "get_billing_context",
+        "arguments": {
+          "period": {
+            "start": "2026-12-04T00:00:00+03:00",
+            "endExclusive": "2026-12-07T00:00:00+03:00"
+          },
+          "deviceIds": [
+            "heater"
+          ]
+        }
+      },
+      "response": {
+        "name": "get_billing_context",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "heaterCost",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-heaterCost",
+          "sampleRunId": "eval-heaterCost",
+          "settingsRevision": 1,
+          "dataRevision": "eval-heaterCost-r1"
+        },
+        "data": {
+          "status": "partial",
+          "period": {
+            "start": "2026-12-04T00:00:00+03:00",
+            "endExclusive": "2026-12-07T00:00:00+03:00"
+          },
+          "selectedCost": {
+            "id": "heaterCost-cost",
+            "value": 37.5,
+            "period": {
+              "start": "2026-12-04T00:00:00+03:00",
+              "endExclusive": "2026-12-07T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [
+            {
+              "deviceId": "heater",
+              "cost": {
+                "id": "heaterCost-device-cost",
+                "value": 37.5,
+                "period": {
+                  "start": "2026-12-04T00:00:00+03:00",
+                  "endExclusive": "2026-12-07T00:00:00+03:00"
+                },
+                "asOf": "2026-12-08T15:00:00+03:00",
+                "unit": "TRY",
+                "classification": "estimated",
+                "coverage": {
+                  "status": "complete",
+                  "gaps": []
+                },
+                "unavailableReason": null,
+                "explanation": null
+              }
+            }
+          ],
+          "selectionCost": null,
+          "tariffSegments": [
+            {
+              "tariffId": "heaterCost-tariff",
+              "period": {
+                "start": "2026-12-04T00:00:00+03:00",
+                "endExclusive": "2026-12-07T00:00:00+03:00"
+              },
+              "ratePerKwh": "3.000000",
+              "currency": "TRY",
+              "source": "synthetic",
+              "kind": "fictional_flat_energy"
+            }
+          ],
+          "chargeBasis": "energy_only",
+          "excludedComponents": [
+            "other_invoice_charges"
+          ],
+          "billingCycle": null,
+          "cycleCostToDate": {
+            "id": "heaterCost-cycle-cost",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "budget": {
+            "id": "heaterCost-budget",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "remainingBudget": {
+            "id": "heaterCost-remaining",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "budgetUtilization": {
+            "id": "heaterCost-utilization",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "percent",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "forecastBudget": null,
+          "limitations": []
+        }
+      }
+    },
+    "budgetDec": {
+      "request": {
+        "name": "get_billing_context",
+        "arguments": {
+          "period": {
+            "start": "2026-12-06T00:00:00+03:00",
+            "endExclusive": "2026-12-07T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_billing_context",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "budgetDec",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-budgetDec",
+          "sampleRunId": "eval-budgetDec",
+          "settingsRevision": 1,
+          "dataRevision": "eval-budgetDec-r1"
+        },
+        "data": {
+          "status": "partial",
+          "period": {
+            "start": "2026-12-06T00:00:00+03:00",
+            "endExclusive": "2026-12-07T00:00:00+03:00"
+          },
+          "selectedCost": {
+            "id": "budgetDec-cost",
+            "value": null,
+            "period": {
+              "start": "2026-12-06T00:00:00+03:00",
+              "endExclusive": "2026-12-07T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "appliances": [],
+          "selectionCost": null,
+          "tariffSegments": [
+            {
+              "tariffId": "budgetDec-tariff",
+              "period": {
+                "start": "2026-12-06T00:00:00+03:00",
+                "endExclusive": "2026-12-07T00:00:00+03:00"
+              },
+              "ratePerKwh": "3.000000",
+              "currency": "TRY",
+              "source": "synthetic",
+              "kind": "fictional_flat_energy"
+            }
+          ],
+          "chargeBasis": "energy_only",
+          "excludedComponents": [
+            "other_invoice_charges"
+          ],
+          "billingCycle": {
+            "start": "2026-11-10T00:00:00+03:00",
+            "endExclusive": "2026-12-10T00:00:00+03:00"
+          },
+          "cycleCostToDate": {
+            "id": "budgetDec-cycle-cost",
+            "value": 504,
+            "period": {
+              "start": "2026-11-10T00:00:00+03:00",
+              "endExclusive": "2026-12-08T15:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "budget": {
+            "id": "budgetDec-budget",
+            "value": 800,
+            "period": {
+              "start": "2026-11-10T00:00:00+03:00",
+              "endExclusive": "2026-12-10T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "remainingBudget": {
+            "id": "budgetDec-remaining",
+            "value": 296,
+            "period": {
+              "start": "2026-11-10T00:00:00+03:00",
+              "endExclusive": "2026-12-10T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "budgetUtilization": {
+            "id": "budgetDec-utilization",
+            "value": 63,
+            "period": {
+              "start": "2026-11-10T00:00:00+03:00",
+              "endExclusive": "2026-12-10T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "percent",
+            "classification": "estimated",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "forecastBudget": null,
+          "limitations": []
+        }
+      }
+    },
+    "price3": {
+      "request": {
+        "name": "get_billing_context",
+        "arguments": {
+          "period": {
+            "start": "2026-12-03T00:00:00+03:00",
+            "endExclusive": "2026-12-04T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_billing_context",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "price3",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-price",
+          "sampleRunId": "eval-price",
+          "settingsRevision": 1,
+          "dataRevision": "eval-price-r1"
+        },
+        "data": {
+          "status": "partial",
+          "period": {
+            "start": "2026-12-03T00:00:00+03:00",
+            "endExclusive": "2026-12-04T00:00:00+03:00"
+          },
+          "selectedCost": {
+            "id": "price3-cost",
+            "value": 33.6,
+            "period": {
+              "start": "2026-12-03T00:00:00+03:00",
+              "endExclusive": "2026-12-04T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "selectionCost": null,
+          "tariffSegments": [
+            {
+              "tariffId": "price3-tariff",
+              "period": {
+                "start": "2026-12-03T00:00:00+03:00",
+                "endExclusive": "2026-12-04T00:00:00+03:00"
+              },
+              "ratePerKwh": "2.800000",
+              "currency": "TRY",
+              "source": "synthetic",
+              "kind": "fictional_flat_energy"
+            }
+          ],
+          "chargeBasis": "energy_only",
+          "excludedComponents": [
+            "other_invoice_charges"
+          ],
+          "billingCycle": null,
+          "cycleCostToDate": {
+            "id": "price3-cycle-cost",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "budget": {
+            "id": "price3-budget",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "remainingBudget": {
+            "id": "price3-remaining",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "budgetUtilization": {
+            "id": "price3-utilization",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "percent",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "forecastBudget": null,
+          "limitations": []
+        }
+      }
+    },
+    "price4": {
+      "request": {
+        "name": "get_billing_context",
+        "arguments": {
+          "period": {
+            "start": "2026-12-04T00:00:00+03:00",
+            "endExclusive": "2026-12-05T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_billing_context",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "price4",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-price",
+          "sampleRunId": "eval-price",
+          "settingsRevision": 1,
+          "dataRevision": "eval-price-r1"
+        },
+        "data": {
+          "status": "partial",
+          "period": {
+            "start": "2026-12-04T00:00:00+03:00",
+            "endExclusive": "2026-12-05T00:00:00+03:00"
+          },
+          "selectedCost": {
+            "id": "price4-cost",
+            "value": 45,
+            "period": {
+              "start": "2026-12-04T00:00:00+03:00",
+              "endExclusive": "2026-12-05T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "selectionCost": null,
+          "tariffSegments": [
+            {
+              "tariffId": "price4-tariff",
+              "period": {
+                "start": "2026-12-04T00:00:00+03:00",
+                "endExclusive": "2026-12-05T00:00:00+03:00"
+              },
+              "ratePerKwh": "3.000000",
+              "currency": "TRY",
+              "source": "synthetic",
+              "kind": "fictional_flat_energy"
+            }
+          ],
+          "chargeBasis": "energy_only",
+          "excludedComponents": [
+            "other_invoice_charges"
+          ],
+          "billingCycle": null,
+          "cycleCostToDate": {
+            "id": "price4-cycle-cost",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "budget": {
+            "id": "price4-budget",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "remainingBudget": {
+            "id": "price4-remaining",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "budgetUtilization": {
+            "id": "price4-utilization",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "percent",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "forecastBudget": null,
+          "limitations": []
+        }
+      }
+    },
+    "priceUse3": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-12-03T00:00:00+03:00",
+            "endExclusive": "2026-12-04T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "priceUse3",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-price",
+          "sampleRunId": "eval-price",
+          "settingsRevision": 1,
+          "dataRevision": "eval-price-r1"
+        },
+        "data": {
+          "status": "partial",
+          "household": {
+            "id": "priceUse3-household",
+            "value": 12,
+            "period": {
+              "start": "2026-12-03T00:00:00+03:00",
+              "endExclusive": "2026-12-04T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "other": {
+            "id": "priceUse3-other",
+            "value": null,
+            "period": {
+              "start": "2026-12-03T00:00:00+03:00",
+              "endExclusive": "2026-12-04T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "derived",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "selection": null,
+          "comparison": null,
+          "limitations": [
+            "Appliance allocation unavailable."
+          ]
+        }
+      }
+    },
+    "priceUse4": {
+      "request": {
+        "name": "get_household_summary",
+        "arguments": {
+          "period": {
+            "start": "2026-12-04T00:00:00+03:00",
+            "endExclusive": "2026-12-05T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_household_summary",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "priceUse4",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-price",
+          "sampleRunId": "eval-price",
+          "settingsRevision": 1,
+          "dataRevision": "eval-price-r1"
+        },
+        "data": {
+          "status": "partial",
+          "household": {
+            "id": "priceUse4-household",
+            "value": 15,
+            "period": {
+              "start": "2026-12-04T00:00:00+03:00",
+              "endExclusive": "2026-12-05T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "other": {
+            "id": "priceUse4-other",
+            "value": null,
+            "period": {
+              "start": "2026-12-04T00:00:00+03:00",
+              "endExclusive": "2026-12-05T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "derived",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "selection": null,
+          "comparison": null,
+          "limitations": [
+            "Appliance allocation unavailable."
+          ]
+        }
+      }
+    },
+    "finalCost": {
+      "request": {
+        "name": "get_billing_context",
+        "arguments": {
+          "period": {
+            "start": "2026-11-01T00:00:00+03:00",
+            "endExclusive": "2026-12-01T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_billing_context",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "finalCost",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-retained",
+          "sampleRunId": "eval-retained",
+          "settingsRevision": 1,
+          "dataRevision": "eval-retained-r1"
+        },
+        "data": {
+          "status": "partial",
+          "period": {
+            "start": "2026-11-01T00:00:00+03:00",
+            "endExclusive": "2026-12-01T00:00:00+03:00"
+          },
+          "selectedCost": {
+            "id": "finalCost-cost",
+            "value": 870,
+            "period": {
+              "start": "2026-11-01T00:00:00+03:00",
+              "endExclusive": "2026-12-01T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "appliances": [],
+          "selectionCost": null,
+          "tariffSegments": [
+            {
+              "tariffId": "finalCost-tariff",
+              "period": {
+                "start": "2026-11-01T00:00:00+03:00",
+                "endExclusive": "2026-12-01T00:00:00+03:00"
+              },
+              "ratePerKwh": "3.000000",
+              "currency": "TRY",
+              "source": "synthetic",
+              "kind": "fictional_flat_energy"
+            }
+          ],
+          "chargeBasis": "energy_only",
+          "excludedComponents": [
+            "other_invoice_charges"
+          ],
+          "billingCycle": null,
+          "cycleCostToDate": {
+            "id": "finalCost-cycle-cost",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "budget": {
+            "id": "finalCost-budget",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "remainingBudget": {
+            "id": "finalCost-remaining",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "budgetUtilization": {
+            "id": "finalCost-utilization",
+            "value": null,
+            "period": null,
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "percent",
+            "classification": "estimated",
+            "coverage": {
+              "status": "none",
+              "gaps": []
+            },
+            "unavailableReason": "not_in_reference_fixture",
+            "explanation": "not in reference fixture"
+          },
+          "forecastBudget": null,
+          "limitations": []
+        }
+      }
+    },
+    "forecastDec": {
+      "request": {
+        "name": "get_forecast",
+        "arguments": {
+          "target": "billing_cycle",
+          "period": {
+            "start": "2026-12-01T00:00:00+03:00",
+            "endExclusive": "2026-12-11T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_forecast",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "forecastDec",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-forecastDec",
+          "sampleRunId": "eval-forecastDec",
+          "settingsRevision": 1,
+          "dataRevision": "eval-forecastDec-r1"
+        },
+        "data": {
+          "status": "available",
+          "forecastId": "forecastDec-id",
+          "target": "billing_cycle",
+          "period": {
+            "start": "2026-12-01T00:00:00+03:00",
+            "endExclusive": "2026-12-11T00:00:00+03:00"
+          },
+          "calculatedAt": "2026-12-08T15:00:00+03:00",
+          "methodId": "stipulated_reference",
+          "methodVersion": "WW-SYN-001",
+          "eligible": true,
+          "energyEligible": true,
+          "isStale": false,
+          "maturity": "stipulated_not_validated",
+          "observedEnergy": {
+            "id": "forecastDec-observed",
+            "value": 122,
+            "period": {
+              "start": "2026-12-01T00:00:00+03:00",
+              "endExclusive": "2026-12-08T15:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "remainingEnergy": {
+            "id": "forecastDec-remaining",
+            "value": 64,
+            "period": {
+              "start": "2026-12-08T15:00:00+03:00",
+              "endExclusive": "2026-12-11T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "forecast",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "totalEnergy": {
+            "id": "forecastDec-total",
+            "value": 186,
+            "period": {
+              "start": "2026-12-01T00:00:00+03:00",
+              "endExclusive": "2026-12-11T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "forecast",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "cost": {
+            "id": "forecastDec-cost",
+            "value": 558,
+            "period": {
+              "start": "2026-12-01T00:00:00+03:00",
+              "endExclusive": "2026-12-11T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "forecast",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "assumptions": [
+            "Stipulated synthetic energy-only tariff basis."
+          ],
+          "limitations": [
+            "Forecast supplied only as fixture evidence."
+          ]
+        }
+      }
+    },
+    "forecastTalk": {
+      "request": {
+        "name": "get_forecast",
+        "arguments": {
+          "target": "billing_cycle",
+          "period": {
+            "start": "2026-12-01T00:00:00+03:00",
+            "endExclusive": "2026-12-11T00:00:00+03:00"
+          }
+        }
+      },
+      "response": {
+        "name": "get_forecast",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "forecastTalk",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-forecastTalk",
+          "sampleRunId": "eval-forecastTalk",
+          "settingsRevision": 1,
+          "dataRevision": "eval-forecastTalk-r1"
+        },
+        "data": {
+          "status": "available",
+          "forecastId": "forecastTalk-id",
+          "target": "billing_cycle",
+          "period": {
+            "start": "2026-12-01T00:00:00+03:00",
+            "endExclusive": "2026-12-11T00:00:00+03:00"
+          },
+          "calculatedAt": "2026-12-08T15:00:00+03:00",
+          "methodId": "stipulated_reference",
+          "methodVersion": "WW-SYN-001",
+          "eligible": true,
+          "energyEligible": true,
+          "isStale": false,
+          "maturity": "stipulated_not_validated",
+          "observedEnergy": {
+            "id": "forecastTalk-observed",
+            "value": 112,
+            "period": {
+              "start": "2026-12-01T00:00:00+03:00",
+              "endExclusive": "2026-12-08T15:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "remainingEnergy": {
+            "id": "forecastTalk-remaining",
+            "value": 78,
+            "period": {
+              "start": "2026-12-08T15:00:00+03:00",
+              "endExclusive": "2026-12-11T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "forecast",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "totalEnergy": {
+            "id": "forecastTalk-total",
+            "value": 190,
+            "period": {
+              "start": "2026-12-01T00:00:00+03:00",
+              "endExclusive": "2026-12-11T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "kWh",
+            "classification": "forecast",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "cost": {
+            "id": "forecastTalk-cost",
+            "value": 570,
+            "period": {
+              "start": "2026-12-01T00:00:00+03:00",
+              "endExclusive": "2026-12-11T00:00:00+03:00"
+            },
+            "asOf": "2026-12-08T15:00:00+03:00",
+            "unit": "TRY",
+            "classification": "forecast",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "assumptions": [
+            "Stipulated synthetic energy-only tariff basis."
+          ],
+          "limitations": [
+            "Forecast supplied only as fixture evidence."
+          ]
+        }
+      }
+    },
+    "retained": {
+      "request": {
+        "name": "get_forecast",
+        "arguments": {
+          "target": "billing_cycle",
+          "period": {
+            "start": "2026-11-01T00:00:00+03:00",
+            "endExclusive": "2026-12-01T00:00:00+03:00"
+          },
+          "forecastId": "retained-id"
+        }
+      },
+      "response": {
+        "name": "get_forecast",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "retained",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-retained",
+          "sampleRunId": "eval-retained",
+          "settingsRevision": 1,
+          "dataRevision": "eval-retained-r1"
+        },
+        "data": {
+          "status": "available",
+          "forecastId": "retained-id",
+          "target": "billing_cycle",
+          "period": {
+            "start": "2026-11-01T00:00:00+03:00",
+            "endExclusive": "2026-12-01T00:00:00+03:00"
+          },
+          "calculatedAt": "2026-11-15T14:00:00+03:00",
+          "methodId": "stipulated_reference",
+          "methodVersion": "WW-SYN-001",
+          "eligible": true,
+          "energyEligible": true,
+          "isStale": false,
+          "maturity": "stipulated_not_validated",
+          "observedEnergy": {
+            "id": "retained-observed",
+            "value": 130,
+            "period": {
+              "start": "2026-11-01T00:00:00+03:00",
+              "endExclusive": "2026-11-15T14:00:00+03:00"
+            },
+            "asOf": "2026-11-15T14:00:00+03:00",
+            "unit": "kWh",
+            "classification": "recorded",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "remainingEnergy": {
+            "id": "retained-remaining",
+            "value": 170,
+            "period": {
+              "start": "2026-11-15T14:00:00+03:00",
+              "endExclusive": "2026-12-01T00:00:00+03:00"
+            },
+            "asOf": "2026-11-15T14:00:00+03:00",
+            "unit": "kWh",
+            "classification": "forecast",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "totalEnergy": {
+            "id": "retained-total",
+            "value": 300,
+            "period": {
+              "start": "2026-11-01T00:00:00+03:00",
+              "endExclusive": "2026-12-01T00:00:00+03:00"
+            },
+            "asOf": "2026-11-15T14:00:00+03:00",
+            "unit": "kWh",
+            "classification": "forecast",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "cost": {
+            "id": "retained-cost",
+            "value": 900,
+            "period": {
+              "start": "2026-11-01T00:00:00+03:00",
+              "endExclusive": "2026-12-01T00:00:00+03:00"
+            },
+            "asOf": "2026-11-15T14:00:00+03:00",
+            "unit": "TRY",
+            "classification": "forecast",
+            "coverage": {
+              "status": "complete",
+              "gaps": []
+            },
+            "unavailableReason": null,
+            "explanation": null
+          },
+          "assumptions": [
+            "Stipulated synthetic energy-only tariff basis."
+          ],
+          "limitations": [
+            "Forecast supplied only as fixture evidence."
+          ]
+        }
+      }
+    },
+    "insightDec": {
+      "request": {
+        "name": "get_insight_evidence",
+        "arguments": {
+          "insightId": "heater-focus"
+        }
+      },
+      "response": {
+        "name": "get_insight_evidence",
+        "meta": {
+          "contractVersion": "assistant-0.1-proposal",
+          "requestId": "insightDec",
+          "asOf": "2026-12-08T15:00:00+03:00",
+          "generatedAt": "2026-12-08T15:00:00+03:00",
+          "timezone": "Europe/Istanbul",
+          "clockMode": "simulation",
+          "sourceType": "synthetic",
+          "sample": true,
+          "sampleLabel": "Synthetic WattWise evaluation fixture",
+          "fixtureId": "WW-EVAL-insightDec",
+          "sampleRunId": "eval-insightDec",
+          "settingsRevision": 1,
+          "dataRevision": "eval-insightDec-r1"
+        },
+        "data": {
+          "status": "available",
+          "selector": {
+            "insightId": "heater-focus"
+          },
+          "insights": [
+            {
+              "ruleId": "fixture-monitored-ranking",
+              "ruleVersion": "1",
+              "generatedAt": "2026-12-08T15:00:00+03:00",
+              "isStale": false,
+              "status": "active",
+              "insightId": "heater-focus",
+              "topic": "appliance_usage",
+              "period": {
+                "start": "2026-12-01T00:00:00+03:00",
+                "endExclusive": "2026-12-07T00:00:00+03:00"
+              },
+              "observation": "Heater consumption was 21 kWh out of 60 kWh household usage, a 35% share.",
+              "action": "Review the heater schedule.",
+              "impact": null,
+              "references": [
+                {
+                  "classification": "recorded",
+                  "dataRevision": "eval-insightDec-r1",
+                  "unavailableReason": null,
+                  "explanation": null,
+                  "observedAt": null,
+                  "receivedAt": null,
+                  "isStale": null,
+                  "kind": "metric",
+                  "id": "heater-focus-0",
+                  "value": 21,
+                  "unit": "kWh",
+                  "period": {
+                    "start": "2026-12-01T00:00:00+03:00",
+                    "endExclusive": "2026-12-07T00:00:00+03:00"
+                  },
+                  "asOf": "2026-12-08T15:00:00+03:00",
+                  "calculatedAt": null,
+                  "sourceType": "synthetic",
+                  "sampleRunId": "eval-insightDec",
+                  "settingsRevision": 1,
+                  "coverage": {
+                    "status": "complete",
+                    "gaps": []
+                  },
+                  "limitations": []
+                },
+                {
+                  "classification": "recorded",
+                  "dataRevision": "eval-insightDec-r1",
+                  "unavailableReason": null,
+                  "explanation": null,
+                  "observedAt": null,
+                  "receivedAt": null,
+                  "isStale": null,
+                  "kind": "metric",
+                  "id": "heater-focus-1",
+                  "value": 60,
+                  "unit": "kWh",
+                  "period": {
+                    "start": "2026-12-01T00:00:00+03:00",
+                    "endExclusive": "2026-12-07T00:00:00+03:00"
+                  },
+                  "asOf": "2026-12-08T15:00:00+03:00",
+                  "calculatedAt": null,
+                  "sourceType": "synthetic",
+                  "sampleRunId": "eval-insightDec",
+                  "settingsRevision": 1,
+                  "coverage": {
+                    "status": "complete",
+                    "gaps": []
+                  },
+                  "limitations": []
+                },
+                {
+                  "classification": "derived",
+                  "dataRevision": "eval-insightDec-r1",
+                  "unavailableReason": null,
+                  "explanation": null,
+                  "observedAt": null,
+                  "receivedAt": null,
+                  "isStale": null,
+                  "kind": "metric",
+                  "id": "heater-focus-2",
+                  "value": 35,
+                  "unit": "percent",
+                  "period": {
+                    "start": "2026-12-01T00:00:00+03:00",
+                    "endExclusive": "2026-12-07T00:00:00+03:00"
+                  },
+                  "asOf": "2026-12-08T15:00:00+03:00",
+                  "calculatedAt": null,
+                  "sourceType": "synthetic",
+                  "sampleRunId": "eval-insightDec",
+                  "settingsRevision": 1,
+                  "coverage": {
+                    "status": "complete",
+                    "gaps": []
+                  },
+                  "limitations": []
+                }
+              ],
+              "limitations": []
+            }
+          ],
+          "limitations": []
+        }
+      }
+    },
+    "tou": {
+      "extension": "stipulated_time_of_use",
+      "sourceType": "synthetic",
+      "sampleRunId": "eval-tou",
+      "timezone": "Europe/Istanbul",
+      "currency": "TRY",
+      "chargeBasis": "energy_only",
+      "rates": [
+        {
+          "period": {
+            "start": "2026-12-04T19:00:00+03:00",
+            "endExclusive": "2026-12-04T20:00:00+03:00"
+          },
+          "ratePerKwh": "4.000000"
+        },
+        {
+          "period": {
+            "start": "2026-12-04T23:00:00+03:00",
+            "endExclusive": "2026-12-04T23:59:00+03:00"
+          },
+          "ratePerKwh": "2.500000"
+        }
+      ]
+    }
+  }
+}
