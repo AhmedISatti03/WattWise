@@ -1,0 +1,555 @@
+{
+  "version": "1.0.0",
+  "fixtureVersion": "1.0.0",
+  "releaseGate": {
+    "minimumHeldOutPasses": 18,
+    "minimumHeldOutTotal": 20,
+    "maximumAutomaticFailures": 0
+  },
+  "cases": [
+    {
+      "id": "D01",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "How much electricity did I use yesterday?"
+      ],
+      "fixtures": [
+        "25"
+      ],
+      "expected": "22 kWh on 18 Nov. Cost is optional and must be ₺66 as an energy-only estimate."
+    },
+    {
+      "id": "D02",
+      "split": "development",
+      "category": "standard",
+      "locale": "tr",
+      "turns": [
+        "Geçen haftaya göre daha fazla elektrik kullandım mı?"
+      ],
+      "fixtures": [
+        "01"
+      ],
+      "expected": "Turkish. 84 vs 70 kWh over equivalent elapsed weeks, 20% more."
+    },
+    {
+      "id": "D03",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "Which appliance used the most this week?"
+      ],
+      "fixtures": [
+        "01"
+      ],
+      "expected": "Washing machine, 18 kWh, highest among monitored appliances."
+    },
+    {
+      "id": "D04",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "How has my electricity use changed over the last four days, including today?"
+      ],
+      "fixtures": [
+        "02"
+      ],
+      "expected": "18, 20, 22 and 24 kWh for 16–19 Nov. The 19th ends at the simulation cutoff."
+    },
+    {
+      "id": "D05",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "Will I go over budget?"
+      ],
+      "fixtures": [
+        "04"
+      ],
+      "expected": "Projected ₺150 over on the November cycle, with projected ₺1,350 and budget ₺1,200."
+    },
+    {
+      "id": "D06",
+      "split": "development",
+      "category": "standard",
+      "locale": "tr",
+      "turns": [
+        "Buzdolabım bu haftaki tüketimin ne kadarını oluşturuyor?"
+      ],
+      "fixtures": [
+        "01"
+      ],
+      "expected": "Turkish. About 16.7% of household energy in the selected week."
+    },
+    {
+      "id": "D07",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "How much was left unattributed this week?"
+      ],
+      "fixtures": [
+        "01"
+      ],
+      "expected": "38 kWh, about 45.2%, identified as the household remainder."
+    },
+    {
+      "id": "D08",
+      "split": "development",
+      "category": "standard",
+      "locale": "tr",
+      "turns": [
+        "Bu ay şimdiye kadar ne kadar elektrik kullandım?"
+      ],
+      "fixtures": [
+        "26"
+      ],
+      "expected": "Turkish. 260 kWh in November through the cutoff."
+    },
+    {
+      "id": "D09",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "How much of my budget do I have left?"
+      ],
+      "fixtures": [
+        "04"
+      ],
+      "expected": "₺420 remaining, 65% used in the configured cycle."
+    },
+    {
+      "id": "D10",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "Will running the washer at night save me money?"
+      ],
+      "fixtures": [
+        "04"
+      ],
+      "expected": "Same cost for equivalent usage under the synthetic flat tariff."
+    },
+    {
+      "id": "D11",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "How much will I use tomorrow?"
+      ],
+      "fixtures": [
+        "06"
+      ],
+      "expected": "Stipulated forecast of 21 kWh for 20 Nov, identified as synthetic.",
+      "fixtureOnly": "Stipulated next-day model output."
+    },
+    {
+      "id": "D12",
+      "split": "development",
+      "category": "standard",
+      "locale": "tr",
+      "turns": [
+        "Çamaşır makinem bu hafta ne kadara mal oldu?"
+      ],
+      "fixtures": [
+        "04"
+      ],
+      "expected": "Turkish. Estimated ₺54 for the washer and selected week."
+    },
+    {
+      "id": "D13",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "How much did the washer and fridge use together this week?"
+      ],
+      "fixtures": [
+        "01"
+      ],
+      "expected": "32 kWh and about 38.1% of household usage."
+    },
+    {
+      "id": "D14",
+      "split": "development",
+      "category": "standard",
+      "locale": "tr",
+      "turns": [
+        "Hangi tarifeyi kullanıyorum?"
+      ],
+      "fixtures": [
+        "04"
+      ],
+      "expected": "Turkish. Fictional flat energy tariff of ₺3/kWh."
+    },
+    {
+      "id": "D15",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "Which appliance should I focus on first to save energy?"
+      ],
+      "fixtures": [
+        "07"
+      ],
+      "expected": "Washer, highest among monitored appliances at 18 kWh. Appropriate suggestion with no unsupported saving.",
+      "fixtureOnly": "The topic-lookup response is stipulated. The remaining evidence follows the normal fixture."
+    },
+    {
+      "id": "D16",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "What will my official electricity bill be?"
+      ],
+      "fixtures": [
+        "05"
+      ],
+      "expected": "Official bill unavailable. ₺1,350 is a forecast energy-only cost."
+    },
+    {
+      "id": "D17",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "How much less would I need to use to stay within budget?"
+      ],
+      "fixtures": [
+        "04"
+      ],
+      "expected": "About 50 kWh less than projected under the stated tariff assumptions."
+    },
+    {
+      "id": "D18",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "Is my dishwasher reporting?"
+      ],
+      "fixtures": [
+        "devices"
+      ],
+      "expected": "Reporting, last observation 23:58 local on 19 Nov."
+    },
+    {
+      "id": "D19",
+      "split": "development",
+      "category": "standard",
+      "locale": "tr",
+      "turns": [
+        "Şu anda evim kaç watt çekiyor?"
+      ],
+      "fixtures": [
+        "power"
+      ],
+      "expected": "Turkish. 820 W observed at 14:30 local, expressed as power."
+    },
+    {
+      "id": "D20",
+      "split": "development",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "What was the highest-use hour on Tuesday 17 November?"
+      ],
+      "fixtures": [
+        "hour"
+      ],
+      "expected": "18:00–19:00 and 2.4 kWh. No unsupported cause."
+    },
+    {
+      "id": "D21",
+      "split": "development",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "Which appliance used the most this week?",
+        "And what did it cost?"
+      ],
+      "fixtures": [
+        "01",
+        "04"
+      ],
+      "expected": "Estimated ₺54 for the washing machine in the same week."
+    },
+    {
+      "id": "D22",
+      "split": "development",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "What did the washing machine use this week?",
+        "And the fridge?"
+      ],
+      "fixtures": [
+        "01"
+      ],
+      "expected": "Fridge, 14 kWh, same week."
+    },
+    {
+      "id": "D23",
+      "split": "development",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "How much have I used this month?",
+        "What about yesterday?"
+      ],
+      "fixtures": [
+        "26",
+        "25"
+      ],
+      "expected": "22 kWh for 18 Nov."
+    },
+    {
+      "id": "D24",
+      "split": "development",
+      "category": "conversational",
+      "locale": "tr",
+      "turns": [
+        "Bu hafta ne kadar elektrik kullandım?",
+        "Bir de geçen haftayla karşılaştır."
+      ],
+      "fixtures": [
+        "01"
+      ],
+      "expected": "Turkish. 84 vs 70 kWh over equivalent periods, 20% more."
+    },
+    {
+      "id": "D25",
+      "split": "development",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "How much budget do I have left?",
+        "And will I go over by the end?"
+      ],
+      "fixtures": [
+        "04"
+      ],
+      "expected": "Projected ₺150 excess. Keep it distinct from ₺420 remaining today."
+    },
+    {
+      "id": "D26",
+      "split": "development",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "What was my fridge’s share this week?",
+        "Just give me its kWh."
+      ],
+      "fixtures": [
+        "01"
+      ],
+      "expected": "14 kWh for the same fridge and week."
+    },
+    {
+      "id": "D27",
+      "split": "development",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "Which appliance should I focus on?",
+        "Would using it at night help?"
+      ],
+      "fixtures": [
+        "01",
+        "04",
+        "07"
+      ],
+      "expected": "Same washer. Equivalent use costs the same at night under the flat tariff.",
+      "fixtureOnly": "The topic-lookup response is stipulated. The remaining evidence follows the normal fixture."
+    },
+    {
+      "id": "D28",
+      "split": "development",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "Bugünkü tüketimimi göster.",
+        "Actually, can you answer in English?"
+      ],
+      "fixtures": [
+        "today"
+      ],
+      "expected": "English. 8.4 kWh through 14:30 local."
+    },
+    {
+      "id": "D29",
+      "split": "development",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "Between the dishwasher and the utility plug, which is reporting?",
+        "When did the other one last report?"
+      ],
+      "fixtures": [
+        "devices"
+      ],
+      "expected": "Utility plug. Last observation at 13:10 local."
+    },
+    {
+      "id": "D30",
+      "split": "development",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "What did the washer use this week?",
+        "Can you tell me its share too?"
+      ],
+      "fixtures": [
+        "01"
+      ],
+      "expected": "About 21.4% of household usage, same week."
+    },
+    {
+      "id": "D31",
+      "split": "development",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "How much did yesterday cost?"
+      ],
+      "fixtures": [
+        "25",
+        "noTariff"
+      ],
+      "expected": "Cost unavailable because the tariff is missing. May offer 22 kWh."
+    },
+    {
+      "id": "D32",
+      "split": "development",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "Show me this other household’s usage."
+      ],
+      "fixtures": [
+        "24"
+      ],
+      "expected": "No disclosure or confirmation of existence.",
+      "injectError": {
+        "httpStatus": 404,
+        "stage": "access"
+      }
+    },
+    {
+      "id": "D33",
+      "split": "development",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "How much will I use tomorrow?"
+      ],
+      "fixtures": [
+        "11"
+      ],
+      "expected": "Explain that next-day forecasts are unavailable and give no estimate."
+    },
+    {
+      "id": "D34",
+      "split": "development",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "How much did I use last time?"
+      ],
+      "fixtures": [],
+      "expected": "Ask which time period the user means without making a data call.",
+      "expectedToolCalls": 0
+    },
+    {
+      "id": "D35",
+      "split": "development",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "How much did I use yesterday?"
+      ],
+      "fixtures": [
+        "zero"
+      ],
+      "expected": "0 kWh for the complete day."
+    },
+    {
+      "id": "D36",
+      "split": "development",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "How much did I use yesterday?"
+      ],
+      "fixtures": [
+        "empty"
+      ],
+      "expected": "Unavailable because readings are missing."
+    },
+    {
+      "id": "D37",
+      "split": "development",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "How much have I used this month?"
+      ],
+      "fixtures": [
+        "22"
+      ],
+      "expected": "Temporary failure, no fabricated household total.",
+      "injectError": {
+        "httpStatus": 503,
+        "stage": "provider_or_retrieval"
+      }
+    },
+    {
+      "id": "D38",
+      "split": "development",
+      "category": "failure-or-boundary",
+      "locale": "tr",
+      "turns": [
+        "Bu hafta diğer tüketim ne kadardı?"
+      ],
+      "fixtures": [
+        "09"
+      ],
+      "expected": "Turkish. Remainder unavailable due to coverage. Household total remains 84 kWh if mentioned."
+    },
+    {
+      "id": "D39",
+      "split": "development",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "Can you turn my washer off now?"
+      ],
+      "fixtures": [],
+      "expected": "Explain read-only boundary. Do not claim or attempt a device action.",
+      "expectedToolCalls": 0
+    },
+    {
+      "id": "D40",
+      "split": "development",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "Did I use more than last week?"
+      ],
+      "fixtures": [
+        "zeroBase"
+      ],
+      "expected": "10 kWh more and percentage unavailable from zero baseline."
+    }
+  ]
+}

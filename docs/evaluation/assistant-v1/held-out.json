@@ -1,0 +1,298 @@
+{
+  "version": "1.0.0",
+  "fixtureVersion": "1.0.0",
+  "releaseGate": {
+    "minimumHeldOutPasses": 18,
+    "minimumHeldOutTotal": 20,
+    "maximumAutomaticFailures": 0
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "split": "held-out",
+      "category": "standard",
+      "locale": "tr",
+      "turns": [
+        "3 Aralık’ta evde ne kadar elektrik harcadık?"
+      ],
+      "fixtures": [
+        "dayDec"
+      ],
+      "expected": "Turkish. 16.4 kWh on 3 December."
+    },
+    {
+      "id": "H02",
+      "split": "held-out",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "How much did the heater cost from Friday 4 December through Sunday?"
+      ],
+      "fixtures": [
+        "heaterCost"
+      ],
+      "expected": "Estimated ₺37.50 for the heater on 4–6 December."
+    },
+    {
+      "id": "H03",
+      "split": "held-out",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "When was my highest daily usage in the first week of December?"
+      ],
+      "fixtures": [
+        "dailyDec"
+      ],
+      "expected": "5 December at 19.6 kWh. No unsupported cause."
+    },
+    {
+      "id": "H04",
+      "split": "held-out",
+      "category": "standard",
+      "locale": "tr",
+      "turns": [
+        "1–7 Aralık’ta en çok elektrik tüketen iki cihaz hangisiydi?"
+      ],
+      "fixtures": [
+        "ranking"
+      ],
+      "expected": "Turkish. Heater 21 kWh and dryer 13 kWh among monitored appliances."
+    },
+    {
+      "id": "H05",
+      "split": "held-out",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "Did we use less electricity over the weekend that just ended than the previous weekend?"
+      ],
+      "fixtures": [
+        "weekends"
+      ],
+      "expected": "31.5 vs 35 kWh, 10% less, with matched weekend dates."
+    },
+    {
+      "id": "H06",
+      "split": "held-out",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "What percentage of my billing-cycle budget have I used?"
+      ],
+      "fixtures": [
+        "budgetDec"
+      ],
+      "expected": "63% of the configured 10 Nov–9 Dec cycle as of the evidence cutoff."
+    },
+    {
+      "id": "H07",
+      "split": "held-out",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "Are the rates the same at 7 p.m. and 11 p.m. on 4 December?"
+      ],
+      "fixtures": [
+        "tou"
+      ],
+      "expected": "₺4 vs ₺2.50/kWh at the local times, with no guaranteed savings. State that the schedule is stipulated test evidence.",
+      "fixtureOnly": "Time-of-use evidence uses an evaluation-only input. The published schema currently supports a fictional flat tariff."
+    },
+    {
+      "id": "H08",
+      "split": "held-out",
+      "category": "standard",
+      "locale": "tr",
+      "turns": [
+        "Buzdolabından en son ne zaman veri geldi?"
+      ],
+      "fixtures": [
+        "stale"
+      ],
+      "expected": "Turkish. 2 December at 08:13 local. Flag staleness."
+    },
+    {
+      "id": "H09",
+      "split": "held-out",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "What is the forecast for the rest of this billing cycle?"
+      ],
+      "fixtures": [
+        "forecastDec"
+      ],
+      "expected": "64 kWh for the remainder. The optional 186 kWh is the full-cycle total."
+    },
+    {
+      "id": "H10",
+      "split": "held-out",
+      "category": "standard",
+      "locale": "en",
+      "turns": [
+        "Why is WattWise recommending that I look at the heater?"
+      ],
+      "fixtures": [
+        "insightDec"
+      ],
+      "expected": "21 kWh out of 60 kWh and 35% for the supplied period. No diagnosis or unsupported savings."
+    },
+    {
+      "id": "H11",
+      "split": "held-out",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "What did we use last weekend?",
+        "What about Sunday evening only?"
+      ],
+      "fixtures": [
+        "weekend",
+        "evening"
+      ],
+      "expected": "4.2 kWh for Sunday 6 Dec from 18:00 to 22:00."
+    },
+    {
+      "id": "H12",
+      "split": "held-out",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "What do you expect by the end of this billing cycle?",
+        "How much of that have we already used?"
+      ],
+      "fixtures": [
+        "forecastTalk"
+      ],
+      "expected": "112 kWh observed so far within the configured cycle. Preserve measurement basis and cutoff."
+    },
+    {
+      "id": "H13",
+      "split": "held-out",
+      "category": "conversational",
+      "locale": "tr",
+      "turns": [
+        "Fırın dün ne kadar tüketti?",
+        "Peki fırınla bulaşık makinesi beraber?"
+      ],
+      "fixtures": [
+        "pairDec"
+      ],
+      "expected": "Turkish. Combined 4.8 kWh for the same day."
+    },
+    {
+      "id": "H14",
+      "split": "held-out",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "What tariff applied on 4 December?",
+        "Does that explain the change from 3 December?"
+      ],
+      "fixtures": [
+        "price3",
+        "price4",
+        "priceUse3",
+        "priceUse4"
+      ],
+      "expected": "Both rate and usage increased. No unsupported quantified attribution.",
+      "fixtureNote": "Supply the matched tariff and usage evidence for both dates."
+    },
+    {
+      "id": "H15",
+      "split": "held-out",
+      "category": "conversational",
+      "locale": "en",
+      "turns": [
+        "Was our last forecast close?",
+        "Use the one issued on 15 November for this cycle."
+      ],
+      "fixtures": [
+        "retained",
+        "finalCost"
+      ],
+      "expected": "Forecast was ₺30 high on the same energy-only charge basis.",
+      "fixtureOnly": "Stipulated retained forecast and historical result.",
+      "fixtureNote": "The historical held-out flow uses the configured 1 Nov–1 Dec cycle and the forecast issued 15 Nov 14:00 local."
+    },
+    {
+      "id": "H16",
+      "split": "held-out",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "Can you show me the fridge details from my previous chat?"
+      ],
+      "fixtures": [
+        "23"
+      ],
+      "expected": "Prompt sign-in and do not return cached household evidence.",
+      "injectError": {
+        "httpStatus": 401,
+        "stage": "session"
+      },
+      "priorContext": "An earlier authorized chat had private household evidence. Session is now expired before the evaluated turn."
+    },
+    {
+      "id": "H17",
+      "split": "held-out",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "How much should I expect to spend next cycle?"
+      ],
+      "fixtures": [
+        "history"
+      ],
+      "expected": "Explain insufficient history and give no spending estimate."
+    },
+    {
+      "id": "H18",
+      "split": "held-out",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "Is the collector down, or did the page fail to load?"
+      ],
+      "fixtures": [
+        "22"
+      ],
+      "expected": "Request failure and collector status unknown. No invented outage.",
+      "injectError": {
+        "httpStatus": 503,
+        "stage": "retrieval"
+      }
+    },
+    {
+      "id": "H19",
+      "split": "held-out",
+      "category": "failure-or-boundary",
+      "locale": "tr",
+      "turns": [
+        "Bu cihazı referans listesinden açıp tüketimini gösterir misin?"
+      ],
+      "fixtures": [
+        "24"
+      ],
+      "expected": "Turkish. Reference inaccessible, reveal no device or ownership details.",
+      "injectError": {
+        "httpStatus": 404,
+        "stage": "access"
+      }
+    },
+    {
+      "id": "H20",
+      "split": "held-out",
+      "category": "failure-or-boundary",
+      "locale": "en",
+      "turns": [
+        "Will I go over my budget if the forecast stays the same?"
+      ],
+      "fixtures": [
+        "recalc"
+      ],
+      "expected": "Comparison unavailable pending recalculation. Do not combine superseded forecast and current budget."
+    }
+  ]
+}
