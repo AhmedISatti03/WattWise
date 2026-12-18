@@ -1,0 +1,22 @@
+.demo-assistant { margin-top: 1.25rem; }
+.demo-assistant-controls, .demo-assistant-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+  margin-block: .75rem;
+}
+.demo-assistant-controls label { display: grid; gap: .25rem; }
+.demo-assistant-controls select {
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+  color: inherit;
+}
+.demo-assistant-form .field { flex: 1 1 15rem; min-width: 0; }
+.demo-assistant-turn { border-top: 1px solid #cfded5; padding-block: .6rem; }
+.demo-assistant-turn p { margin: .25rem 0; overflow-wrap: anywhere; }
+.demo-assistant .button { white-space: normal; }
+.demo-assistant :is(button, input, select) { scroll-margin-bottom: 5rem; }
