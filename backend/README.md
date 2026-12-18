@@ -1,8 +1,6 @@
-# WattWise backend — local review increment
+# WattWise backend
 
-**State:** runnable foundation and opt-in public synthetic mock. Ahmed accepted #15 after independent Linux/SQLite verification and approved Python/FastAPI, Pydantic, SQLAlchemy and Alembic. PostgreSQL targets the integrated demonstration and SQLite supports local development and foundation checks. [Design review](https://github.com/AhmedISatti03/WattWise/blob/6b3cae4/docs/backend/ahmed-review-response-v1.md) · [Foundation acceptance](https://github.com/AhmedISatti03/WattWise/issues/15#issuecomment-7231560010)
-
-Implemented: configuration, SQLAlchemy database connection, explicit Alembic migrations, liveness/readiness checks, consistent errors, request IDs, restricted development CORS, and opt-in mock overview/device routes. There are no account, ingestion, simulator, tariff-calculation, bill-processing or chat endpoints yet. No private household data should be stored in this scaffold.
+The backend serves persistent account and household settings and opt-in public synthetic fixtures. PostgreSQL targets the integrated demonstration. SQLite supports local development. [Design review](https://github.com/AhmedISatti03/WattWise/blob/6b3cae4/docs/backend/ahmed-review-response-v1.md) · [Foundation acceptance](https://github.com/AhmedISatti03/WattWise/issues/15#issuecomment-7231560010)
 
 Read the [design proposal](../docs/backend/design-proposal.md), [decision log](../docs/backend/decision-log.md), [draft shared contract](../docs/api/frontend-contract.md), and [task mapping](../docs/backend/task-mapping.md). The uploaded backend handoff v1.0 is byte-identical to the committed Word document; its finalized text was preserved.
 
@@ -44,10 +42,8 @@ Migrations are deliberately separate from server startup. SQLite relative paths 
 ## Check the service
 
 - [Liveness](http://127.0.0.1:8100/api/v1/health/live): process responding, even before migration.
-- [Readiness](http://127.0.0.1:8100/api/v1/health/ready): database responds and the exact expected migration and foundation table exist. Returns 503 for missing schema/database failure, without exposing connection strings.
+- [Readiness](http://127.0.0.1:8100/api/v1/health/ready): database responds and has the expected migration and tables. Returns 503 for a missing schema or database failure.
 - [Interactive API documentation](http://127.0.0.1:8100/docs): actual implemented routes only.
-
-The foundation migration creates only `service_state` plus Alembic's revision table. It does not prematurely decide account or reading schemas. A readiness pass is not proof of complete household functionality.
 
 In another terminal, verify that a temporary service-metadata record survives reopening the database:
 
@@ -56,6 +52,17 @@ In another terminal, verify that a temporary service-metadata record survives re
 ```
 
 On Windows use `.\.venv\Scripts\python.exe -m wattwise.verify_database`. The command deletes only its uniquely named verification record after checking it; no user-data reset is exposed.
+
+## Account and settings integration (#16 and #21)
+
+Run `alembic upgrade head` after updating an existing database. In local HTTP development, use `http://localhost:5173` for Vite and `http://localhost:8100` for the API. The example `.env` enables `WATTWISE_ALLOW_INSECURE_LOOPBACK` for this setup. With that switch disabled, account and settings requests require HTTPS. Set `WATTWISE_CORS_ORIGINS` to the exact frontend origins. The browser uses `credentials: "include"` for `/api/v1` account and household calls.
+
+1. `POST /accounts` registers an account. `POST /sessions` signs in and returns the CSRF token. Keep the token in memory. Use `GET /session` after reload to recover it and read the current `householdId`.
+2. Use `POST /households` to save partial setup when the account has no household. Send `X-CSRF-Token` on authenticated writes. Use `GET /households/{id}` to restore the saved values and revision.
+3. Save subsequent edits with `PATCH /households/{id}`. Send the last confirmed revision and changed fields. On a 409, reload confirmed values and keep the user's edit draft available to reconcile and retry.
+4. Restart the API and reload the same household. Use `DELETE /session` to sign out and clear private frontend state. A second account receives 404 for the first account's household URL.
+
+Sign-in allows ten attempts per client IP in a rolling 60-second window per API process. HTTP 429 returns `Retry-After` and `error.retryAfterSeconds`. See the [shared contract](../docs/api/frontend-contract.md#3-endpoints-and-ownership) and [example request bodies](../docs/api/examples/v0.1/settings/).
 
 ## Mock API for frontend development (#12)
 
@@ -75,7 +82,7 @@ These responses do not pass through ingestion, create stored readings, or prove 
 
 ### Frontend connection check
 
-The current foundation branch still imports `sample.ts`; Miray's branch helper imports JSON. Neither calls this service automatically. Frontend #20 should adopt one shared HTTP adapter after interface review. For now, test from the Vite page's browser console:
+To check the public mock directly from the Vite page's browser console:
 
 ```js
 fetch('http://127.0.0.1:8100/api/v1/demo/overview?scenario=normal')
@@ -83,7 +90,7 @@ fetch('http://127.0.0.1:8100/api/v1/demo/overview?scenario=normal')
   .then(console.log)
 ```
 
-Development CORS permits `http://localhost:5173` and `http://127.0.0.1:5173` by default, without cookies. Set `WATTWISE_CORS_ORIGINS` to a JSON list of exact origins if your dev port differs. The approved direction uses server-side sessions and CSRF protection for the future authenticated API under #16. Keep the mock service bound to loopback for local use.
+Public fixture requests use credential-free CORS. The default allowed origins are `http://localhost:5173` and `http://127.0.0.1:5173`.
 
 ## Optional PostgreSQL profile
 
@@ -122,4 +129,4 @@ docs/api/            proposed contract, schema and JSON examples
 docs/backend/        proposal, decisions, scenarios and task mapping
 ```
 
-The [decision log](../docs/backend/decision-log.md) lists the confirmations needed for #16 → #17 → #18 and later work. Miray reviews the fields and states used by the frontend. Issue #4 still requires physical plug access.
+The [decision log](../docs/backend/decision-log.md) records the rules for the next ingestion and replay work. The account/settings integration checkpoint is tracked under #16 and #21. Issue #4 requires physical plug access.

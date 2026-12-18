@@ -1,7 +1,7 @@
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
-from sqlalchemy import text
+from sqlalchemy import inspect, text
 
 from wattwise.config import BACKEND_ROOT
 from wattwise.main import create_app
@@ -54,13 +54,16 @@ def test_cors_exact_allowed_origin(settings):
         assert "access-control-allow-credentials" not in allowed.headers
 
 
-def test_migration_round_trip_and_no_business_tables(migrated):
+def test_migration_round_trip(migrated):
     config = Config(str(BACKEND_ROOT / "alembic.ini"))
-    command.downgrade(config, "base")
+    command.downgrade(config, "0001_service_state")
     with TestClient(create_app(migrated)) as client:
         assert client.get("/api/v1/health/ready").status_code == 503
+        assert set(inspect(client.app.state.engine).get_table_names()) == {"alembic_version", "service_state"}
+    command.downgrade(config, "base")
     command.upgrade(config, "head")
-    from sqlalchemy import inspect
-    app = create_app(migrated)
-    assert set(inspect(app.state.engine).get_table_names()) == {"alembic_version", "service_state"}
-    app.state.engine.dispose()
+    with TestClient(create_app(migrated)) as client:
+        assert client.get("/api/v1/health/ready").status_code == 200
+        assert set(inspect(client.app.state.engine).get_table_names()) == {
+            "alembic_version", "service_state", "accounts", "account_sessions", "households",
+        }

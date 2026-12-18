@@ -85,9 +85,9 @@ Production metadata is not required to carry the public sample schema's `sample:
 
 A successful household query with insufficient forecast history returns 200 with `forecast.eligible=false`, `value=null`, reason and explanation. It does not turn the entire dashboard into a 503.
 
-## 3. Endpoint proposal and ownership
+## 3. Endpoints and ownership
 
-All paths below start `/api/v1`. **Only health/configuration infrastructure and the explicitly enabled public demo routes are in the current scaffold's implementation scope.** Production routes are specifications awaiting review.
+All paths below start `/api/v1`. The backend implements the account, session and household settings routes for #16. The public demo routes are available when explicitly enabled. Ingestion and later service routes below describe the shared interface for upcoming work.
 
 | Method/path | Request | Result | Work |
 |---|---|---|---|
@@ -118,7 +118,7 @@ All paths below start `/api/v1`. **Only health/configuration infrastructure and 
 
 Settings mutations resolve ownership from the session. Confirmed reading pagination defaults to 100 and caps at 1,000. Use ascending `(observedAt,readingId)` and resume strictly after an opaque cursor bound to the same household/device/period. Confirmed range caps are 31 days for hourly consumption and 366 days for daily consumption. Invalid or reversed periods return 422. These limits were confirmed on 1 December 2026; they do not require new frontend controls now.
 
-### Household creation, setup and revision proposal
+### Household creation, setup and revisions
 
 ```json
 {
@@ -163,7 +163,21 @@ For example, `PATCH /households/sample-household` with `{"revision":2,"tariff":n
 }
 ```
 
-Use `status: "complete"` and an empty `missingFields` list when all groups are configured. Invalid supplied values return 422 with a field path such as `budget.value` and `must_be_positive`. See the [incomplete dashboard example](examples/v0.1/settings/incomplete-setup.json) for the successful read after this save.
+Use `status: "complete"` and an empty `missingFields` list when all groups are configured. Invalid supplied values return 422 with a field path such as `budget.value` and code `must_be_positive`. A timezone change must leave any retained billing boundaries valid in the resulting timezone. Send the updated cycle in the same PATCH if its offsets need to change. The backend returns the accepted settings revision. Derived-data endpoints will use that revision as those services are implemented.
+
+| Integration case | HTTP response and error code |
+|---|---|
+| `GET /session` after expiry or logout | 401 `session_required` |
+| Wrong sign-in credentials | 401 `invalid_credentials` |
+| Missing or untrusted browser mutation origin | 403 `origin_forbidden` |
+| Invalid or missing `X-CSRF-Token` on an authenticated mutation | 403 `csrf_invalid` |
+| Valid session requesting another account's household | 404 `not_found` |
+| Duplicate normalized email or second household | 409 `account_conflict` or `household_exists` |
+| PATCH with a previously accepted revision that is now stale | 409 `settings_revision_conflict` |
+| Budget `"0.00"` | 422 `validation_error` with `budget.value` / `must_be_positive` |
+| Sign-in throttle | 429 `sign_in_throttled` with `Retry-After` and `error.retryAfterSeconds` |
+
+The implementation uses a case-insensitive email lookup and allows ten sign-in attempts per client IP in a rolling 60-second window per API process. For local HTTP, enable `WATTWISE_ALLOW_INSECURE_LOOPBACK` and use the same loopback hostname on both ends. See the [integration walkthrough](../../backend/README.md#account-and-settings-integration-16-and-21) and the [incomplete dashboard example](examples/v0.1/settings/incomplete-setup.json).
 
 | Absent setting | Dependent results | Independently supported results |
 |---|---|---|
