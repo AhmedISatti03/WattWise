@@ -15,6 +15,8 @@ from . import accounts, household_settings
 from .api_errors import ApiError, error_body
 from .config import Settings
 from .db import build_engine, database_ready
+from .demo_assistant import VERSION as ASSISTANT_VERSION
+from .local_assistant_chat import PREFIX as ASSISTANT_PREFIX, local_chat_router
 from .transport import OffsetTimestamp
 
 Scenario = Literal["normal", "empty", "partial-data", "device-disconnected", "error"]
@@ -22,6 +24,11 @@ DEMO_WEEK_START = datetime.fromisoformat("2026-10-21T00:00:00+03:00")
 DEMO_DAY_START = datetime.fromisoformat("2026-10-27T00:00:00+03:00")
 DEMO_PERIOD_END = datetime.fromisoformat("2026-10-28T00:00:00+03:00")
 ACCOUNT_PATHS = {"accounts", "session", "sessions", "households"}
+API_PREFIX = "/api/v1/"
+
+
+def is_account_path(path: str) -> bool:
+    return path.startswith(API_PREFIX) and path.removeprefix(API_PREFIX).split("/", 1)[0] in ACCOUNT_PATHS
 
 
 class WattWiseCORS:
@@ -34,10 +41,7 @@ class WattWiseCORS:
                                       expose_headers=["X-Request-ID", "Retry-After"])
 
     async def __call__(self, scope, receive, send):
-        prefix = "/api/v1/"
-        path = scope.get("path", "")
-        resource = path.removeprefix(prefix).split("/", 1)[0]
-        cors = self.private if path.startswith(prefix) and resource in ACCOUNT_PATHS else self.public
+        cors = self.private if is_account_path(scope.get("path", "")) else self.public
         await cors(scope, receive, send)
 
 
@@ -60,6 +64,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.middleware("http")
     async def request_context(request: Request, call_next):
         request.state.request_id = str(uuid4())
+        request.state.contract_version = (
+            ASSISTANT_VERSION if request.url.path.startswith(f"{ASSISTANT_PREFIX}/") else "0.1-draft"
+        )
         try:
             response = await call_next(request)
         except Exception:
@@ -70,10 +77,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, exc: RequestValidationError):
-        if any(error["type"] == "json_invalid" for error in exc.errors()):
+        account_path = is_account_path(request.url.path)
+        if account_path and any(error["type"] == "json_invalid" for error in exc.errors()):
             return JSONResponse(error_body(request, "invalid_json", "Send a valid JSON request body."), status_code=400)
-        fields = [{"path": ".".join(str(part) for part in e["loc"] if part != "body"),
-                   "code": e["type"], "message": e["msg"]} for e in exc.errors()]
+        fields = []
+        for error in exc.errors():
+            location = error["loc"]
+            if account_path and location[:1] == ("body",):
+                location = location[1:]
+            fields.append({"path": ".".join(map(str, location)), "code": error["type"], "message": error["msg"]})
         return JSONResponse(error_body(request, "validation_error", "Check the request fields.", field_errors=fields), status_code=422)
 
     @app.exception_handler(ApiError)
@@ -99,6 +111,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(accounts.router)
     app.include_router(household_settings.router)
     app.add_middleware(WattWiseCORS, settings=settings)
+
+    if settings.enable_local_assistant:
+        app.include_router(local_chat_router(settings))
 
     if settings.enable_demo_api:
         async def fixture(request: Request, scenario: Scenario, delay_ms: int, last_complete_day: bool = False):

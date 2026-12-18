@@ -15,7 +15,7 @@ class ApiError(Exception):
 def error_body(request: Request, code: str, message: str, retryable: bool = False,
                field_errors: list | None = None, retry_after: int | None = None) -> dict:
     return {
-        "meta": {"contractVersion": "0.1-draft", "requestId": request.state.request_id},
+        "meta": {"contractVersion": request.state.contract_version, "requestId": request.state.request_id},
         "error": {
             "code": code, "message": message, "retryable": retryable,
             "retryAfterSeconds": retry_after, "fieldErrors": field_errors or [],

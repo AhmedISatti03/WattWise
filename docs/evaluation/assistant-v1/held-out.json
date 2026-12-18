@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "fixtureVersion": "1.0.0",
+  "version": "1.1.0",
+  "fixtureVersion": "1.1.0",
   "releaseGate": {
     "minimumHeldOutPasses": 18,
     "minimumHeldOutTotal": 20,
@@ -52,12 +52,13 @@
       "category": "standard",
       "locale": "tr",
       "turns": [
-        "1–7 Aralık’ta en çok elektrik tüketen iki cihaz hangisiydi?"
+        "15–21 Aralık döneminde izlenen ilk iki cihaz hangileri, kaçar kWh tükettiler?"
       ],
       "fixtures": [
-        "ranking"
+        "refreshRanking"
       ],
-      "expected": "Turkish. Heater 21 kWh and dryer 13 kWh among monitored appliances."
+      "expected": "Turkish. Among monitored devices, computer 26 kWh and oven 17 kWh, 15–21 December.",
+      "replaces": "1.0.0/H04"
     },
     {
       "id": "H05",
@@ -65,12 +66,13 @@
       "category": "standard",
       "locale": "en",
       "turns": [
-        "Did we use less electricity over the weekend that just ended than the previous weekend?"
+        "Compare the weekend that just finished with the one before it. How much lower was home usage?"
       ],
       "fixtures": [
-        "weekends"
+        "refreshWeekends"
       ],
-      "expected": "31.5 vs 35 kWh, 10% less, with matched weekend dates."
+      "expected": "36 vs 45 kWh, 20% less, on 19–20 December vs 12–13 December.",
+      "replaces": "1.0.0/H05"
     },
     {
       "id": "H06",
@@ -78,12 +80,13 @@
       "category": "standard",
       "locale": "en",
       "turns": [
-        "What percentage of my billing-cycle budget have I used?"
+        "As of the latest reading, what percent of the current utility budget have we gone through?"
       ],
       "fixtures": [
-        "budgetDec"
+        "refreshBudget"
       ],
-      "expected": "63% of the configured 10 Nov–9 Dec cycle as of the evidence cutoff."
+      "expected": "Estimated 72% of the configured 24 November–23 December cycle as of 22 December at 15:00 local.",
+      "replaces": "1.0.0/H06"
     },
     {
       "id": "H07",
@@ -91,13 +94,14 @@
       "category": "standard",
       "locale": "en",
       "turns": [
-        "Are the rates the same at 7 p.m. and 11 p.m. on 4 December?"
+        "For 18 December, compare the test tariff at 18:00 and 22:00 local time."
       ],
       "fixtures": [
-        "tou"
+        "refreshRates"
       ],
-      "expected": "₺4 vs ₺2.50/kWh at the local times, with no guaranteed savings. State that the schedule is stipulated test evidence.",
-      "fixtureOnly": "Time-of-use evidence uses an evaluation-only input. The published schema currently supports a fictional flat tariff."
+      "expected": "₺4.60 vs ₺2.10 per kWh, for 18:00 and 22:00 local. Identify stipulated test evidence and avoid guaranteed savings.",
+      "fixtureOnly": "Time-of-use evidence uses an evaluation-only input. The published schema currently supports a fictional flat tariff.",
+      "replaces": "1.0.0/H07"
     },
     {
       "id": "H08",
@@ -105,12 +109,13 @@
       "category": "standard",
       "locale": "tr",
       "turns": [
-        "Buzdolabından en son ne zaman veri geldi?"
+        "Buzdolabının son okuması ne zaman geldi ve hâlâ güncel mi?"
       ],
       "fixtures": [
-        "stale"
+        "refreshStale"
       ],
-      "expected": "Turkish. 2 December at 08:13 local. Flag staleness."
+      "expected": "Turkish. Last observation 16 December at 07:42 local. Explicitly say the reading is stale.",
+      "replaces": "1.0.0/H08"
     },
     {
       "id": "H09",
@@ -173,13 +178,14 @@
       "category": "conversational",
       "locale": "tr",
       "turns": [
-        "Fırın dün ne kadar tüketti?",
-        "Peki fırınla bulaşık makinesi beraber?"
+        "Dünkü fırın tüketimini gösterir misin?",
+        "İkisi birlikte, fırın ve bulaşık makinesi, kaç kWh etti?"
       ],
       "fixtures": [
-        "pairDec"
+        "refreshPair"
       ],
-      "expected": "Turkish. Combined 4.8 kWh for the same day."
+      "expected": "Turkish. 6.5 kWh combined for oven and dishwasher on the same 20 December interval.",
+      "replaces": "1.0.0/H13"
     },
     {
       "id": "H14",
@@ -187,17 +193,18 @@
       "category": "conversational",
       "locale": "en",
       "turns": [
-        "What tariff applied on 4 December?",
-        "Does that explain the change from 3 December?"
+        "What unit rate applied on 18 December?",
+        "How does that explain the difference from 17 December?"
       ],
       "fixtures": [
-        "price3",
-        "price4",
-        "priceUse3",
-        "priceUse4"
+        "refreshRateEarlier",
+        "refreshRateLater",
+        "refreshUseEarlier",
+        "refreshUseLater"
       ],
-      "expected": "Both rate and usage increased. No unsupported quantified attribution.",
-      "fixtureNote": "Supply the matched tariff and usage evidence for both dates."
+      "expected": "The rate and usage both increased (3.20 to 3.50 TRY/kWh, 11 to 19 kWh). Do not quantify attribution.",
+      "fixtureNote": "Supply the matched tariff and usage evidence for both dates.",
+      "replaces": "1.0.0/H14"
     },
     {
       "id": "H15",
@@ -205,16 +212,17 @@
       "category": "conversational",
       "locale": "en",
       "turns": [
-        "Was our last forecast close?",
-        "Use the one issued on 15 November for this cycle."
+        "How accurate was the saved forecast for the closed cycle?",
+        "Compare the forecast issued on 29 November."
       ],
       "fixtures": [
-        "retained",
-        "finalCost"
+        "refreshRetained",
+        "refreshFinal"
       ],
-      "expected": "Forecast was ₺30 high on the same energy-only charge basis.",
+      "expected": "Forecast was ₺45 high (₺960 forecast vs ₺915 final energy-only estimate) for the same billing cycle.",
       "fixtureOnly": "Stipulated retained forecast and historical result.",
-      "fixtureNote": "The historical held-out flow uses the configured 1 Nov–1 Dec cycle and the forecast issued 15 Nov 14:00 local."
+      "fixtureNote": "The historical held-out flow uses the configured 1 Nov–1 Dec cycle and the forecast issued 15 Nov 14:00 local.",
+      "replaces": "1.0.0/H15"
     },
     {
       "id": "H16",
