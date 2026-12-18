@@ -30,14 +30,17 @@ $env:VITE_DATA_MODE = 'fixture'
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open [the local dashboard](http://127.0.0.1:5173/dashboard) and scroll to **Energy assistant**. Use one of the two fixture accounts:
+Open [the local dashboard](http://127.0.0.1:5173/dashboard) and scroll to **Energy assistant**. Use one of the fixture accounts:
 
 | Username | Demo password | Sample-week household usage |
 |---|---|---|
 | `demo-a` | `wattwise-sample-a` | 84 kWh |
 | `demo-b` | `wattwise-sample-b` | 10 kWh |
+| `demo-missing` | `wattwise-sample-missing` | 84 kWh, tariff unavailable |
 
 Select English or Turkish and ask how much electrical energy the household used this week. Household A also has appliance, tariff, budget and forecast evidence. Ask about the official bill to see the energy-only forecast and its exclusions. Sign out before switching accounts.
+
+For the missing-tariff check, sign in as `demo-missing`. Ask which appliance used the most this week, then ask what it cost. The washing machine should show 18 kWh and the follow-up should explain that the cost is unavailable because the tariff is missing.
 
 ## Browser verification
 

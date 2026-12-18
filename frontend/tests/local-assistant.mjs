@@ -10,7 +10,8 @@ async function signIn(page, id) {
   await page.getByLabel('Demo username').fill(`demo-${id}`);
   await page.getByLabel('Demo password').fill(`wattwise-sample-${id}`);
   await page.getByRole('button', { name: 'Sign in to chat' }).click();
-  await page.getByText(`Sample household ${id.toUpperCase()}`, { exact: true }).waitFor();
+  const name = id === 'missing' ? 'Sample household · Missing tariff' : `Sample household ${id.toUpperCase()}`;
+  await page.getByText(name, { exact: true }).waitFor();
 }
 
 async function ask(page, message, tr = false) {
@@ -61,6 +62,32 @@ try {
   assert.equal(turkish.reply.locale, 'tr');
   assert.ok(await b.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   console.log('PASS official bill wording and Turkish household chat');
+
+  for (const tr of [false, true]) {
+    const missing = await browser.newPage({ viewport: tr ? { width: 390, height: 844 } : { width: 1440, height: 900 } });
+    await missing.goto(dashboard);
+    await signIn(missing, 'missing');
+    if (tr) await missing.getByLabel('Language').selectOption('tr');
+    const top = await ask(missing, tr ? 'Bu hafta en çok elektriği hangi cihaz kullandı?' :
+      'Which appliance used the most this week?', tr);
+    assert.match(top.reply.answerText, tr ? /çamaşır makinesi.*18 kWh/i : /washing machine.*18 kWh/i);
+    const followUp = await ask(missing, tr ? 'Peki maliyeti ne kadardı?' : 'And what did it cost?', tr);
+    assert.equal(followUp.reply.conversationId, top.reply.conversationId);
+    assert.equal(followUp.reply.locale, tr ? 'tr' : 'en');
+    assert.equal(followUp.reply.status, 'insufficient_data');
+    assert.match(followUp.reply.answerText, tr ? /çamaşır makinesi.*maliyeti hesaplanamaz.*tarife bilgisi eksik/i :
+      /washing machine.*unavailable.*tariff is missing/i);
+    const usage = top.reply.references.find(item => item.id.endsWith(':washing-machine-week'));
+    const cost = followUp.reply.references.find(item => item.id.endsWith(':washing-machine-cost'));
+    assert.equal(usage.value, 18);
+    assert.equal(cost.value, null);
+    assert.equal(cost.unavailableReason, 'tariff_missing');
+    assert.equal(cost.sourceType, 'synthetic');
+    assert.equal(cost.sampleRunId, usage.sampleRunId);
+    assert.deepEqual(cost.period, usage.period);
+    console.log(`PASS ${tr ? 'Turkish' : 'English'} missing tariff: 18 kWh, cost unavailable`);
+    await missing.close();
+  }
 
   await a.route(`**${chat}`, route => route.fulfill({ status: 503, json: { error: { code: 'assistant_unavailable' } } }));
   await a.getByRole('textbox', { name: 'Ask about usage, appliances or budget' }).fill(question);

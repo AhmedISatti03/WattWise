@@ -217,6 +217,20 @@ def result_text(text, *refs):
     return {"answerText": text, "referenceIds": list(refs)}
 
 
+def appliance_cost_followup(prompt, history):
+    if not history or not re.search(r"\b(cost|maliyet\w*)\b", prompt, re.I):
+        return None
+    devices = {
+        "washing-machine": r"washing machine|washer|çamaşır makinesi",
+        "refrigerator": r"refrigerator|fridge|buzdolabı",
+        "television": r"television|\btv\b|televizyon",
+        "computer": r"computer|bilgisayar",
+    }
+    subject = prompt if any(re.search(pattern, prompt, re.I) for pattern in devices.values()) else history[-1]["assistant"]
+    matches = [device for device, pattern in devices.items() if re.search(pattern, subject, re.I)]
+    return matches[0] if len(matches) == 1 else None
+
+
 def matched_daily_series(catalog):
     groups = {}
     for option in catalog:
@@ -318,6 +332,17 @@ def qualified_answer(prompt, selected, locale, history):
     data = response["data"]
     tool = request["name"]
     tr = locale == "tr"
+    if tool == "get_billing_context" and (device := appliance_cost_followup(prompt, history)):
+        row = next((entry for entry in data.get("appliances", []) if entry["deviceId"] == device), None)
+        if row and row["cost"]["value"] is None and row["cost"].get("unavailableReason") == "tariff_missing":
+            metric = row["cost"]
+            period = covered_days(metric["period"])
+            tr_names = {"washing-machine": "Çamaşır makinesi", "refrigerator": "Buzdolabı",
+                        "television": "Televizyon", "computer": "Bilgisayar"}
+            names = tr_names if tr else {name: name.replace("-", " ").capitalize() for name in tr_names}
+            text = (f"{names[device]} için {period} döneminin maliyeti hesaplanamaz çünkü tarife bilgisi eksik."
+                    if tr else f"{names[device]} cost for {period} is unavailable because the tariff is missing.")
+            return {**result_text(text, f"source1:{metric['id']}"), "status": "insufficient_data"}
     if tool == "get_forecast" and official_bill_question(prompt):
         cost = data.get("cost") or {}
         # The assistant data contract limits forecast costs to the energy-only charge basis.
@@ -379,6 +404,15 @@ def qualified_answer(prompt, selected, locale, history):
             text = (f"{period} döneminde izlenen cihazlar arasındaki ilk iki: {rows}."
                     if tr else f"Among monitored appliances for {period}, the top two were {rows}.")
             return result_text(text, "source1:appliances")
+        if ranked and re.search(r"\b(which appliance.*most|en çok.*hangi cihaz)\b", prompt, re.I):
+            top = min(ranked, key=lambda row: row["rank"])
+            metric = top["energy"]
+            label = {"washing-machine": "Çamaşır makinesi", "refrigerator": "Buzdolabı",
+                     "television": "Televizyon", "computer": "Bilgisayar"}.get(top["deviceId"], top["name"]) if tr else top["name"]
+            period = covered_days(metric["period"])
+            text = (f"{label}, {period} döneminde izlenen cihazlar arasında en çok elektriği kullandı: {metric['value']:g} kWh."
+                    if tr else f"The {label.lower()} used the most among monitored appliances for {period}: {metric['value']:g} kWh.")
+            return result_text(text, f"source1:{metric['id']}")
         comparison = data.get("comparison") or {}
         if re.search(r"\b(weekend|weekends|hafta sonu)\b", prompt, re.I) and comparison.get("comparable"):
             current, previous, delta = (comparison[key] for key in ("current", "previous", "percentChange"))
@@ -425,6 +459,13 @@ def answer_turn(session, history, prompt, locale):
         forecasts = [option["id"] for option in catalog if option["name"] == "get_forecast"
                      and option["arguments"].get("target") == "billing_cycle"]
         plan = {"optionIds": forecasts} if len(forecasts) == 1 and official_bill_question(prompt) else None
+        billing = [option["id"] for option in catalog if option["name"] == "get_billing_context"]
+        if plan is None and len(catalog) == 2 and len(billing) == 1 and appliance_cost_followup(prompt, history):
+            plan = {"optionIds": billing}
+        summaries = [option["id"] for option in catalog if option["name"] == "get_household_summary"]
+        if (plan is None and len(catalog) == 2 and len(summaries) == 1
+                and re.search(r"\b(which appliance.*most|en çok.*hangi cihaz)\b", prompt, re.I)):
+            plan = {"optionIds": summaries}
         if plan is None:
             plan = daily_comparison_plan(catalog, prompt, history)
         if plan is None:
@@ -481,7 +522,7 @@ def answer_turn(session, history, prompt, locale):
            for metric in (reference["value"] for reference in cited)):
         text += (" Enerji maliyetleri tahminidir." if locale == "tr"
                  else " Energy cost figures are estimates.")
-    return {**result, "status": "answered",
+    return {**result, "status": completion.get("status", "answered"),
             "answerText": ("Örnek veri · " if locale == "tr" else "Sample data · ") + text,
             "references": cited}
 

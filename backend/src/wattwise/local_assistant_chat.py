@@ -13,7 +13,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import assistant_evaluation as assistant
-from .config import Settings
+from .config import REPO_ROOT, Settings
 from .demo_assistant import DemoChatRequest
 
 PREFIX = "/api/v1/demo/assistant"
@@ -22,6 +22,7 @@ LIFETIME = timedelta(hours=24)
 ACCOUNTS = {
     "demo-a": ("wattwise-sample-a", "Sample household A", ("01", "02", "04", "05", "11", "25", "26")),
     "demo-b": ("wattwise-sample-b", "Sample household B", ("zeroBase",)),
+    "demo-missing": ("wattwise-sample-missing", "Sample household · Missing tariff", ("01", "localMissingTariff")),
 }
 
 
@@ -43,8 +44,12 @@ class LocalSession:
 def local_chat_router(settings: Settings):
     router = APIRouter(prefix=PREFIX)
     bank = assistant.read(assistant.DATASET / "fixtures.json")
+    bank["existing"]["localMissingTariff"] = REPO_ROOT / "docs/api/examples/assistant-v0.1/10-missing-tariff.json"
     sources = {name: assistant.FixtureSession(bank, {"fixtures": fixtures})
                for name, (_, _, fixtures) in ACCOUNTS.items()}
+    # The variant preserves the usage readings but has its own tariff and run metadata.
+    summary, billing = sources["demo-missing"].records
+    summary[1]["meta"] = billing[1]["meta"].copy()
     sessions: OrderedDict[bytes, LocalSession] = OrderedDict()
     lock = Lock()
 
@@ -125,7 +130,14 @@ def local_chat_router(settings: Settings):
             reply = assistant.answer_turn(sources[session.username], history, payload.message, payload.locale)
         except (URLError, TimeoutError, OSError, KeyError, TypeError, ValueError) as error:
             raise HTTPException(503, "The local assistant is temporarily unavailable.") from error
-        reference_ids = [{"id": item["id"]} for item in reply["references"]]
+        reference_ids = []
+        for item in reply["references"]:
+            value = item.get("value")
+            metric = value if isinstance(value, dict) and {"id", "value", "unit"} <= value.keys() else {}
+            reference_ids.append({"id": item["id"], "sourceType": item.get("sourceType"),
+                                  "sampleRunId": item.get("sampleRunId"),
+                                  **{key: metric[key] for key in ("value", "unit", "period", "unavailableReason")
+                                     if key in metric}})
         result = {"messageId": str(uuid4()), "clientMessageId": str(payload.clientMessageId),
                   "conversationId": str(conversation), "answerText": reply["answerText"],
                   "status": reply["status"], "locale": payload.locale, "references": reference_ids}
