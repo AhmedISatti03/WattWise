@@ -1,6 +1,6 @@
 # Synthetic settings transport examples
 
-These files are fictional request/response bodies for schema and frontend coordination, not private household records or evidence that #16 is implemented. Transport objects contain only API fields; this README supplies the sample label rather than adding an uncontracted `sample` property to a request body.
+These fictional request and response bodies illustrate the shared contract. The transport objects contain only API fields.
 
 Confirmed behavior is recorded in [the account/settings decisions](../../../../backend/account-settings-decisions-v1.md). The [single shared contract](../../../frontend-contract.md) defines the interface. The [settings schema](../../../account-settings.schema.json) validates named `$defs`:
 
@@ -13,8 +13,8 @@ Confirmed behavior is recorded in [the account/settings decisions](../../../../b
 | `household-response-partial.json` | `HouseholdResponse` | Missing groups return null and actionable setup-completeness entries. |
 | `incomplete-setup.json` | Dashboard schema | Existing consumption response after clearing budget/tariff; independently valid energy remains visible. It is not a household transport body. |
 
-Settings mutations replace nested groups together, not a deep field merge. Schema tests reject incomplete nested groups, missing PATCH revisions, numeric rather than decimal-string budgets, wrong precision, zero budgets and blank names. Services must still validate actual IANA timezone identifiers, ordered boundaries at household-local midnight with correct offsets, effective tariff ordering, atomic revision comparison, authorization and dependent-result revisions.
+Settings mutations replace nested groups as units. The schema tests cover request shape, revision, currency precision and positive budgets. The backend also validates timezones and ordered periods and checks household ownership and the saved revision.
 
 The same schema includes named `AccountRegistration`, `SignInRequest`, `AccountRegistrationResponse` and `SessionResponse` definitions. `account-register.json`, `account-register-response.json`, `session-sign-in.json` and `session-response.json` are fictional bodies. `session-http-example.json` adds a fictional issue time, HTTPS response cookie/header context, mutation headers and logout cookie for checking 24-hour fixed expiry, host-only cookie, approved path/flags, no-store and CSRF transport. All example tokens/passwords are fictional and must not be used as real credentials.
 
-Tests check registration password-length boundaries (15–128 Unicode characters), including spaces without trimming/composition rules, and the session example's fixed 24-hour expiry. These checks do not exercise actual Argon2id hashing, opaque token storage, live cookies/sessions, origin/CSRF enforcement, revocation, throttling, database records or frontend cache clearing. Those are #16/#21 request/database integration checks, not completed by these JSON files. Miray's human interface review must be recorded separately.
+The [backend request tests](../../../../../backend/tests/test_account_settings.py) cover Argon2id, token storage, live cookie and session behavior, origin and CSRF checks, revocation, throttling, persistence, household isolation and revision conflicts. The #21 integration review covers the frontend's saved settings, edit drafts and session cache behavior.
