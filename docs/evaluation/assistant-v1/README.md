@@ -1,4 +1,4 @@
-# WattWise assistant evaluation v1.0
+# WattWise assistant evaluation v1.1
 
 Issue [#26](https://github.com/AhmedISatti03/WattWise/issues/26). This dataset evaluates the conversational assistant against the approved [capability specification](../../assistant-capabilities.md) and [assistant data contract](../../api/assistant-contract.md).
 
