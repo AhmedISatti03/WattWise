@@ -1,6 +1,6 @@
 # WattWise backend
 
-The backend serves persistent account and household settings, authenticated reading ingestion, and opt-in public synthetic fixtures. PostgreSQL targets the integrated demonstration. SQLite supports local development. [Design review](https://github.com/AhmedISatti03/WattWise/blob/6b3cae4/docs/backend/ahmed-review-response-v1.md) · [Foundation acceptance](https://github.com/AhmedISatti03/WattWise/issues/15#issuecomment-7231560010)
+The backend serves persistent account and household settings, authenticated reading ingestion, synthetic household replay, and opt-in public fixture responses. PostgreSQL targets the integrated demonstration. SQLite supports local development. [Design review](https://github.com/AhmedISatti03/WattWise/blob/6b3cae4/docs/backend/ahmed-review-response-v1.md) · [Foundation acceptance](https://github.com/AhmedISatti03/WattWise/issues/15#issuecomment-7231560010)
 
 Read the [design proposal](../docs/backend/design-proposal.md), [decision log](../docs/backend/decision-log.md), [draft shared contract](../docs/api/frontend-contract.md), and [task mapping](../docs/backend/task-mapping.md). The uploaded backend handoff v1.0 is byte-identical to the committed Word document; its finalized text was preserved.
 
@@ -68,7 +68,27 @@ Sign-in allows ten attempts per client IP in a rolling 60-second window per API 
 
 Run `alembic upgrade head` before testing against an existing accounts database. Use a household owner session to provision a collector, assign devices and register a clock and reset schedule for synthetic data. The collector submits batches using its separate bearer credential. Retrieve committed readings or check supported counter intervals using the owner session. See the [provisioning walkthrough and executable request sequence](../docs/api/examples/v0.1/ingestion/).
 
-Run `python -m pytest tests/test_ingestion.py -q` from `backend` to verify the seven sample batches, restart persistence, access control, failure recovery and reading coverage. Physical reset acceptance requires the validated adapter from #4. The simulation generator, ongoing clock and replay controls follow in #18.
+Run `python -m pytest tests/test_ingestion.py -q` from `backend` to verify the seven sample batches, restart persistence, access control, failure recovery and reading coverage. Physical reset acceptance requires the validated adapter from #4.
+
+## Synthetic household replay (#18)
+
+Run `alembic upgrade head`, start the backend, and create a household through the [account setup flow](#account-and-settings-integration-16-and-21). With the backend virtual environment active, run the following from `backend`. Set `WATTWISE_SIM_EMAIL` to the household owner's email or pass `--email` before the command. The CLI prompts for the password unless `WATTWISE_SIM_PASSWORD` is available in its environment. The default API and Origin are `http://localhost:8100` and `http://localhost:5173`.
+
+```sh
+python -m wattwise.simulator create recovery-481 --scenario recovery
+python -m wattwise.simulator import recovery-481
+python -m wattwise.simulator stream recovery-481 --speed 10
+python -m wattwise.simulator status recovery-481
+```
+
+The default history is 30 complete days plus a partial day. It uses seed `481` and four streams. For a quick run, pass `--history-start 2026-10-18T00:00:00+03:00 --history-end 2026-10-18T00:03:00+03:00` to `create`. The default replay cutoff is four simulated minutes after the selected history end. Scenario choices are `normal`, `missing`, `disconnect`, `duplicate`, and `recovery`.
+
+- `generate` previews the versioned recipe and measurements as JSON lines. It accepts the seed, scenario and range flags without an API connection.
+- `replay <run-id> --speed 1` imports any remaining history and plays the live schedule. Use a fresh run ID with the same recipe to compare a second speed. Use the original run ID to resume a paused or failed run at its stored progress.
+- `stop <run-id>` pauses an active run and revokes its writer credential. Run it from another terminal, or press Ctrl+C in the writer terminal. After an interrupted process that left a writer active, run `stop` before resuming.
+- `reset-demo <run-id> --confirm-run <run-id>` fences the writer and removes that run's readings. The database reserves the reset ID. Create a different run ID for a new replay.
+
+`status` or `GET /api/v1/households/{id}/simulations/{runId}` shows the persisted clock, run state, device observations, collector contact/heartbeat and stored counts. Read back data using the owner session and the `sampleRunId` filter on `/readings` and `/readings/coverage`. See [scenario timings and expected results](../docs/backend/scenario-definitions.md#implemented-simulator-scenarios) and run `python -m pytest tests/test_simulator.py -q` for automated verification.
 
 ## Mock API for frontend development (#12)
 

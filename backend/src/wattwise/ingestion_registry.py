@@ -14,6 +14,7 @@ from .db import households
 from .household_settings import invalid_field, owned_household
 from .ingestion_models import CollectorCreate, DeviceCreate, IngestionModel, RunClock, RunCreate, RunId, encode, timestamp, utc
 from .ingestion_tables import collectors, devices, registrations, runs
+from .simulation_tables import simulations
 
 router = APIRouter(prefix="/api/v1/households/{household_id}", tags=["collector and device registration"])
 IdempotencyKey = Annotated[str, Header(alias="Idempotency-Key", min_length=1, max_length=128)]
@@ -62,6 +63,11 @@ def owned_collector(conn: Connection, household_id: str, collector_id: str) -> R
     return row
 
 
+def require_unmanaged_collector(conn: Connection, collector_id: str):
+    if conn.scalar(select(simulations.c.run_id).where(simulations.c.collector_id == collector_id)) is not None:
+        raise ApiError(409, "managed_simulation", "Use the simulation lifecycle endpoints for this collector.")
+
+
 def collector_view(row: RowMapping) -> dict:
     return {"collectorId": row.id, "name": row.name, "sourceType": row.source,
             "credentialActive": row.token_hash is not None, "lastContactAt": timestamp(row.last_contact_at)}
@@ -98,6 +104,8 @@ def list_collectors(request: Request, household_id: str, session: Session):
 def revoke_collector_token(request: Request, household_id: str, collector_id: str, session: SessionMutation) -> Response:
     with request.app.state.engine.begin() as conn:
         lock_household(conn, household_id, session.account_id)
+        owned_collector(conn, household_id, collector_id)
+        require_unmanaged_collector(conn, collector_id)
         revoked = conn.scalar(update(collectors).where(collectors.c.household_id == household_id,
                                                        collectors.c.id == collector_id)
                               .values(token_hash=None).returning(collectors.c.id))
@@ -111,6 +119,7 @@ def create_device(request: Request, household_id: str, body: DeviceCreate,
                   session: SessionMutation, key: IdempotencyKey):
     def create(conn: Connection) -> dict:
         collector = owned_collector(conn, household_id, body.collectorId)
+        require_unmanaged_collector(conn, collector.id)
         if collector.source != body.sourceType:
             raise invalid_field("sourceType", "source_mismatch", "Use the same source type as the registered collector.")
         if collector.token_hash is None:
@@ -127,6 +136,7 @@ def create_run(request: Request, household_id: str, body: RunCreate,
                session: SessionMutation, key: IdempotencyKey):
     def create(conn: Connection) -> dict:
         collector = owned_collector(conn, household_id, body.collectorId)
+        require_unmanaged_collector(conn, collector.id)
         if collector.source != "synthetic" or collector.token_hash is None:
             raise invalid_field("collectorId", "source_mismatch", "Select an active synthetic collector.")
         if conn.scalar(select(runs.c.run_id).where(runs.c.household_id == household_id, runs.c.run_id == body.runId)):
@@ -156,6 +166,7 @@ def update_clock(request: Request, household_id: str, run_id: RunId, body: RunCl
         row = conn.execute(select(runs).where(*scope)).mappings().one_or_none()
         if row is None:
             raise ApiError(404, "not_found", "Synthetic run not found.")
+        require_unmanaged_collector(conn, row.collector_id)
         clock = utc(body.clockAt)
         if clock < utc(row.clock_at):
             raise ApiError(409, "clock_regression", "Use the current clock or advance it for this run.")
