@@ -4,7 +4,7 @@ import { Button, Field, Panel } from './ui';
 import './DemoAssistant.css';
 
 type Locale = 'en' | 'tr';
-type Reference = { id: string };
+type Reference = { id: string; sourceType?: string; period?: { start: string; endExclusive: string } };
 type Reply = { messageId: string; conversationId: string; answerText: string; references: Reference[] };
 type Session = { username: string; household: string; expiresAt: string; csrfToken: string };
 const base = '/api/v1/demo/assistant';
@@ -178,6 +178,8 @@ export function DemoAssistant() {
         <p>{reply.answerText}</p>
         {reply.references.map(reference => <small key={reference.id} className="muted">
           {reference.id}
+          {reference.period && ` · ${reference.period.start.slice(0, 10)} – ${reference.period.endExclusive.slice(0, 10)}`}
+          {reference.sourceType === 'synthetic' && (locale === 'tr' ? ' · Örnek veri' : ' · Sample data')}
         </small>)}
       </div>)}
     </div>
