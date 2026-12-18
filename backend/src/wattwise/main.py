@@ -15,6 +15,8 @@ from starlette.exceptions import HTTPException
 
 from .config import Settings
 from .db import build_engine, database_ready
+from .demo_assistant import VERSION as ASSISTANT_VERSION
+from .local_assistant_chat import local_chat_router
 
 Scenario = Literal["normal", "empty", "partial-data", "device-disconnected", "error"]
 DEMO_WEEK_START = datetime.fromisoformat("2026-10-21T00:00:00+03:00")
@@ -34,7 +36,8 @@ DemoTimestamp = Annotated[AwareDatetime, BeforeValidator(require_timestamp_text)
 
 def error_body(request: Request, code: str, message: str, retryable: bool = False,
                field_errors: list | None = None) -> dict:
-    return {"meta": {"contractVersion": "0.1-draft", "requestId": request.state.request_id},
+    version = ASSISTANT_VERSION if request.url.path.startswith("/api/v1/demo/assistant/") else "0.1-draft"
+    return {"meta": {"contractVersion": version, "requestId": request.state.request_id},
             "error": {"code": code, "message": message, "retryable": retryable,
                       "retryAfterSeconds": None, "fieldErrors": field_errors or []}}
 
@@ -84,6 +87,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if not database_ready(engine):
             return JSONResponse(error_body(request, "database_not_ready", "Database unavailable or migrations not at the expected revision.", True), status_code=503)
         return {"status": "ready", "database": "ok", "schema": "current"}
+
+    if settings.enable_local_assistant:
+        app.include_router(local_chat_router(settings))
 
     if settings.enable_demo_api:
         async def fixture(request: Request, scenario: Scenario, delay_ms: int, last_complete_day: bool = False):

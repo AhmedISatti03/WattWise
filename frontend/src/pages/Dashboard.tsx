@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, CircleHelp, Lightbulb, Plug, TrendingUp, TriangleAlert, Zap } from 'lucide-react';
 import { EmptyState, ErrorState, LoadingState, Panel } from '../components/ui';
 import { Trend } from '../components/LazyTrend';
+import { DemoAssistant } from '../components/DemoAssistant';
 import { ApiError, dataMode, getOverview } from '../data/api';
 import type { Selection } from '../data/api';
 import type { Overview, Scenario } from '../data/types';
@@ -59,6 +60,7 @@ export function Dashboard() {
       <span data-testid="data-mode">Data mode: <strong>{dataMode === 'api' ? 'backend API' : 'local fixtures'}</strong>{state.status === 'loaded' && <> · {state.overview.meta.sourceType} · request {state.overview.meta.requestId}</>}</span>
     </div>
     <DashboardBody state={state} retry={() => setAttempt(a => a + 1)} />
+    {import.meta.env.DEV && import.meta.env.VITE_ENABLE_LOCAL_ASSISTANT === 'true' && <DemoAssistant />}
   </>;
 }
 

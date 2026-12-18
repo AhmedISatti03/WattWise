@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     )
     database_url: str = "sqlite:///./var/wattwise.db"
     enable_demo_api: bool = False
+    enable_local_assistant: bool = False
     cors_origins: list[str] = Field(default_factory=lambda: [
         "http://localhost:5173", "http://127.0.0.1:5173"
     ])
