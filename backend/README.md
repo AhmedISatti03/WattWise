@@ -1,6 +1,6 @@
 # WattWise backend
 
-The backend serves persistent account and household settings and opt-in public synthetic fixtures. PostgreSQL targets the integrated demonstration. SQLite supports local development. [Design review](https://github.com/AhmedISatti03/WattWise/blob/6b3cae4/docs/backend/ahmed-review-response-v1.md) · [Foundation acceptance](https://github.com/AhmedISatti03/WattWise/issues/15#issuecomment-7231560010)
+The backend serves persistent account and household settings, authenticated reading ingestion, and opt-in public synthetic fixtures. PostgreSQL targets the integrated demonstration. SQLite supports local development. [Design review](https://github.com/AhmedISatti03/WattWise/blob/6b3cae4/docs/backend/ahmed-review-response-v1.md) · [Foundation acceptance](https://github.com/AhmedISatti03/WattWise/issues/15#issuecomment-7231560010)
 
 Read the [design proposal](../docs/backend/design-proposal.md), [decision log](../docs/backend/decision-log.md), [draft shared contract](../docs/api/frontend-contract.md), and [task mapping](../docs/backend/task-mapping.md). The uploaded backend handoff v1.0 is byte-identical to the committed Word document; its finalized text was preserved.
 
@@ -63,6 +63,12 @@ Run `alembic upgrade head` after updating an existing database. In local HTTP de
 4. Restart the API and reload the same household. Use `DELETE /session` to sign out and clear private frontend state. A second account receives 404 for the first account's household URL.
 
 Sign-in allows ten attempts per client IP in a rolling 60-second window per API process. HTTP 429 returns `Retry-After` and `error.retryAfterSeconds`. See the [shared contract](../docs/api/frontend-contract.md#3-endpoints-and-ownership) and [example request bodies](../docs/api/examples/v0.1/settings/).
+
+## Collector ingestion and reading verification (#17)
+
+Run `alembic upgrade head` before testing against an existing accounts database. Use a household owner session to provision a collector, assign devices and register a clock and reset schedule for synthetic data. The collector submits batches using its separate bearer credential. Retrieve committed readings or check supported counter intervals using the owner session. See the [provisioning walkthrough and executable request sequence](../docs/api/examples/v0.1/ingestion/).
+
+Run `python -m pytest tests/test_ingestion.py -q` from `backend` to verify the seven sample batches, restart persistence, access control, failure recovery and reading coverage. Physical reset acceptance requires the validated adapter from #4. The simulation generator, ongoing clock and replay controls follow in #18.
 
 ## Mock API for frontend development (#12)
 
