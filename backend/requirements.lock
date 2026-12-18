@@ -102,6 +102,8 @@ rpds-py==2026.9.1
     #   jsonschema
     #   referencing
 setuptools==84.2.1
+simplejson==3.20.2
+    # via wattwise-backend
 sqlalchemy==2.1.9
     # via
     #   alembic

@@ -6,7 +6,7 @@
 
 **Account/settings update, 1 December 2026:** Ahmed confirmed the #16 Priority 1 recommendations. Apply the [shared decision record](../backend/account-settings-decisions-v1.md) and the approved Priority 1 section of the [decision log](../backend/decision-log.md). This approval does not mean the production routes are implemented. The reviewed #17/#18 behaviour is now confirmed in the [ingestion/simulation record](../backend/ingestion-simulation-decisions-v1.md); schema/example conformance and Miray's interface review remain under #30.
 
-**Ingestion/simulation update, 1 December 2026:** Apply the confirmed record and Priority 2/3 decision-log sections. The payload below permits power-only or energy-only events and collector-scoped event identity. Production implementation and acceptance remain pending. Exact transport/code conventions remain subject to conformance checks; later-feature proposals remain open.
+**Ingestion/simulation update:** The #17 API below accepts power-only or energy-only events and uses collector-scoped event identity. The approved simulation workflow builds on these endpoints in #18.
 
 **Tasks:** #11 and #12 review updates, #30 implementation decisions for #16–18.
 
@@ -36,7 +36,7 @@ Use opaque string identifiers (`userId`, `householdId`, `deviceId`, `collectorId
 
 Approved account behavior uses a hashed opaque server-side token, fixed 24-hour expiry without sliding renewal, and the host-only `wattwise_session` cookie at `/api/v1` with HttpOnly, `SameSite=Lax` and 24-hour Max-Age. Secure is required on HTTPS; HTTP requires explicit loopback-development configuration. Login and restoration return identity, expiry and the per-session CSRF token; absent/expired/revoked sessions return 401 and session responses use `Cache-Control: no-store`. Logout revokes the token and clears the matching cookie without deleting household records. Check Origin on browser mutations including registration/sign-in, and `X-CSRF-Token` on authenticated mutations. Use Argon2id, accept 15–128 Unicode characters including spaces without trimming/composition rules, generic credential errors and documented sign-in throttling. Recovery is deferred. These rules were confirmed in the [shared account/settings record](../backend/account-settings-decisions-v1.md); implementation and human acceptance remain separate.
 
-Collector requests instead use a revocable `Authorization: Bearer <collector-token>` credential bound to registered devices and one household. No model-provider key or collector secret is sent to the browser. Every household/device query and mutation checks server-side ownership. A requested household ID alone grants nothing. Return 404 for another account's object to avoid disclosing its existence. Missing/expired session returns 401.
+Collector requests use a revocable `Authorization: Bearer <collector-token>` credential bound to registered devices and one household. The explicit owner provisioning call discloses the token once for transfer to the collector. Dashboard and list responses omit credentials. Every household/device query and mutation checks server-side ownership. Return 404 for another account's object and 401 for a missing or expired session.
 
 For approved authenticated browser integration, configure exact trusted frontend origins with credentialed CORS and send `credentials: "include"`. Use the same hostname on both ends in HTTP loopback development, for example `localhost` on ports 5173 and 8100. Other origins require coordinated CORS and cookie configuration. The existing public mock remains credential-free; it is not an authentication example.
 
@@ -87,7 +87,7 @@ A successful household query with insufficient forecast history returns 200 with
 
 ## 3. Endpoints and ownership
 
-All paths below start `/api/v1`. The backend implements the account, session and household settings routes for #16. The public demo routes are available when explicitly enabled. Ingestion and later service routes below describe the shared interface for upcoming work.
+All paths below start `/api/v1`. The backend implements account and household settings for #16 and collector registration and stored readings for #17. The public demo routes are available when explicitly enabled. The remaining service routes describe upcoming work.
 
 | Method/path | Request | Result | Work |
 |---|---|---|---|
@@ -99,10 +99,15 @@ All paths below start `/api/v1`. The backend implements the account, session and
 | `GET /households/{id}` | Owned ID | Household | #16 |
 | `PATCH /households/{id}` | Changed settings + `revision` | Updated Household; 409 for stale revision | #16 |
 | `POST /households/{id}/devices` | `{name,scope,sourceType,model,collectorId}` | 201 Device; register collector separately with owned credentials | #17 |
-| `GET /households/{id}/devices` | Owned ID | `{meta,devices,collector}` | #17 / BE06 |
+| `GET /households/{id}/devices` | Owned ID, optional `sampleRunId` | `{meta,devices,collector}` with stored observation and contact times | #17 |
 | `POST /households/{id}/collectors` | `{name,sourceType}` | 201 registration + one-time token; token absent from later GETs | #17 |
+| `GET /households/{id}/collectors` | Owned ID | `{meta,items}` with credential status and contact time | #17 |
+| `DELETE /households/{id}/collectors/{collectorId}/token` | Owned collector and CSRF | 204, revoke token and preserve stored data | #17 |
+| `POST /households/{id}/ingestion-runs` | `{runId,collectorId,clockAt,resetSchedule}` | 201 synthetic clock and device reset schedule | #17 |
+| `PATCH /households/{id}/ingestion-runs/{runId}/clock` | `{clockAt}` on an owned run | 200 with the new clock, 409 if it moves backwards | #17 |
 | `POST /collector/readings/batch` | Collector batch below | Per-event results after commit | #17 |
-| `GET /households/{id}/readings` | `deviceId,start,endExclusive,limit,cursor` | `{meta,items,nextCursor}` | #17 |
+| `GET /households/{id}/readings` | `deviceId,start,endExclusive`, `sampleRunId` for synthetic, optional `limit,cursor` | `{meta,items,nextCursor}` | #17 |
+| `GET /households/{id}/readings/coverage` | Same device, range and run plus `resolution=hour` or `day` | `{meta,deviceId,sampleRunId,sourceType,resolution,total,buckets}` with exact counter deltas and gaps | #17 |
 | `GET /households/{id}/overview` | Explicit `start,endExclusive,resolution` | Dashboard with matched selected-period groups and separately labelled present, today and cycle groups | #11 / BE06 |
 | `GET /households/{id}/consumption` | Same period filters, optional `deviceId` for detail | `{meta,period,trend,selectedPeriodEnergy,contributions,coverage}` | BE06 |
 | `GET /households/{id}/costs` | `start,endExclusive` | Cost groups/charge basis and exclusions | BE07 |
@@ -218,7 +223,7 @@ Partial batch acceptance, safe retries and acknowledgement after commit are appr
 Important invariants:
 
 1. The authenticated credential determines collector, household and device membership. Reject the event if `collector_id`, source or scope disagrees with registration. `event_id` is a UUID. A simulated event includes its registered `sample_run_id`, and a physical one uses null. Use `device_measured_at` only for trusted device timestamps. With `timestamp_basis: "collector_observation"`, use `collected_at` and set `device_measured_at` to null.
-2. Unique key `(registered collector ID, event_id)`; exact same immutable payload returns `already_stored`. Same key/different payload returns `rejected` with `event_conflict`, never overwrites an accepted reading. Non-event mutations use `Idempotency-Key` scoped to owner + route + payload hash; same key/different input returns 409.
+2. Unique key `(registered collector ID, event_id)`; the same immutable payload returns `already_stored`. Same key with different data returns `rejected` with `event_conflict` and preserves the original. Collector, device and run creation require `Idempotency-Key` scoped to the household and operation. A changed registration payload with the same key returns 409. A collector registration replay returns the same registration with `token: null`.
 3. Cumulative imported active energy is a counter, not energy for one poll. Adjacent valid counters in the same segment establish a delta over `[previous observed time,current observed time)`. Compare same intervals and units. First counter in a segment establishes a baseline; it is not consumed energy by itself.
 4. The first energy observation starts epoch 0. A reset proposes the next epoch, the `counter_reset` flag and `reset_evidence` referencing the preceding accepted energy event. The counter must fall and the backend must corroborate the reset against the run's schedule or a physical adapter rule. The reset reading is a new baseline. Ambiguous reset or rollover leaves a coverage gap. Physical reset evidence needs an approved adapter rule.
 5. Confirmed limits allow an observed time up to 120 seconds ahead of the applicable clock and a late observation up to 30 days behind that device/run's newest observation. Accepted late events replace affected deltas in event-time order and invalidate dependent buckets and comparisons. They do not move freshness backward. A different event at an already occupied device/run observation time is rejected.
@@ -226,7 +231,9 @@ Important invariants:
 7. Add authoritative `received_at` on first acceptance. Preserve original `collected_at`/device times on retries. Retrieval maps these to `receivedAt`, `observedAt` plus timestamp basis.
 8. Sum supported same-epoch deltas. A delta wholly inside the requested interval can contribute to that interval total even across a delivery gap. If a delta straddles a requested period or bucket boundary without an observation to locate consumption on each side, mark the affected result unavailable or partial and preserve coverage evidence. Never interpolate an unsupported breakdown.
 
-Use confirmed batches of up to 1,000 events and 1 MiB, with 100 events per chunk as the normal sender target. Preserve timestamps across retries. The [decision log](../backend/decision-log.md) covers event-field semantics, open choices and acceptance criteria. The [ingestion schema](ingestion-batch.schema.json) and [worked request/outcome sequences](examples/v0.1/ingestion/) accompany this production proposal.
+Use batches of up to 1,000 events and 1 MiB, with 100 events per chunk as the normal sender target. Preserve timestamps across retries. See the [decision log](../backend/decision-log.md), [ingestion schema](ingestion-batch.schema.json) and [provisioning walkthrough with worked examples](examples/v0.1/ingestion/).
+
+Raw readings use ascending `(observedAt, readingId)` ordering and a signed cursor tied to household, device, run and time range. Start a new traversal to include readings backfilled before an existing cursor. The default page size is 100 and the maximum is 1,000. Physical readings use a null run. Synthetic queries require one run. Coverage compares committed counters in the same sample run and epoch. It sums only intervals contained within each requested period or bucket, returns `null` when unsupported, and retains measured zero. The hourly query accepts up to 31 days and starts its buckets at the requested start. The daily query uses up to 366 household-local calendar buckets. Both reads return `meta.readingRevision` from the same database snapshot as the result. New committed readings advance the device's revision and coverage is recalculated from storage at read time.
 
 For #18, use the confirmed synthetic-demo cadence: 60-second historical observations, 10-second live reporting and 60-second collector heartbeats. Device staleness is 30 seconds and collector unreachability is 180 seconds on the shared simulation clock. A seeded run uses 1× or 10× replay, an explicit completed state with a frozen clock and an owner-confirmed reset restricted to that synthetic run. Historical backfill must not falsely refresh device liveness. Select a consistent run for calculations; never combine separate demonstrations. The simulator submits readings through the authenticated #17 route. See the [scenario definitions](../backend/scenario-definitions.md).
 

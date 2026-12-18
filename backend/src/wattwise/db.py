@@ -6,7 +6,7 @@ from sqlalchemy.engine import Engine, make_url
 
 from .config import BACKEND_ROOT
 
-SCHEMA_REVISION = "0002_accounts_households"
+SCHEMA_REVISION = "0003_reading_ingestion"
 metadata = MetaData()
 
 accounts = Table(
@@ -66,7 +66,7 @@ def database_ready(engine: Engine) -> bool:
             conn.execute(text("SELECT 1"))
             revisions = set(conn.execute(text("SELECT version_num FROM alembic_version")).scalars())
             conn.execute(text("SELECT key, value FROM service_state LIMIT 1"))
-            for table in (accounts, account_sessions, households):
+            for table in metadata.tables.values():
                 conn.execute(table.select().limit(0))
             return revisions == {SCHEMA_REVISION}
     except Exception:

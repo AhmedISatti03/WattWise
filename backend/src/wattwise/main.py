@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-from . import accounts, household_settings
+from . import accounts, household_settings, ingestion, ingestion_registry, reading_queries
 from .api_errors import ApiError, error_body
 from .config import Settings
 from .db import build_engine, database_ready
@@ -37,7 +37,7 @@ class WattWiseCORS:
                                      allow_methods=["GET"], allow_headers=["Content-Type"])
         self.private = CORSMiddleware(app, allow_origins=settings.account_origins(),
                                       allow_credentials=True, allow_methods=["GET", "POST", "PATCH", "DELETE"],
-                                      allow_headers=["Content-Type", "X-CSRF-Token"],
+                                      allow_headers=["Content-Type", "X-CSRF-Token", "Idempotency-Key"],
                                       expose_headers=["X-Request-ID", "Retry-After"])
 
     async def __call__(self, scope, receive, send):
@@ -91,7 +91,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.exception_handler(ApiError)
     async def api_error(request: Request, exc: ApiError):
         headers = {"Retry-After": str(exc.retry_after)} if exc.retry_after is not None else None
-        body = error_body(request, exc.code, exc.message, exc.retry_after is not None, exc.field_errors, exc.retry_after)
+        body = error_body(request, exc.code, exc.message, exc.retry_after is not None or exc.status == 503,
+                          exc.field_errors, exc.retry_after)
         return JSONResponse(body, status_code=exc.status, headers=headers)
 
     @app.exception_handler(HTTPException)
@@ -110,6 +111,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(accounts.router)
     app.include_router(household_settings.router)
+    app.include_router(ingestion_registry.router)
+    app.include_router(ingestion.router)
+    app.include_router(reading_queries.router)
     app.add_middleware(WattWiseCORS, settings=settings)
 
     if settings.enable_local_assistant:
