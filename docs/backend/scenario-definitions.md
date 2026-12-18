@@ -1,22 +1,36 @@
 # Synthetic household scenarios
 
-**Status:** #17/#18 behaviour confirmed 1 December 2026; implementation and verification pending. Later-feature scenarios retain their own approval checkpoints. · **Original date:** 28 November 2026
+The #18 simulator implements the approved generation and replay workflow through the #17 ingestion API. Later-feature scenarios retain their own approval checkpoints. [CLI quick start](../../backend/README.md#synthetic-household-replay-18)
 
 Ahmed approved using persisted synthetic readings and a consistent simulation clock. The reviewed #17/#18 workflows below exercise those decisions through the real ingestion interface. See the [consolidated approval record](ingestion-simulation-decisions-v1.md); approval does not assert scenario execution or approve every later-feature scenario. The mock API serves fixed response examples for frontend development. [Decision log](decision-log.md)
 
 ## Shared reproducible design
 
-- Proposed default seed `481`, timezone `Europe/Istanbul`, cycle `[2026-10-18T00:00:00+03:00,2026-11-17T00:00:00+03:00)`, run ID and source kind `simulated` on every stream.
+- Default seed `481`, pilot timezone `Europe/Istanbul`, and history starting `2026-10-18T00:00:00+03:00`. The recipe uses the saved household timezone. Every event carries the registered run ID and source kind `simulated`.
 - Generate household = AC + fridge + dishwasher + independently generated other load at each interval. Persist cumulative import kWh counters for each device and instantaneous active power W. Integrated kWh is based on generated load over elapsed simulation time, not one spot reading multiplied across a day.
 - Include counter baselines at the starting boundary. Generate historical snapshots every 60 simulated seconds. In streaming and device-state replays, report each device and submit available readings every 10 simulated seconds, with an independent 60-second simulated heartbeat. The separate historical import cadence is for energy history.
 - Use 30 complete days plus a partial day for the initial historical setup, with later days held out for forecast evaluation. A forecast at a cutoff receives only data available by that cutoff.
 - Persist run ID, seed, scenario version, start, cutoff and progress. Construct stable event IDs from the run ID, source device identity and logical step. Replay the same run with identical events; resume a stopped run at the stored progress. An isolated run with the same seed/range reproduces values and times under new event IDs.
-- Use the proposed commands `generate`, `import`, `stream`, `stop`, `replay` and `reset-demo` once the tooling exists. Imports and live/replayed readings use registered simulated collector credentials and `POST /api/v1/collector/readings/batch`. Submit historical observations in order, with the registered run clock at the history cutoff for an import. Live/replayed observations advance the same run clock used by freshness and aggregation. Wait for ingest acknowledgement, retry the original event IDs after transient failures and surface terminal event outcomes.
+- `generate`, `create`, `import`, `stream`, `stop`, `replay`, `status` and `reset-demo` are available through `python -m wattwise.simulator`. History uses the fixed import cutoff. Live replay advances the same clock used for observations and freshness. The writer checkpoints only after the expected acknowledgements and resends the original event IDs if delivery is uncertain.
 - Use 1× wall-time progression for live stream and replay by default. Offer an initial 10× replay option, advancing the scenario clock by ten simulated seconds per elapsed real second. Distinguish that clock from first server receipt time. Paused runs hold at the last scenario instant; completed runs hold at the declared cutoff after expected outcomes have been acknowledged. Return the run state (`running`, `paused` or `completed`) alongside its snapshot and show terminal unexpected failure as a run error.
 - Use synthetic-demo device stale at 30 or more simulated seconds since its last successful observation and collector unreachable at 180 or more simulated seconds since its last successful contact. Both thresholds are confirmed for the synthetic demo; physical-device cadence remains separate. Historical receipt does not make devices live. Keep request failures independent of both signals. Completed and paused runs show their status with freshness evaluated against their held snapshot.
 - Require the owner to name and confirm the isolated run when resetting. Stop or fence the run first so queued events cannot repopulate it, delete its synthetic records and derived outputs, and create a new run identity for a fresh run. Refuse resets for unowned runs or physical datasets.
 
 Calculations must select a consistent run; never sum independent demonstration runs. Existing seed/range defaults and command names are implementation choices, not additional product approvals.
+
+## Implemented simulator scenarios
+
+Elapsed time below starts at the history cutoff and uses simulated seconds. Historical samples are minute-spaced and include the starting baseline and the history cutoff. Live observations use ten-second steps. Heartbeats run every 60 simulated seconds on the reachable link, independently of delivered measurements. A successful live batch also records collector contact. The four-minute quick replay after three minutes of history contains 16 historical events. Use the following expected counts and snapshots when checking the live scenarios.
+
+| CLI scenario | Expected verification |
+|---|---|
+| `normal` | 112 stored readings. The household counter equals the AC, fridge and dishwasher counters plus the separately generated other load at matching observation times. The 1× and 10× replays produce identical observations for the same recipe. |
+| `missing` | 106 stored readings. The fridge skips observations from 10 through 60 seconds. It becomes stale at 30 seconds and reports again at 70 seconds. Household readings continue. The fridge has unavailable coverage for 30–60 seconds even though a later same-epoch counter can support a wider interval. |
+| `disconnect` | 16 stored readings. The live link stops after the initial heartbeat. At 180 seconds the collector is unreachable and device observations are stale. The completed run holds that snapshot. |
+| `duplicate` | 112 stored readings. The 30-second batch is resubmitted with identical event IDs and returns `already_stored` for every event. |
+| `recovery` | 112 stored readings. The link is unreachable at 180 seconds. At 210 seconds the pending observations are delivered with original observation times, restoring reporting and contact. The independent heartbeat resumes at 240 seconds. |
+
+The status endpoint returns simulation time, progress, stored counts, device observation status and independent collector contact. Imported observations are `recorded` before the first live contact. Paused and completed clocks hold their last snapshot through refresh and backend restart. Reset reserves the selected synthetic run ID, stops its writer and removes its stored readings and coverage. Other runs and physical data remain queryable. A fresh run ID gives a fresh event namespace.
 
 ## Expected outcomes before execution
 

@@ -6,7 +6,7 @@
 
 **Account/settings update, 1 December 2026:** Ahmed confirmed the #16 Priority 1 recommendations. Apply the [shared decision record](../backend/account-settings-decisions-v1.md) and the approved Priority 1 section of the [decision log](../backend/decision-log.md). This approval does not mean the production routes are implemented. The reviewed #17/#18 behaviour is now confirmed in the [ingestion/simulation record](../backend/ingestion-simulation-decisions-v1.md); schema/example conformance and Miray's interface review remain under #30.
 
-**Ingestion/simulation update:** The #17 API below accepts power-only or energy-only events and uses collector-scoped event identity. The approved simulation workflow builds on these endpoints in #18.
+**Ingestion/simulation update:** The #17 API accepts power-only or energy-only events and uses collector-scoped event identity. The #18 CLI uses those routes with a persistent scenario clock and an isolated synthetic collector.
 
 **Tasks:** #11 and #12 review updates, #30 implementation decisions for #16–18.
 
@@ -108,6 +108,11 @@ All paths below start `/api/v1`. The backend implements account and household se
 | `POST /collector/readings/batch` | Collector batch below | Per-event results after commit | #17 |
 | `GET /households/{id}/readings` | `deviceId,start,endExclusive`, `sampleRunId` for synthetic, optional `limit,cursor` | `{meta,items,nextCursor}` | #17 |
 | `GET /households/{id}/readings/coverage` | Same device, range and run plus `resolution=hour` or `day` | `{meta,deviceId,sampleRunId,sourceType,resolution,total,buckets}` with exact counter deltas and gaps | #17 |
+| `POST /households/{id}/simulations` | `{runId,seed,scenario,historyStart,historyEnd,cutoffAt}` and owner CSRF | 201 run recipe with a dedicated synthetic collector and four registered devices | #18 |
+| `GET /households/{id}/simulations/{runId}` | Owner session | Run state, scenario clock, progress, counts, device status and collector contact | #18 |
+| `POST /households/{id}/simulations/{runId}/start` | `{phase:"history"\|"live"}` and owner CSRF | Active run and one writer credential for that phase | #18 |
+| `POST /households/{id}/simulations/{runId}/stop` | Owner CSRF | Paused state and revoked writer credential | #18 |
+| `POST /households/{id}/simulations/{runId}/reset` | `{confirmRunId}` and owner CSRF | Reset state and count of removed readings for the named run | #18 |
 | `GET /households/{id}/overview` | Explicit `start,endExclusive,resolution` | Dashboard with matched selected-period groups and separately labelled present, today and cycle groups | #11 / BE06 |
 | `GET /households/{id}/consumption` | Same period filters, optional `deviceId` for detail | `{meta,period,trend,selectedPeriodEnergy,contributions,coverage}` | BE06 |
 | `GET /households/{id}/costs` | `start,endExclusive` | Cost groups/charge basis and exclusions | BE07 |
@@ -235,7 +240,7 @@ Use batches of up to 1,000 events and 1 MiB, with 100 events per chunk as the no
 
 Raw readings use ascending `(observedAt, readingId)` ordering and a signed cursor tied to household, device, run and time range. Start a new traversal to include readings backfilled before an existing cursor. The default page size is 100 and the maximum is 1,000. Physical readings use a null run. Synthetic queries require one run. Coverage compares committed counters in the same sample run and epoch. It sums only intervals contained within each requested period or bucket, returns `null` when unsupported, and retains measured zero. The hourly query accepts up to 31 days and starts its buckets at the requested start. The daily query uses up to 366 household-local calendar buckets. Both reads return `meta.readingRevision` from the same database snapshot as the result. New committed readings advance the device's revision and coverage is recalculated from storage at read time.
 
-For #18, use the confirmed synthetic-demo cadence: 60-second historical observations, 10-second live reporting and 60-second collector heartbeats. Device staleness is 30 seconds and collector unreachability is 180 seconds on the shared simulation clock. A seeded run uses 1× or 10× replay, an explicit completed state with a frozen clock and an owner-confirmed reset restricted to that synthetic run. Historical backfill must not falsely refresh device liveness. Select a consistent run for calculations; never combine separate demonstrations. The simulator submits readings through the authenticated #17 route. See the [scenario definitions](../backend/scenario-definitions.md).
+For #18, history uses 60-second observations, live reporting uses 10-second observations, and the collector uses independent 60-second heartbeats. On the shared scenario clock, devices become stale after 30 seconds and collectors become unreachable after 180 seconds. The CLI sends readings through the authenticated #17 route and uses its separate writer credential for `/simulator/clock`, `/simulator/progress`, `/simulator/heartbeat` and `/simulator/finish`. A completed run holds its cutoff after the expected readings are committed. Historical imports do not advance the live collector's contact clock. Select one run with `sampleRunId` for reading and coverage queries. See the [implemented scenarios](../backend/scenario-definitions.md#implemented-simulator-scenarios).
 
 ## 5. Consumption, device and forecast responses
 

@@ -17,6 +17,8 @@ from .ingestion_models import (
 )
 from .ingestion_registry import metadata
 from .ingestion_tables import collectors, devices, readings, runs
+from .simulation_profile import HISTORY_STEP, LIVE_STEP, reachable, records_stream, sample_id
+from .simulation_tables import simulations
 
 router = APIRouter(prefix="/api/v1/collector", tags=["reading ingestion"])
 BODY_LIMIT = 1024 * 1024
@@ -31,6 +33,15 @@ def collector_credential(request: Request) -> str:
     if scheme.lower() != "bearer" or OPAQUE_TOKEN.fullmatch(token) is None:
         raise ApiError(401, "collector_credential_required", "Use a valid collector bearer credential.")
     return token_hash(token)
+
+
+def lock_bearer_collector(conn: Connection, credential: str) -> RowMapping:
+    # The collector owns its streams. Take its write lock before reading adjacent events or writer state.
+    collector = conn.execute(update(collectors).where(collectors.c.token_hash == credential)
+                             .values(last_contact_at=collectors.c.last_contact_at).returning(collectors)).mappings().one_or_none()
+    if collector is None:
+        raise ApiError(401, "collector_credential_required", "Use a valid collector bearer credential.")
+    return collector
 
 
 def parse_integer(value: str) -> int | Decimal:
@@ -97,21 +108,22 @@ def require_counter_evidence(conn: Connection, stream, event: ReadingEvent, run:
 
 
 def store_event(conn: Connection, raw, event_id: str | None, collector: RowMapping, assigned: dict,
-                run_cache: dict, received_at: datetime, changed: set[str]) -> tuple[str, datetime]:
+                run_cache: dict, received_at: datetime, changed: set[str], simulation: RowMapping | None) -> tuple[str, datetime, datetime]:
     if event_id is None:
         raise RejectedReading("invalid_event", "Supply a valid UUID for event_id.")
     device_id = raw.get("device_id")
     if raw.get("collector_id") != collector.id or not isinstance(device_id, str) or device_id not in assigned:
         raise RejectedReading("device_unavailable", "Use a device assigned to this collector.")
-    existing = conn.execute(select(readings.c.payload, readings.c.received_at)
+    existing = conn.execute(select(readings.c.payload, readings.c.received_at, readings.c.observed_at)
                             .where(readings.c.collector_id == collector.id, readings.c.event_id == event_id)).one_or_none()
     if existing is not None:
         if not same_event(existing.payload, raw):
             raise RejectedReading("event_conflict", "This collector already used the event ID with different data.")
-        return "already_stored", existing.received_at
+        return "already_stored", existing.received_at, utc(existing.observed_at)
 
     event = parse_event(raw)
-    if event.measurement_scope != assigned[device_id] or event.source_kind != EVENT_SOURCE[collector.source]:
+    device = assigned[device_id]
+    if event.measurement_scope != device.scope or event.source_kind != EVENT_SOURCE[collector.source]:
         raise RejectedReading("device_unavailable", "Match scope and source to the registered device.")
     clock = received_at
     run = None
@@ -129,6 +141,19 @@ def store_event(conn: Connection, raw, event_id: str | None, collector: RowMappi
         raise RejectedReading("invalid_event", "Use a null run ID for physical readings.")
 
     at = event.observed_at
+    if simulation is not None:
+        history_end = utc(simulation.history_end)
+        offset = (at - history_end).total_seconds()
+        allowed = (
+            simulation.state == "importing" and utc(simulation.history_start) <= at <= history_end and offset % HISTORY_STEP == 0
+            or simulation.state == "running" and history_end < at <= clock and offset % LIVE_STEP == 0
+            and reachable(simulation.scenario, int((clock - history_end).total_seconds()))
+            and records_stream(simulation.scenario, device.model, offset)
+        )
+        if not allowed or event.sample_run_id != simulation.run_id:
+            raise RejectedReading("invalid_observation_time", "Use the active simulator phase and its authorized clock.")
+        if event_id != sample_id(collector.id, simulation.run_id, device.model, timestamp(at)):
+            raise RejectedReading("invalid_event", "Use the deterministic event ID for this run, device and step.")
     if at - clock > FUTURE_TOLERANCE or utc(event.collected_at) - clock > FUTURE_TOLERANCE:
         raise RejectedReading("invalid_observation_time", "The timestamp is more than 120 seconds ahead of the authorized clock.")
     run_key = event.sample_run_id or ""
@@ -145,34 +170,38 @@ def store_event(conn: Connection, raw, event_id: str | None, collector: RowMappi
         epoch=event.counter_epoch, payload=encode(raw),
     ))
     changed.add(device_id)
-    return "accepted", received_at
+    return "accepted", received_at, at
 
 
 def commit_batch(request: Request, credential: str, events: list) -> dict:
     outcomes = []
     try:
         with request.app.state.engine.begin() as conn:
-            # The collector owns its device streams. Serialize its batches before examining their neighbours.
-            collector = conn.execute(update(collectors).where(collectors.c.token_hash == credential)
-                                     .values(last_contact_at=collectors.c.last_contact_at)
-                                     .returning(collectors)).mappings().one_or_none()
-            if collector is None:
-                raise ApiError(401, "collector_credential_required", "Use a valid collector bearer credential.")
+            collector = lock_bearer_collector(conn, credential)
             received_at = datetime.now(UTC)
-            assigned = dict(conn.execute(select(devices.c.id, devices.c.scope)
-                                         .where(devices.c.collector_id == collector.id)).all())
+            simulation = conn.execute(select(simulations).where(simulations.c.collector_id == collector.id)).mappings().one_or_none()
+            assigned = {row.id: row for row in conn.execute(select(devices.c.id, devices.c.scope, devices.c.model)
+                                                           .where(devices.c.collector_id == collector.id))}
             changed = set()
             run_cache = {}
+            live_contact = False
             for index, raw in enumerate(events):
                 event_id = event_id_from(raw.get("event_id")) if isinstance(raw, dict) else None
                 try:
-                    status, receipt = store_event(conn, raw, event_id, collector, assigned, run_cache, received_at, changed)
+                    status, receipt, observed = store_event(conn, raw, event_id, collector, assigned, run_cache, received_at, changed, simulation)
                     code = message = None
+                    live_contact |= (simulation is not None and simulation.state == "running"
+                                     and observed > utc(simulation.history_end))
                 except RejectedReading as exc:
                     status, receipt, code, message = "rejected", None, exc.code, exc.message
                 outcomes.append({"eventIndex": index, "eventId": event_id, "status": status, "receivedAt": timestamp(receipt),
                                  "code": code, "message": message})
             conn.execute(update(collectors).where(collectors.c.id == collector.id).values(last_contact_at=received_at))
+            if live_contact:
+                clock = conn.scalar(select(runs.c.clock_at).where(runs.c.household_id == simulation.household_id,
+                                                                  runs.c.run_id == simulation.run_id))
+                if reachable(simulation.scenario, int((utc(clock) - utc(simulation.history_end)).total_seconds())):
+                    conn.execute(update(simulations).where(simulations.c.collector_id == collector.id).values(last_contact_at=clock))
             if changed:
                 conn.execute(update(devices).where(devices.c.id.in_(changed)).values(reading_revision=devices.c.reading_revision + 1))
     except DBAPIError as exc:

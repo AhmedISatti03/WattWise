@@ -19,6 +19,7 @@ from .household_settings import invalid_field, owned_household
 from .ingestion_models import RunId, encode, timestamp, utc
 from .ingestion_registry import collector_view, device_view, metadata
 from .ingestion_tables import CURSOR_KEY, collectors, devices, readings, runs
+from .simulation_tables import simulations
 from .transport import OffsetTimestamp
 
 router = APIRouter(prefix="/api/v1/households/{household_id}", tags=["stored readings"])
@@ -43,8 +44,10 @@ def json_response(body: dict) -> Response:
 
 
 def require_run(conn: Connection, household_id: str, run_id: str) -> RowMapping:
-    row = conn.execute(select(runs).where(runs.c.household_id == household_id,
-                                         runs.c.run_id == run_id)).mappings().one_or_none()
+    reset = select(simulations.c.run_id).where(simulations.c.household_id == runs.c.household_id,
+                                               simulations.c.run_id == runs.c.run_id, simulations.c.state == "reset")
+    row = conn.execute(select(runs).where(runs.c.household_id == household_id, runs.c.run_id == run_id,
+                                          ~reset.exists())).mappings().one_or_none()
     if row is None:
         raise ApiError(404, "not_found", "Synthetic run not found.")
     return row

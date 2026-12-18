@@ -6,7 +6,7 @@ from sqlalchemy.engine import Engine, make_url
 
 from .config import BACKEND_ROOT
 
-SCHEMA_REVISION = "0003_reading_ingestion"
+SCHEMA_REVISION = "0004_synthetic_replay"
 metadata = MetaData()
 
 accounts = Table(

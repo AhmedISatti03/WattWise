@@ -67,4 +67,5 @@ def test_migration_round_trip(migrated):
         assert set(inspect(client.app.state.engine).get_table_names()) == {
             "alembic_version", "service_state", "accounts", "account_sessions", "households",
             "collectors", "devices", "ingestion_runs", "readings", "ingestion_registrations",
+            "simulations",
         }
