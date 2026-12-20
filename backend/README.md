@@ -1,6 +1,6 @@
 # WattWise backend
 
-The backend serves persistent account and household settings, authenticated reading ingestion, synthetic household replay, and opt-in public fixture responses. PostgreSQL targets the integrated demonstration. SQLite supports local development. [Design review](https://github.com/AhmedISatti03/WattWise/blob/6b3cae4/docs/backend/ahmed-review-response-v1.md) · [Foundation acceptance](https://github.com/AhmedISatti03/WattWise/issues/15#issuecomment-7231560010)
+The backend serves persistent account and household settings, authenticated reading ingestion, synthetic household replay, stored-reading dashboard projections, energy-only costs, cycle forecasts, budget evidence, and opt-in public fixture responses. PostgreSQL targets the integrated demonstration. SQLite supports local development. [Design review](https://github.com/AhmedISatti03/WattWise/blob/6b3cae4/docs/backend/ahmed-review-response-v1.md) · [Foundation acceptance](https://github.com/AhmedISatti03/WattWise/issues/15#issuecomment-7231560010)
 
 Read the [design proposal](../docs/backend/design-proposal.md), [decision log](../docs/backend/decision-log.md), [draft shared contract](../docs/api/frontend-contract.md), and [task mapping](../docs/backend/task-mapping.md). The uploaded backend handoff v1.0 is byte-identical to the committed Word document; its finalized text was preserved.
 
@@ -156,3 +156,7 @@ docs/backend/        proposal, decisions, scenarios and task mapping
 ```
 
 The [decision log](../docs/backend/decision-log.md) records the rules for the next ingestion and replay work. The account/settings integration checkpoint is tracked under #16 and #21. Issue #4 requires physical plug access.
+
+## Costs, forecasts and budget warnings (#45/#46)
+
+See the [finance endpoint handoff and November reference command](../docs/backend/finance-review.md). The default computes the retained seven-day baseline over stored readings; explicit synthetic reference mode labels the stipulated WW-SYN-001 forecast. The same authorized result supplies overview and billing/warning evidence endpoints.
