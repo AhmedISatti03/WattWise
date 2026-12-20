@@ -4,7 +4,9 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, CircleHelp, Lightbulb, Plug, 
 import { EmptyState, ErrorState, LoadingState, Panel } from '../components/ui';
 import { Trend } from '../components/LazyTrend';
 import { DemoAssistant } from '../components/DemoAssistant';
-import { ApiError, dataMode, getOverview } from '../data/api';
+import { StoredAssistant } from '../components/StoredAssistant';
+import { ApiError, dataMode, getOverview, getStoredOverview, storedDemoEnabled } from '../data/api';
+import { useSession } from '../data/session';
 import type { Selection } from '../data/api';
 import type { Overview, Scenario } from '../data/types';
 import { formatDecimal, formatKwh, formatPercent, formatPeriod, formatPower, formatShortDate, formatTime, formatTry } from '../domain/format';
@@ -32,6 +34,16 @@ const otherColor = '#e2c78e';
 // Every value on the screen comes from one response, so the trend, the selected
 // total and the contributions always describe the same period.
 export function Dashboard() {
+  const { state } = useSession();
+  if (storedDemoEnabled && state.status === 'loading') return <LoadingState />;
+  if (storedDemoEnabled && state.status === 'signed-in') {
+    if (!state.session.householdId) return <EmptyState title="Set up your household"><Link to="/household/setup">Open household setup</Link></EmptyState>;
+    return <DashboardView key={state.session.csrfToken} householdId={state.session.householdId} />;
+  }
+  return <DashboardView key="public" />;
+}
+
+function DashboardView({ householdId }: { householdId?: string }) {
   const [scenario, setScenario] = useState<Scenario>('normal');
   const [selection, setSelection] = useState<Selection>('week');
   const [attempt, setAttempt] = useState(0);
@@ -41,26 +53,27 @@ export function Dashboard() {
     const controller = new AbortController();
     let active = true;
     setState({ status: 'loading' });
-    getOverview(scenario, selection, controller.signal)
+    (householdId ? getStoredOverview(householdId, selection, controller.signal) :
+      getOverview(scenario, selection, controller.signal))
       .then(overview => { if (active) setState({ status: 'loaded', overview }); })
       .catch((error: unknown) => {
         // A superseded request is ignored, including its abort error.
         if (active && !controller.signal.aborted) setState({ status: 'failed', error: error instanceof Error ? error : new Error('Unknown request failure') });
       });
     return () => { active = false; controller.abort(); };
-  }, [scenario, selection, attempt]);
+  }, [householdId, scenario, selection, attempt]);
 
   return <>
     <div className="preview-controls dashboard-controls">
       <div className="segmented" role="group" aria-label="Selected period">
         {periods.map(p => <button key={p.value} type="button" aria-pressed={selection === p.value} onClick={() => setSelection(p.value)}>{p.label}</button>)}
       </div>
-      <label htmlFor="sample-scenario">Sample scenario</label>
-      <select id="sample-scenario" value={scenario} onChange={e => setScenario(e.target.value as Scenario)}>{scenarios.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select>
-      <span data-testid="data-mode">Data mode: <strong>{dataMode === 'api' ? 'backend API' : 'local fixtures'}</strong>{state.status === 'loaded' && <> · {state.overview.meta.sourceType} · request {state.overview.meta.requestId}</>}</span>
+      {!householdId && <><label htmlFor="sample-scenario">Sample scenario</label>
+      <select id="sample-scenario" value={scenario} onChange={e => setScenario(e.target.value as Scenario)}>{scenarios.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></>}
+      <span data-testid="data-mode">Data mode: <strong>{householdId ? 'stored synthetic household' : dataMode === 'api' ? 'backend API' : 'local fixtures'}</strong>{state.status === 'loaded' && <> · {state.overview.meta.sourceType} · request {state.overview.meta.requestId}</>}</span>
     </div>
     <DashboardBody state={state} retry={() => setAttempt(a => a + 1)} />
-    {import.meta.env.DEV && import.meta.env.VITE_ENABLE_LOCAL_ASSISTANT === 'true' && <DemoAssistant />}
+    {storedDemoEnabled && (householdId ? <StoredAssistant key={selection} householdId={householdId} selection={selection} /> : <DemoAssistant />)}
   </>;
 }
 
@@ -106,6 +119,7 @@ function Loaded({ o }: { o: Overview }) {
           ? <><span className="pill warm">{o.forecast.maturity === 'mature' ? 'Forecast' : 'Early estimate'}</span>{o.forecast.calculatedAt && <p className="small muted forecast-time">Calculated {formatShortDate(o.forecast.calculatedAt)}, {formatTime(o.forecast.calculatedAt)}</p>}</>
           : <div className="history-note"><p>{o.forecast.explanation ?? 'More complete history is needed before a forecast appears.'}</p></div>}
         <div className="budget-row"><span>Household budget <small>User-set target</small></span><strong>{formatTry(o.budget.value)}</strong></div>
+        {o.budgetWarning && <div className="budget-row"><span>Remaining budget</span><strong data-testid="budget-remaining">{formatTry(o.budgetWarning.remainingBudget)}</strong></div>}
         {position.state === 'forecast_over' && <div className="budget-alert"><ArrowUpRight size={20} /><div><strong>Forecast to go over by {formatTry(position.projectedDifference)}</strong><p>{position.explanation}</p></div></div>}
         {position.state === 'forecast_under' && <div className="budget-alert"><ArrowDownRight size={20} /><div><strong>Forecast to stay under by {formatTry(position.projectedDifference)}</strong><p>{position.explanation}</p></div></div>}
         {position.state !== 'forecast_over' && position.state !== 'forecast_under' && position.explanation && <p className="small muted">{position.explanation}</p>}

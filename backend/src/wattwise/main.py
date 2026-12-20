@@ -121,7 +121,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(WattWiseCORS, settings=settings)
 
     if settings.enable_local_assistant:
+        from .household_demo import router as household_demo_router
+
         app.include_router(local_chat_router(settings))
+        app.include_router(household_demo_router)
 
     if settings.enable_demo_api:
         async def fixture(request: Request, scenario: Scenario, delay_ms: int, last_complete_day: bool = False):

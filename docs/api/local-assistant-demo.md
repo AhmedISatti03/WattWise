@@ -44,6 +44,44 @@ For the missing-tariff check, sign in as `demo-missing`. Ask which appliance use
 
 ## Browser verification
 
+### Signed-in dashboard with stored readings
+
+For a separate local run, use a fresh SQLite database and enable the local assistant plus loopback account access. From `backend`, using the installed backend environment and a running Ollama:
+
+```powershell
+$env:WATTWISE_DATABASE_URL = 'sqlite:///./var/household-demo.sqlite'
+$env:WATTWISE_ALLOW_INSECURE_LOOPBACK = 'true'
+$env:WATTWISE_ENABLE_LOCAL_ASSISTANT = 'true'
+$env:WATTWISE_CORS_ORIGINS = '["http://127.0.0.1:5174"]'
+alembic upgrade head
+python -m uvicorn wattwise.main:create_app --factory --host 127.0.0.1 --port 8114
+```
+
+In another backend terminal, seed the fresh database using the standard account, device-registration and ingestion APIs:
+
+```powershell
+python -m wattwise.seed_household_demo --base-url http://127.0.0.1:8114 --origin http://127.0.0.1:5174
+```
+
+From `frontend`:
+
+```powershell
+$env:VITE_API_BASE_URL = 'http://127.0.0.1:8114'
+$env:VITE_ENABLE_LOCAL_ASSISTANT = 'true'
+npm run dev -- --host 127.0.0.1 --port 5174 --strictPort
+```
+
+Open [sign-in](http://127.0.0.1:5174/sign-in) and use `demo-a@example.com` or `demo-b@example.com` with the dedicated synthetic password `local-synthetic-wattwise`. Ask about weekly usage or cycle spending in the dashboard chat. Both routes read the most recent stored synthetic run owned by that signed-in household. The dashboard uses the computed baseline forecast. Ollama classifies the question, and the backend formats the answer from the authorized snapshot. The integrated browser check is `node tests/stored-household-demo.mjs` from `frontend` with `WATTWISE_BROWSER_CHANNEL=msedge` for Edge.
+
+| Household | Selected week | Energy cost to date | Baseline cycle forecast | Remaining budget |
+|---|---:|---:|---:|---:|
+| A | 84 kWh | ₺780 | ₺1,330.29 | ₺420 |
+| B | 19 kWh | ₺188 | ₺300.00 | ₺312 |
+
+The Edge run verified matching dashboard and Ollama-routed chat figures, denied B's direct requests for A's dashboard and chat, and checked sign-out and dashboard operation during a simulated chat failure. A cold start can take longer while Ollama loads the model.
+
+### Standalone fixture chat
+
 With both servers and Ollama running, use Playwright Chromium or set `WATTWISE_BROWSER_CHANNEL=msedge` in PowerShell to use Microsoft Edge. From `frontend`, run `node tests/local-assistant.mjs`. It checks two account scopes, foreign-conversation rejection, English and Turkish replies, energy-only wording, and dashboard navigation after a simulated chat HTTP 503.
 
 This flow uses the local Qwen model and incurs zero per-call API charges. It verifies isolation of signed-in synthetic households. Production account and household integration remains open.
