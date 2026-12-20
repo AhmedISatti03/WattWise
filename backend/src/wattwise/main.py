@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-from . import accounts, household_settings, ingestion, ingestion_registry, reading_queries, simulation_routes
+from . import dashboard, accounts, household_settings, ingestion, ingestion_registry, reading_queries, simulation_routes
 from .api_errors import ApiError, error_body
 from .config import Settings
 from .db import build_engine, database_ready
@@ -114,6 +114,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(ingestion_registry.router)
     app.include_router(ingestion.router)
     app.include_router(reading_queries.router)
+    app.include_router(dashboard.router)
     app.include_router(simulation_routes.owner_router)
     app.include_router(simulation_routes.writer_router)
     app.add_middleware(WattWiseCORS, settings=settings)
