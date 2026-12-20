@@ -96,6 +96,7 @@ export interface Overview {
   cost: Metric & { chargeBasis: string };
   forecast: Metric & { eligible: boolean; validDays: number | null; minimumValidDays: number; calculatedAt: string | null; maturity: string | null; isStale: boolean };
   budget: Metric;
+  budgetWarning?: { remainingBudget: number | null };
   budgetPosition: { state: string; projectedDifference: number | null; unit: string; unavailableReason: string | null; explanation: string | null };
 }
  

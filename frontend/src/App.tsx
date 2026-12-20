@@ -9,6 +9,7 @@ import { EmptyState } from './components/ui';
 import { MockApiCheck } from './pages/MockApiCheck';
 import { Account } from './pages/Account';
 import { useSession } from './data/session';
+import { storedDemoEnabled } from './data/api';
 
 const navigation = [
   { path: '/dashboard', label: 'Overview', mobile: 'Home', Icon: LayoutDashboard },
@@ -32,12 +33,15 @@ const titles: Record<string, [string, string]> = {
 
 export default function App() {
   const location = useLocation();
+  const { state } = useSession();
+  const ownedDemo = storedDemoEnabled && state.status === 'signed-in' && location.pathname === '/dashboard';
   const title = titles[location.pathname] || (location.pathname.startsWith('/insights/') ? ['Small insights, useful context.', 'Understand the readings behind a suggestion.'] : ['Let’s find your way.', 'This screen isn’t available.']);
   useEffect(() => { document.title = `${location.pathname === '/dashboard' ? 'Overview' : title[0]} · WattWise`; window.scrollTo(0, 0); }, [location.pathname]);
   return <div className="app"><a className="skip-link" href="#main">Skip to content</a><aside className="sidebar"><Link to="/dashboard" className="brand"><span className="brand-icon"><Leaf size={22} /></span>WattWise<span className="brand-dot">.</span></Link><div className="workspace-label">YOUR HOUSEHOLD</div><nav aria-label="Main navigation">{navigation.map(({ path, label, Icon }) => <NavLink key={path} to={path}><Icon size={19} />{label}</NavLink>)}<NavLink to="/settings"><Settings size={19} />Settings</NavLink></nav><div className="sidebar-bottom"><div className="pilot-note"><Activity size={20} /><strong>A thoughtful start.</strong><p>Frontend foundation<br />Development preview</p></div><AccountLink /></div></aside>
     <div className="workspace"><header className="topbar"><span className="breadcrumb">My home <span>/</span> {location.pathname.split('/')[1]?.replaceAll('-', ' ') || 'overview'}</span><div className="top-actions"><span className="foundation-tag"><ShieldCheck size={14} />Foundation preview</span><Link to="/settings" aria-label="Open settings" className="settings-link"><Settings size={20} /></Link></div></header>
-      <main id="main" tabIndex={-1}><div className="page-heading"><div><p className="eyebrow">WATTWISE / MY HOME</p><h1>{title[0]}</h1><p className="muted">{title[1]}</p></div><div className="cycle-label"><span>BILLING CYCLE</span><strong>18 Oct – 16 Nov 2026</strong></div></div>
-        <div className="sample-banner"><span className="sample-badge">SAMPLE DATA</span><p>Not real household measurements. Fixed snapshot: <strong>28 Oct 2026, 14:30 · Europe/Istanbul.</strong></p></div>
+      <main id="main" tabIndex={-1}><div className="page-heading"><div><p className="eyebrow">WATTWISE / MY HOME</p><h1>{title[0]}</h1><p className="muted">{title[1]}</p></div>{!ownedDemo && <div className="cycle-label"><span>BILLING CYCLE</span><strong>18 Oct – 16 Nov 2026</strong></div>}</div>
+        {ownedDemo ? <div className="sample-banner"><span className="sample-badge">SAMPLE DATA</span><p>Stored synthetic readings for your signed-in household.</p></div> :
+          <div className="sample-banner"><span className="sample-badge">SAMPLE DATA</span><p>Not real household measurements. Fixed snapshot: <strong>28 Oct 2026, 14:30 · Europe/Istanbul.</strong></p></div>}
         
         <Routes>{import.meta.env.DEV && <Route path="/dev/mock-api-check" element={<MockApiCheck />} />}<Route path="/" element={<Navigate to="/dashboard" replace />} /><Route path="/dashboard" element={<Dashboard />} /><Route path="/consumption" element={<Consumption />} /><Route path="/bills" element={<Bills />} /><Route path="/bills/new" element={<BillEntry />} /><Route path="/bills/review" element={<BillReview />} /><Route path="/devices" element={<Devices />} /><Route path="/settings" element={<SettingsPage />} /><Route path="/household/setup" element={<SettingsPage setup />} /><Route path="/sign-in" element={<Account />} /><Route path="/register" element={<Account register />} /><Route path="/insights/:id" element={<Insight />} /><Route path="*" element={<NotFound />} /></Routes>
         {import.meta.env.DEV && <Link className="text-link" to="/dev/mock-api-check">Open mock API integration check</Link>}<footer>WattWise · CENG481 <span>Built around a better understanding of home energy.</span></footer>

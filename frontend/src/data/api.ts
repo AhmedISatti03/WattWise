@@ -220,3 +220,14 @@ export async function getHousehold(householdId: string, signal?: AbortSignal): P
 export async function updateHousehold(householdId: string, revision: number, changes: Partial<HouseholdSettings>): Promise<Household> {
   return accountRequest<Household>('PATCH', `/households/${encodeURIComponent(householdId)}`, { revision, ...changes });
 }
+
+export const storedDemoEnabled = import.meta.env.DEV && import.meta.env.VITE_ENABLE_LOCAL_ASSISTANT === 'true';
+
+export function getStoredOverview(householdId: string, selection: Selection, signal: AbortSignal) {
+  return accountRequest<Overview>('GET', `/households/${encodeURIComponent(householdId)}/local-demo/overview?selection=${selection}`, undefined, signal);
+}
+
+export function askStoredAssistant(householdId: string, selection: Selection, message: string, locale: 'en' | 'tr', signal: AbortSignal) {
+  return accountRequest<{ answerText: string }>('POST', `/households/${encodeURIComponent(householdId)}/local-demo/chat`,
+    { selection, message, locale }, signal);
+}
