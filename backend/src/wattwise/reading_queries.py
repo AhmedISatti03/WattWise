@@ -151,6 +151,17 @@ def list_devices(request: Request, household_id: str, session: Session, run_id: 
         registered = conn.execute(device_query.order_by(devices.c.scope.desc(), devices.c.name, devices.c.id)).mappings()
         items = [{**device_view(row, row.source), "lastReadingAt": timestamp(row.observed_at),
                   "lastReceivedAt": timestamp(row.received_at)} for row in registered]
+        if run_id is not None:
+            # Keep registration fields, adding state from the overview's clock.
+            from .dashboard import context
+            *_, views, operational_collector, latest_rows, meta = context(
+                conn, request, household_id, session.account_id, run_id)
+            by_id = {view["deviceId"]: view for view in views}
+            items = [{**item, **by_id[item["deviceId"]]} for item in items]
+            collector = collector_view(collector_rows[0]) if len(collector_rows) == 1 else None
+            if collector is not None and operational_collector is not None:
+                collector.update(operational_collector)
+            return {"meta": meta, "devices": items, "collector": collector}
     collector = collector_view(collector_rows[0]) if len(collector_rows) == 1 else None
     return {"meta": {**metadata(request), "sampleRunId": run_id}, "devices": items, "collector": collector}
 

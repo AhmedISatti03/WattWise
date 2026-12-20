@@ -244,6 +244,8 @@ For #18, history uses 60-second observations, live reporting uses 10-second obse
 
 ## 5. Consumption, device and forecast responses
 
+**Stored-reading implementation (#41):** [Endpoint handoff and verification](../backend/stored-dashboard-review.md) documents the owned overview/consumption routes and operational device projection. Synthetic queries explicitly select `sampleRunId`; cost/forecast/warning values remain unavailable pending #45/#46.
+
 Concrete versioned sample payloads are in [examples/v0.1](examples/v0.1/). The [JSON Schema](dashboard-response.schema.json) validates the draft **synthetic fixture edition**. Structural validation alone cannot prove arithmetic, matching periods, auth or aggregation correctness.
 
 | Example | HTTP for demo overview | Meaning |
