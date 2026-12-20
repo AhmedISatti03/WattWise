@@ -27,9 +27,27 @@ export class ApiError extends Error {
     public retryable: boolean,
     public requestId: string | null,
     message: string,
+    public fieldErrors: FieldError[] = [],
+    public retryAfterSeconds: number | null = null,
   ) {
     super(message);
   }
+}
+
+export type FieldError = { path: string; code: string; message: string };
+
+// Turns a failed backend response into an ApiError, for demo and account calls alike.
+async function toApiError(response: Response): Promise<ApiError> {
+  const body = await response.json().catch(() => null);
+  return new ApiError(
+    response.status,
+    body?.error?.code ?? 'request_failed',
+    body?.error?.retryable ?? response.status >= 500,
+    body?.meta?.requestId ?? response.headers.get('X-Request-ID'),
+    body?.error?.message ?? 'The request failed.',
+    body?.error?.fieldErrors ?? [],
+    body?.error?.retryAfterSeconds ?? null,
+  );
 }
  
 const fixtures = {
@@ -63,17 +81,8 @@ async function request<T>(path: string, params: Record<string, string>, signal?:
   const url = new URL(`/api/v1${path}`, baseUrl);
   url.search = new URLSearchParams(params).toString();
   const response = await fetch(url, { signal, credentials: 'omit' });
-  const body = await response.json().catch(() => null);
-  if (!response.ok) {
-    throw new ApiError(
-      response.status,
-      body?.error?.code ?? 'request_failed',
-      body?.error?.retryable ?? response.status >= 500,
-      body?.meta?.requestId ?? response.headers.get('X-Request-ID'),
-      body?.error?.message ?? 'The request failed.',
-    );
-  }
-  return body as T;
+  if (!response.ok) throw await toApiError(response);
+  return (await response.json()) as T;
 }
  
 export async function getOverview(scenario: Scenario = 'normal', selection: Selection = 'week', signal?: AbortSignal): Promise<Overview> {
@@ -91,3 +100,109 @@ export async function getDevices(scenario: Scenario = 'normal', signal?: AbortSi
   return request<DevicesResponse>('/demo/devices', { scenario }, signal);
 }
  
+// ---------------------------------------------------------------------------
+// Account and session (#21). These calls always go to the backend, also in fixture mode.
+// The session cookie is HttpOnly: JavaScript never reads it. The browser sends it because
+// of credentials: 'include'. The CSRF token lives only in memory and is restored with
+// restoreSession() after a page reload.
+
+export type SessionUser = { userId: string; email: string };
+export type Session = { user: SessionUser; householdId: string | null; expiresAt: string; csrfToken: string };
+
+let csrfToken: string | null = null;
+
+async function accountRequest<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (method !== 'GET' && csrfToken) headers['X-CSRF-Token'] = csrfToken;
+  const response = await fetch(new URL(`/api/v1${path}`, baseUrl), {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+    credentials: 'include',
+    signal,
+  });
+  if (!response.ok) throw await toApiError(response);
+  return (response.status === 204 ? undefined : await response.json()) as T;
+}
+
+function remember(session: Session): Session {
+  csrfToken = session.csrfToken;
+  return session;
+}
+
+/** Creates the account. It does not sign in; call signIn() afterwards. */
+export async function register(email: string, password: string): Promise<SessionUser> {
+  const result = await accountRequest<{ user: SessionUser }>('POST', '/accounts', { email, password });
+  return result.user;
+}
+
+export async function signIn(email: string, password: string): Promise<Session> {
+  return remember(await accountRequest<Session>('POST', '/sessions', { email, password }));
+}
+
+/** Returns the current session after a reload, or null when the user is signed out or the session expired. */
+export async function restoreSession(signal?: AbortSignal): Promise<Session | null> {
+  try {
+    return remember(await accountRequest<Session>('GET', '/session', undefined, signal));
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 401) {
+      csrfToken = null;
+      return null;
+    }
+    throw e;
+  }
+}
+
+export async function signOut(): Promise<void> {
+  try {
+    await accountRequest<void>('DELETE', '/session');
+  } finally {
+    // Clear the in-memory token even if the server call failed; the screen must forget private data.
+    csrfToken = null;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Household settings (#21). Decimal values travel as strings ("800.00", "3.000000");
+// the screen formats them for display (800,00) but never changes the wire form.
+
+export type BillingCycle = { start: string; endExclusive: string };
+export type Budget = { value: string; unit: 'TRY'; chargeBasis: 'energy_only' };
+export type FlatTariff = {
+  kind: 'fictional_flat_energy';
+  currency: 'TRY';
+  ratePerKwh: string;
+  effectiveFrom: string;
+  effectiveUntilExclusive: string | null;
+  source: 'synthetic';
+  includedComponents: ['energy'];
+  excludedComponents: ['other_invoice_charges'];
+};
+export type HouseholdSettings = {
+  name: string;
+  timezone: string;
+  billingCycle: BillingCycle | null;
+  budget: Budget | null;
+  tariff: FlatTariff | null;
+};
+export type Household = HouseholdSettings & {
+  householdId: string;
+  revision: number;
+  createdAt: string;
+  updatedAt: string;
+  setupCompleteness: { status: 'complete' | 'incomplete'; missingFields: { field: string; code: string; message: string }[] };
+};
+
+export async function createHousehold(settings: HouseholdSettings): Promise<Household> {
+  return accountRequest<Household>('POST', '/households', settings);
+}
+
+export async function getHousehold(householdId: string, signal?: AbortSignal): Promise<Household> {
+  return accountRequest<Household>('GET', `/households/${encodeURIComponent(householdId)}`, undefined, signal);
+}
+
+/** Saves changes against the last confirmed revision. A 409 means someone saved in between. */
+export async function updateHousehold(householdId: string, revision: number, changes: Partial<HouseholdSettings>): Promise<Household> {
+  return accountRequest<Household>('PATCH', `/households/${encodeURIComponent(householdId)}`, { revision, ...changes });
+}

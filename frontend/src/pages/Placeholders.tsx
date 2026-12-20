@@ -1,7 +1,5 @@
-import { useState } from 'react';
-import type { FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, FileText, Monitor, Plug, Settings2 } from 'lucide-react';
+import { ArrowRight, FileText, Monitor, Plug } from 'lucide-react';
 import { Button, EmptyState, Field, Panel, Placeholder } from '../components/ui';
 import { Trend } from '../components/LazyTrend';
 import { energy, sample, sampleBuckets } from '../data/sample';
@@ -21,17 +19,6 @@ export function Devices() {
 function Device({ name, stale = false }: { name: string; stale?: boolean }) { return <div className="device-row"><Plug size={22} /><div><strong>{name}</strong><p className="small muted">Last sample measurement {stale ? '14:20' : '14:30'}</p></div><span className={`pill ${stale ? 'warm' : ''}`}>{stale ? 'Sample · stale' : 'Sample · reporting'}</span></div>; }
 export function Consumption() {
   return <><Placeholder>Chart and values use fixed sample fixtures; period and appliance filters will be added with the data contract.</Placeholder><Panel title="Household consumption" subtitle="21–27 October 2026 · Europe/Istanbul · seven complete sample days"><Trend buckets={sampleBuckets} /></Panel><Panel title="Appliance contributions" subtitle="27 October · household total 12.00 kWh"><div className="contribution-list">{sample.contributions.map(c => <div className="contribution-row" key={c.name}><span className="legend-dot" style={{ background: c.color }} /><span>{c.name}<small>{c.scope}</small></span><strong>{energy(c.kwh)}</strong></div>)}</div><p className="footnote">12 − 4 − 1 − 2 = 5 kWh calculated other consumption. Never add these contributions to the household total again.</p></Panel></>;
-}
-export function Settings({ setup = false }: { setup?: boolean }) {
-  const [name, setName] = useState('My home'); const [budget, setBudget] = useState('800.00');
-  const [attempted, setAttempted] = useState(false); const [saved, setSaved] = useState(false);
-  const nameError = attempted && !name.trim() ? 'Enter a household name.' : undefined;
-  const budgetError = attempted && (!budget.trim() || !Number.isFinite(Number(budget)) || Number(budget) <= 0) ? 'Enter a budget greater than zero.' : undefined;
-  function submit(e: FormEvent) { e.preventDefault(); setAttempted(true); setSaved(false); if (name.trim() && budget.trim() && Number.isFinite(Number(budget)) && Number(budget) > 0) setSaved(true); }
-  return <><Placeholder>Editable form-control demonstration only. Values are not sent to a server, do not change dashboard fixtures, and reset when leaving this screen.</Placeholder><Panel title={setup ? 'Set up your household' : 'Household & budget'} subtitle="Sample form · no account or real settings are changed" aside={<Settings2 size={22} />}><form onSubmit={submit} noValidate onChange={() => setSaved(false)}><div className="form-grid"><Field label="Household name" value={name} onChange={e => setName(e.target.value)} error={nameError} autoComplete="off" /><Field label="Household budget (TRY)" inputMode="decimal" value={budget} onChange={e => setBudget(e.target.value)} error={budgetError} hint="User-set target for the sample billing cycle." /><Field label="Timezone" value="Europe/Istanbul" readOnly /><Field label="Billing cycle" value="18 Oct – 16 Nov 2026" readOnly /></div><div className="tariff-note"><strong>Tariff details are not connected</strong><p className="muted small">The dashboard uses a fictional flat ₺3.00/kWh rate. Real tariff fields and charge rules require validation.</p></div><Button type="submit">Validate preview inputs</Button>{saved && <p className="success" role="status"><CheckCircle2 size={18} />Inputs are valid for this preview. Nothing has been saved.</p>}</form></Panel>{setup && <Link to="/bills/new" className="text-link">Continue to bill screen preview <ArrowRight size={16} /></Link>}</>;
-}
-export function Account({ register = false }: { register?: boolean }) {
-  return <><Placeholder>Account screen placeholder. Authentication is not implemented; the sample overview is public within this local preview.</Placeholder><Panel title={register ? 'Create an account' : 'Sign in to WattWise'} subtitle="Layout preview — please do not enter real credentials"><div className="account-form"><Field label="Email" type="email" placeholder="Email field not connected" disabled /><Field label="Password" type="password" placeholder="Password field not connected" disabled />{register && <Field label="Confirm password" type="password" disabled />}<Button disabled>{register ? 'Registration' : 'Sign in'} not connected</Button><Link to={register ? '/sign-in' : '/register'} className="text-link">{register ? 'View sign-in layout' : 'View create-account layout'}</Link><Link to="/household/setup" className="text-link">Explore household setup <ArrowRight size={16} /></Link></div></Panel></>;
 }
 export function Insight() {
   const { id } = useParams();
