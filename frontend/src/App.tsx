@@ -42,14 +42,15 @@ export default function App() {
         <Routes>{import.meta.env.DEV && <Route path="/dev/mock-api-check" element={<MockApiCheck />} />}<Route path="/" element={<Navigate to="/dashboard" replace />} /><Route path="/dashboard" element={<Dashboard />} /><Route path="/consumption" element={<Consumption />} /><Route path="/bills" element={<Bills />} /><Route path="/bills/new" element={<BillEntry />} /><Route path="/bills/review" element={<BillReview />} /><Route path="/devices" element={<Devices />} /><Route path="/settings" element={<SettingsPage />} /><Route path="/household/setup" element={<SettingsPage setup />} /><Route path="/sign-in" element={<Account />} /><Route path="/register" element={<Account register />} /><Route path="/insights/:id" element={<Insight />} /><Route path="*" element={<NotFound />} /></Routes>
         {import.meta.env.DEV && <Link className="text-link" to="/dev/mock-api-check">Open mock API integration check</Link>}<footer>WattWise · CENG481 <span>Built around a better understanding of home energy.</span></footer>
       </main>
-    </div><nav className="mobile-nav" aria-label="Phone navigation">{navigation.map(({ path, mobile, Icon }) => <NavLink key={path} to={path}><Icon size={20} /><span>{mobile}</span></NavLink>)}</nav>
+    </div><nav className="mobile-nav" aria-label="Phone navigation">{navigation.map(({ path, mobile, Icon }) => <NavLink key={path} to={path}><Icon size={20} /><span>{mobile}</span></NavLink>)}<AccountLink mobile /></nav>
   </div>;
 }
 // Sidebar account area: shows who is signed in and offers sign-out (#21).
-function AccountLink() {
+function AccountLink({ mobile = false }: { mobile?: boolean }) {
   const { state, signOut } = useSession();
   const navigate = useNavigate();
   if (state.status !== 'signed-in') {
+    if (mobile) return <Link to="/sign-in">Sign in</Link>;
     return <Link to="/sign-in" className="account-link"><span className="avatar">WW</span><span>{state.status === 'loading' ? 'Checking session…' : 'Sign in'}<small>Your WattWise account</small></span><ArrowUpRight size={16} /></Link>;
   }
   const { email } = state.session.user;
@@ -58,6 +59,7 @@ function AccountLink() {
     await signOut().catch(() => undefined);
     navigate('/sign-in');
   }
+  if (mobile) return <button type="button" className="mobile-sign-out" onClick={handleSignOut}><LogOut size={20} />Sign out</button>;
   return <div className="account-link"><span className="avatar">{email.slice(0, 2).toUpperCase()}</span><span className="account-email">{email}<small>Signed in</small></span><button type="button" className="sign-out" onClick={handleSignOut} aria-label="Sign out" title="Sign out"><LogOut size={16} /></button></div>;
 }
 function NotFound() { return <EmptyState title="Page not found"><p>The address may be incorrect.</p><Link to="/dashboard" className="text-link">Return to overview</Link></EmptyState>; }

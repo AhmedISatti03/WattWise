@@ -26,6 +26,7 @@ const SessionContext = createContext<SessionContextValue | null>(null);
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<SessionState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  useEffect(() => api.onSessionExpired(() => setState({ status: 'signed-out' })), []);
 
   // After a page reload, ask the backend whether the session cookie is still valid.
   useEffect(() => {

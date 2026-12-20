@@ -110,11 +110,18 @@ export type SessionUser = { userId: string; email: string };
 export type Session = { user: SessionUser; householdId: string | null; expiresAt: string; csrfToken: string };
 
 let csrfToken: string | null = null;
+const sessionExpiryListeners = new Set<() => void>();
+
+export function onSessionExpired(listener: () => void) {
+  sessionExpiryListeners.add(listener);
+  return () => { sessionExpiryListeners.delete(listener); };
+}
 
 async function accountRequest<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
-  if (method !== 'GET' && csrfToken) headers['X-CSRF-Token'] = csrfToken;
+  const requestToken = csrfToken;
+  if (method !== 'GET' && requestToken) headers['X-CSRF-Token'] = requestToken;
   const response = await fetch(new URL(`/api/v1${path}`, baseUrl), {
     method,
     headers,
@@ -122,7 +129,14 @@ async function accountRequest<T>(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', pa
     credentials: 'include',
     signal,
   });
-  if (!response.ok) throw await toApiError(response);
+  if (!response.ok) {
+    if (response.status === 401 && requestToken && requestToken === csrfToken &&
+        (path === '/households' || path.startsWith('/households/'))) {
+      csrfToken = null;
+      for (const listener of sessionExpiryListeners) listener();
+    }
+    throw await toApiError(response);
+  }
   return (response.status === 204 ? undefined : await response.json()) as T;
 }
 

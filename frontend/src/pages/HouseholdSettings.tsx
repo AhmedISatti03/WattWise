@@ -81,6 +81,11 @@ function fromApiError(e: unknown): Errors {
 }
 
 export function HouseholdSettingsPage({ setup = false }: { setup?: boolean }) {
+  const { state } = useSession();
+  return <HouseholdSettingsForm key={state.status === 'signed-in' ? state.session.csrfToken : state.status} setup={setup} />;
+}
+
+function HouseholdSettingsForm({ setup }: { setup: boolean }) {
   const { state, setHouseholdId } = useSession();
   const householdId = state.status === 'signed-in' ? state.session.householdId : null;
   const [saved, setSaved] = useState<Household | null>(null);
