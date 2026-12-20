@@ -1,6 +1,6 @@
 """Owned dashboard projections over the persisted #17 streams; no fixture reads."""
 from datetime import UTC, datetime, time
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from typing import Annotated
 from zoneinfo import ZoneInfo
 
@@ -9,6 +9,7 @@ from fastapi import APIRouter, Query, Request
 from sqlalchemy import select
 
 from .accounts import Session
+from .finance import ForecastMode, build_finance
 from .api_errors import ApiError
 from .household_settings import household_response, invalid_field, owned_household
 from .ingestion_models import timestamp, utc
@@ -153,7 +154,8 @@ def selected(conn, registered, monitor, run_id, edges, views):
 @router.get("/consumption")
 def overview(request: Request, household_id: str, session: Session, start: OffsetTimestamp,
              end_exclusive: EndFilter, resolution: Resolution = "day", run_id: RunFilter = None,
-             device_id: Annotated[str | None, Query(alias="deviceId", max_length=128)] = None):
+             device_id: Annotated[str | None, Query(alias="deviceId", max_length=128)] = None,
+             mode: ForecastMode = "baseline"):
     start, end = ordered_range(start, end_exclusive)
     if device_id is not None and request.url.path.endswith("/overview"):
         raise invalid_field("deviceId", "use_consumption_detail", "Use the consumption endpoint for device detail.")
@@ -199,19 +201,12 @@ def overview(request: Request, household_id: str, session: Session, start: Offse
         setup = household_response(home).setupCompleteness.model_dump()
         result = {"meta": meta, "billingCycle": cycle, "setupCompleteness": setup, "currentPower": current,
                   "todayEnergy": today, "selectedPeriodEnergy": selected_energy, "trend": trend,
-                  "contributions": contributions, "devices": views, "collector": collector,
-                  "cost": metric(None, "TRY", "estimated_energy_cost", "cost_service_pending", period=None, chargeBasis="energy_only"),
-                  "forecast": {**metric(None, "TRY", "forecast", "forecast_service_pending", period=cycle),
-                               "eligible": False, "energyEligible": False, "energyUnavailableReason": "forecast_service_pending",
-                               "validDays": None, "minimumValidDays": 7, "calculatedAt": None, "asOf": None,
-                               "methodId": None, "methodVersion": None, "historyPeriod": None,
-                               "observedEnergyKwh": None, "projectedEnergyKwh": None, "projectedPeriod": None,
-                               "maturity": None, "isStale": False, "assumptions": []},
-                  "budget": metric(Decimal(home.budget["value"]) if home.budget else None, "TRY", "user_target",
-                                   None if home.budget else "budget_missing", period=cycle, chargeBasis="energy_only"),
-                  "budgetPosition": {"state": "unavailable", "projectedDifference": None, "unit": "TRY", "period": cycle,
-                                     "forecastCalculatedAt": None, "unavailableReason": "forecast_service_pending",
-                                     "explanation": "Costs, forecasts and budget warnings are separate #45/#46 work."}}
+                  "contributions": contributions, "devices": views, "collector": collector}
+        if request.url.path.endswith("/overview"):
+            with localcontext() as decimal_context:
+                decimal_context.prec = 660
+                result.update(build_finance(conn, home, clock, monitor, run_id, meta, mode))
+
     if device_id is not None or request.url.path.endswith("/consumption"):
         return json_response({"period": trend["period"], "coverage": selected_energy["coverage"],
                               **{k: result[k] for k in ("meta", "trend", "selectedPeriodEnergy", "contributions")

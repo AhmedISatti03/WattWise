@@ -115,8 +115,11 @@ All paths below start `/api/v1`. The backend implements account and household se
 | `POST /households/{id}/simulations/{runId}/reset` | `{confirmRunId}` and owner CSRF | Reset state and count of removed readings for the named run | #18 |
 | `GET /households/{id}/overview` | Explicit `start,endExclusive,resolution` | Dashboard with matched selected-period groups and separately labelled present, today and cycle groups | #11 / BE06 |
 | `GET /households/{id}/consumption` | Same period filters, optional `deviceId` for detail | `{meta,period,trend,selectedPeriodEnergy,contributions,coverage}` | BE06 |
-| `GET /households/{id}/costs` | `start,endExclusive` | Cost groups/charge basis and exclusions | BE07 |
-| `GET /households/{id}/forecast` | `cycleStart,cycleEndExclusive` | Forecast + same-basis budget position | BE07 |
+| `GET /households/{id}/costs` | Optional paired `start,endExclusive`, optional owned `deviceId`, `sampleRunId` for synthetic data | `{meta,cost}` with coverage, charge basis and exclusions; omitted period uses the configured cycle to date | #45 / BE07 |
+| `GET /households/{id}/forecast` | Optional paired `cycleStart,cycleEndExclusive` must match saved cycle; `sampleRunId`, `forecastMode` | `{meta,forecast}` for the saved cycle, with method, cutoff and eligibility | #45 / BE07 |
+| `GET /households/{id}/billing-context` | `sampleRunId`, `forecastMode=baseline` (explicit `reference` is guarded synthetic replay only) | `{meta,cost,forecast,budget,budgetPosition,budgetWarning}` | #45/#46 |
+| `GET /households/{id}/budget-warning` | Same source/mode filters | `{meta,budgetWarning}` shared with overview | #46 / BE09 |
+| `GET /households/{id}/budget-warning/evidence` | Same source/mode filters | Current owned `{meta,evidence}`; no historical reference lookup | #46 / BE09 |
 | `POST /households/{id}/bill-uploads` | Multipart `file`, idempotency key | 202 `{uploadId,status:"queued",extractionId}` | BE08 |
 | `GET /households/{id}/bill-uploads/{uploadId}` | Owned upload ID | Extraction state, candidates, explanations | BE08 |
 | `POST /households/{id}/bills` | ConfirmedBillCreate below, `Idempotency-Key` | 201 historical record; explicit user confirmation required | BE08 |
@@ -244,7 +247,7 @@ For #18, history uses 60-second observations, live reporting uses 10-second obse
 
 ## 5. Consumption, device and forecast responses
 
-**Stored-reading implementation (#41):** [Endpoint handoff and verification](../backend/stored-dashboard-review.md) documents the owned overview/consumption routes and operational device projection. Synthetic queries explicitly select `sampleRunId`; cost/forecast/warning values remain unavailable pending #45/#46.
+**Stored-reading implementation (#41):** [Endpoint handoff and verification](../backend/stored-dashboard-review.md) documents the owned overview/consumption routes and operational device projection. Synthetic queries explicitly select `sampleRunId`; the [#45/#46 finance increment](../backend/finance-review.md) supplies cost, forecast and warning results on its dependent branch.
 
 Concrete versioned sample payloads are in [examples/v0.1](examples/v0.1/). The [JSON Schema](dashboard-response.schema.json) validates the draft **synthetic fixture edition**. Structural validation alone cannot prove arithmetic, matching periods, auth or aggregation correctness.
 
@@ -266,6 +269,8 @@ The three selected-period groups use identical `start` and `endExclusive` values
 Each trend bucket has `start`, `endExclusive`, `value` in kWh, `partialBucket` and `coverage`. No readings yields null bucket values or an empty series, while known zero remains zero. Calculate other consumption only with matching intervals, the same basis and sufficient household and appliance coverage. A negative remainder yields null with `invalid_remainder`. Missing plug data leaves independently supported household energy available. Contribution percentages need a valid positive denominator.
 
 ### Initial cost and forecast proposal
+
+**Implementation handoff (#45/#46):** [Finance review](../backend/finance-review.md) documents authenticated `/billing-context`, `/costs`, `/forecast`, `/budget-warning` and current evidence routes, the retained baseline and explicit reference mode. Saved settings/source revisions and missing-data reasons are preserved; frontend and real assistant adapter integration remain separate. The worked October fixtures below remain unchanged.
 
 The normal sample has recorded cycle energy 108.40 kWh at 14:30 and energy-only cost `108.4×3=325.20 TRY`. Its forecast is deliberately **dated 00:00**, when 100 kWh was observed over ten complete days and 20 days remained. Seven complete recent days total 70 kWh: `100 + (70/7×20) = 300 kWh`; `300×3=900 TRY`. Same-cycle/basis target 800 gives forecast difference 100 TRY. These are synthetic arithmetic checks, not invoice forecasts or accuracy evidence.
 
